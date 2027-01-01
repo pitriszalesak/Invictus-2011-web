@@ -1,0 +1,33 @@
+.hfl-live-section {
+  padding: clamp(2.5rem, 6vw, 5rem) 1.25rem;
+  background: #101010;
+  color: #f7f4ed;
+  border-block: 1px solid #ffffff17;
+}
+.hfl-live-inner { width: min(1120px, 100%); margin-inline: auto; }
+.hfl-live-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.75rem; }
+.hfl-live-heading h2 { margin: .5rem 0 0; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.1; }
+.hfl-live-heading h2 em { color: #dac392; font-style: normal; }
+.hfl-live-heading .eyebrow { margin: 0; color: #dac392; }
+.hfl-live-status { max-width: 24rem; color: #c4bfb5; font-size: .85rem; line-height: 1.6; }
+.hfl-table-scroll { width: 100%; overflow: auto; border: 1px solid #ffffff1c; border-radius: 6px; }
+.hfl-table-scroll:focus-visible { outline: 2px solid #dac392; outline-offset: 4px; }
+.hfl-data-table { width: 100%; min-width: 620px; border-collapse: collapse; background: #141414; color: #f7f4ed; }
+.hfl-data-table th, .hfl-data-table td { padding: .8rem 1rem; text-align: center; border-bottom: 1px solid #ffffff12; white-space: nowrap; }
+.hfl-data-table thead th { color: #e7d4ad; background: #22201b; font-size: .8rem; }
+.hfl-data-table tbody th { color: #f7f4ed; text-align: left; font-weight: 600; }
+.hfl-data-table tbody tr.is-invictus { background: #dac39221; box-shadow: inset 3px 0 #dac392; }
+.hfl-data-table a { color: #e7d4ad; text-decoration: underline; text-underline-offset: .2em; }
+.hfl-match-section { margin-top: 2.5rem; }
+.hfl-match-section h3 { margin-bottom: 1rem; font-size: 1.5rem; }
+.hfl-empty { padding: 1.2rem; background: #181818; color: #c4bfb5; line-height: 1.7; }
+.hfl-source-note { margin: 1.25rem 0 0; color: #c4bfb5; font-size: .85rem; line-height: 1.7; }
+.hfl-source-note a { color: #e7d4ad; text-decoration: underline; text-underline-offset: .2em; }
+.team-logo-fallback { display: grid; place-items: center; border: 1px solid #ffffff38; border-radius: 50%; color: #e7d4ad; font-size: 1.2rem; font-weight: 800; }
+.team-logo-large.team-logo-fallback { font-size: 2rem; }
+.recent-results-layout.is-single { grid-template-columns: 1fr; }
+@media (max-width: 640px) {
+  .hfl-live-heading { display: block; }
+  .hfl-live-status { max-width: none; margin-top: 1rem; }
+  .hfl-data-table th, .hfl-data-table td { padding: .75rem; }
+}

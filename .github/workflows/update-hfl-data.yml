@@ -1,0 +1,87 @@
+name: HFL – tabulka, výsledky a rozpis
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update-hfl-data.py"
+      - "hfl-live.js"
+      - "hfl-live.css"
+      - "match-center.js"
+      - "index.html"
+      - "havirovska-liga.html"
+      - "tests/**"
+      - ".github/workflows/update-hfl-data.yml"
+  pull_request:
+    paths:
+      - "scripts/update-hfl-data.py"
+      - "hfl-live.js"
+      - "hfl-live.css"
+      - "match-center.js"
+      - "index.html"
+      - "havirovska-liga.html"
+      - "tests/**"
+      - ".github/workflows/update-hfl-data.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hfl-data-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    name: Ověřit zpracování a zobrazení dat
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ověřit parser a ochranu posledních platných dat
+        run: python3 -m unittest discover -s tests -p test_hfl_sync.py -v
+      - name: Ověřit napojení zápasového centra
+        run: node --test tests/hfl-live.test.cjs
+      - name: Ověřit JavaScript
+        run: node --check hfl-live.js && node --check match-center.js
+
+  source-check:
+    name: Ověřit dostupnost živého zdroje
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Načíst aktuální data bez publikování
+        run: |
+          python3 scripts/update-hfl-data.py --inspect
+          python3 scripts/update-hfl-data.py --season 2026/27 --output "$RUNNER_TEMP/hfl-preview.json"
+          cat "$RUNNER_TEMP/hfl-preview.json"
+
+  refresh:
+    name: Aktualizovat veřejná ligová data
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Načíst a zkontrolovat oficiální tabulku a zápasy
+        run: python3 scripts/update-hfl-data.py --season 2026/27 --output data/hfl.json
+      - name: Uložit ověřená data
+        shell: bash
+        run: |
+          git add -- data/hfl.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Aktualizovat tabulku a zápasy HFL"
+          git pull --rebase origin main
+          git push origin HEAD:main

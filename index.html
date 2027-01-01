@@ -26,6 +26,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=orlice-20260726">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=orlice-20260726">
   <link rel="stylesheet" href="style.css?v=20260815-mobile-contrast">
+  <link rel="stylesheet" href="hfl-live.css?v=hfl-auto-v1">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -157,6 +158,18 @@
           <span class="sr-only" id="recent-results-title">Poslední výsledky</span>
           <p class="match-center-loading" role="status">Načítám poslední výsledky…</p>
         </div>
+      </div>
+    </section>
+
+    <section class="hfl-live-section" id="tabulka" data-view="home" data-hfl-live aria-busy="true" aria-labelledby="hfl-live-title">
+      <div class="hfl-live-inner">
+        <header class="hfl-live-heading">
+          <div><p class="eyebrow" data-hfl-caption>HFL · sezona 2026/27</p><h2 id="hfl-live-title">Průběžná <em>tabulka.</em></h2></div>
+          <p class="hfl-live-status" data-hfl-status role="status">Načítám aktuální ligová data…</p>
+        </header>
+        <div data-hfl-standings></div>
+        <p class="hfl-source-note"><a href="havirovska-liga.html#aktualni-sezona">Tabulka, výsledky a příští zápasy →</a> · <a href="https://www.futsalhavirov.cz/klub/invictus-2011/" target="_blank" rel="noopener">Oficiální zdroj ↗</a></p>
+        <noscript><p class="hfl-empty">Pro aktuální tabulku zapni JavaScript nebo otevři oficiální zdroj ligy.</p></noscript>
       </div>
     </section>
 
@@ -819,9 +832,11 @@
   </footer>
 
   <script src="match-center-data.js?v=20260815-invicup-photos"></script>
-  <script src="match-center.js?v=20260815-invicup-results"></script>
+  <script src="hfl-live.js?v=hfl-auto-v1"></script>
+  <script src="match-center.js?v=hfl-auto-v1"></script>
   <script src="players-data.js"></script>
   <script src="historical-stats.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
+
