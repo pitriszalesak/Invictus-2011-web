@@ -1,0 +1,59 @@
+name: Web – úvod, Instagram a galerie
+
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "galerie.html"
+      - "gallery.js"
+      - "instagram.js"
+      - "script.js"
+      - "match-center*.js"
+      - "site-updates.css"
+      - "tests/test-site-ui.py"
+      - "tests/check-live-site.py"
+      - ".github/workflows/test-site-ui.yml"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "galerie.html"
+      - "gallery.js"
+      - "instagram.js"
+      - "script.js"
+      - "match-center*.js"
+      - "site-updates.css"
+      - "tests/check-live-site.py"
+      - ".github/workflows/test-site-ui.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    name: Ověřit úvod, Instagram a dotykovou galerii
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zkontrolovat JavaScript
+        run: node --check script.js && node --check gallery.js && node --check instagram.js && node --check match-center.js && node --check match-center-data.js
+      - name: Připravit prohlížeč
+        run: |
+          python3 -m venv "$RUNNER_TEMP/site-browser"
+          "$RUNNER_TEMP/site-browser/bin/python" -m pip install playwright==1.62.0
+          "$RUNNER_TEMP/site-browser/bin/python" -m playwright install --with-deps chromium
+      - name: Ověřit mobil i počítač bez ligového zdroje
+        run: '"$RUNNER_TEMP/site-browser/bin/python" tests/test-site-ui.py'
+
+  published:
+    name: Potvrdit publikovanou verzi webu
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Počkat na GitHub Pages a porovnat veřejné soubory
+        run: python3 tests/check-live-site.py

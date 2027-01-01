@@ -11,8 +11,9 @@ window.MATCH_CENTER_DATA = {
     logo: "assets/logo-invictus-2011.webp"
   },
   status: {
-    label: "Před sezonou",
-    text: "Čekáme na oficiální rozpis soutěží."
+    kind: "unavailable",
+    label: "Ligová data čekají na ověření",
+    text: "Aktuální výsledky a rozpis momentálně nejsou k dispozici."
   },
   featuredEvent: {
     completed: true,
@@ -41,10 +42,9 @@ window.MATCH_CENTER_DATA = {
     }
   },
   pending: {
-    kicker: "Jubilejní sezona",
-    title: "Čekáme na první výkop",
-    description: "Havířovská futsalová liga přijímá přihlášky do 6. září 2026. Soupeře, datum, čas i místo prvního utkání doplníme bezprostředně po zveřejnění oficiálního programu.",
-    deadline: "2026-09-06",
+    kicker: "Havířovská futsalová liga",
+    title: "Aktuální rozpis ověřujeme",
+    description: "Ligový zdroj je momentálně nedostupný. Nové termíny a výsledky doplníme po ověření oficiálních údajů. Mezitím poznej tým nebo si prohlédni klubové fotografie.",
     officialUrl: "https://www.futsalhavirov.cz/",
     visual: {
       image: "assets/history/vyrocni-logo-invictus-15-let-2026-2027.webp",
@@ -78,7 +78,8 @@ window.MATCH_CENTER_DATA = {
    */
   nextMatch: null,
 
-  recentResultsTitle: "Závěr sezony 2025/26",
+  recentResultsTitle: "Archiv · sezona 2025/26",
+  recentResultsSeason: "2025/26",
   resultsUpdatedAt: "2026-07-26",
   resultsSourceUrl: "https://www.futsalhavirov.cz/klub/invictus-2011/",
   seasonArchiveUrl: "havirovska-liga.html",

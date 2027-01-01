@@ -2,6 +2,8 @@
   const data = window.MATCH_CENTER_DATA;
   if (!data) return;
   const localTimeZone = "Europe/Prague";
+  const resultsSeason = data.recentResultsSeason || data.recentResultsTitle.match(/20\d{2}\/\d{2}/)?.[0] || data.season;
+  const archivedResults = resultsSeason !== data.season;
 
   const escapeHtml = (value) => String(value ?? "")
     .replaceAll("&", "&amp;")
@@ -94,6 +96,7 @@
         ? event.statusText || formatDateTime(event.start)
         : data.status.text;
     target.classList.toggle("has-match", hasMatch || Boolean(event));
+    target.classList.toggle("is-unavailable", !hasMatch && !event && data.status.kind === "unavailable");
     target.innerHTML = `
       <span class="season-status-dot" aria-hidden="true"></span>
       <div>
@@ -174,7 +177,7 @@
     card.innerHTML = `
       <div class="match-card-topline">
         <span>Příští zápas</span>
-        <span>Termín bude doplněn</span>
+        <span>${data.status.kind === "unavailable" ? "Čeká na ověření" : "Termín bude doplněn"}</span>
       </div>
       <div class="match-pending">
         <span aria-hidden="true">—</span>
@@ -186,10 +189,10 @@
       </div>
       <p class="match-card-copy">${escapeHtml(data.pending.description)}</p>
       <div class="match-card-actions">
-        <a class="button button-primary" href="souteze.html">Přehled soutěží</a>
-        <a class="button button-ghost" href="${escapeHtml(data.pending.officialUrl)}" target="_blank" rel="noopener">Futsal Havířov ↗</a>
+        <a class="button button-primary" href="soupiska.html">Poznej náš tým</a>
+        <a class="button button-ghost" href="galerie.html">Fotogalerie</a>
       </div>
-      <p class="match-updated">Stav ověřen k ${escapeHtml(formatUpdatedDate(data.updatedAt))}</p>`;
+      <p class="match-updated">${data.status.kind === "unavailable" ? "Níže zobrazujeme poslední ověřené výsledky z archivu." : `Stav ověřen k ${escapeHtml(formatUpdatedDate(data.updatedAt))}`}</p>`;
 
     const visual = data.pending.visual;
     detailsCard.className = "match-details-card anniversary-season-card";
@@ -412,7 +415,7 @@
     return `
       <article class="featured-result-card ${state.className}">
         <div class="featured-result-topline">
-          <span>Nejnovější utkání</span>
+          <span>${archivedResults ? "Nejnovější z archivu" : "Nejnovější utkání"}</span>
           <time datetime="${escapeHtml(result.start)}">${escapeHtml(formatDateTime(result.start))}</time>
         </div>
         <div class="featured-result">
@@ -454,7 +457,7 @@
     if (!target) return;
     const results = data.recentResults.slice(0, 5);
     if (!results.length) {
-      target.innerHTML = '<p class="match-center-empty">Výsledky budou doplněny po prvních utkáních.</p>';
+      target.innerHTML = '<header class="recent-results-head"><h2 id="recent-results-title">Výsledky</h2></header><p class="match-center-empty">Ověřené výsledky zatím nejsou k dispozici.</p>';
       return;
     }
 
@@ -469,11 +472,11 @@
       <header class="recent-results-head">
         <div>
           <p class="eyebrow">${escapeHtml(data.recentResultsTitle)}</p>
-          <h2 id="recent-results-title">Posledních <em>pět.</em></h2>
+          <h2 id="recent-results-title">${archivedResults ? "Archivní" : "Poslední"} <em>výsledky.</em></h2>
         </div>
         <div class="recent-form-summary">
           <div>
-            <span>Aktuální forma</span>
+            <span>${archivedResults ? "Forma v archivu" : "Aktuální forma"}</span>
             <ol class="form-sequence" aria-label="Od nejnovějšího zápasu: ${escapeHtml(formDescription)}">
               ${form.map((state) => `<li class="${state.className}"><abbr title="${state.label}">${state.short}</abbr></li>`).join("")}
             </ol>
@@ -496,7 +499,7 @@
       </div>
       <div class="recent-results-footer">
         <p>Výsledky ověřeny ve <a href="${escapeHtml(data.resultsSourceUrl)}" target="_blank" rel="noopener">veřejné databázi Futsalu Havířov</a> · ${escapeHtml(formatUpdatedDate(data.resultsUpdatedAt))}</p>
-        <a href="${escapeHtml(data.seasonArchiveUrl)}">Celá sezona 2025/26 →</a>
+        <a href="${escapeHtml(data.seasonArchiveUrl)}">Sezona ${escapeHtml(resultsSeason)} →</a>
       </div>`;
   };
 

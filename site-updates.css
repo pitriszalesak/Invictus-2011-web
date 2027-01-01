@@ -1,0 +1,36 @@
+.home-highlights { padding: clamp(2.5rem, 5vw, 4.5rem) max(1.4rem, calc((100vw - var(--max)) / 2)); background: #101010; }
+.home-highlights header { margin-bottom: 1.5rem; }
+.home-highlights h2 { margin: .4rem 0 0; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.05; }
+.home-highlights h2 em { color: var(--gold); font-style: normal; }
+.home-highlights-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.home-highlights-grid > a { display: flex; flex-direction: column; min-width: 0; padding: 1.5rem; color: #fff; background: #181818; border: 1px solid #ffffff24; text-decoration: none; transition: border-color .2s, background .2s; }
+.home-highlights-grid > a:hover, .home-highlights-grid > a:focus-visible { background: #211e17; border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 3px; }
+.home-highlights-grid > a > span { color: var(--gold-light); font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.home-highlights-grid h3 { margin: 1rem 0 .4rem; font-size: 1.4rem; }
+.home-highlights-grid p { flex: 1; margin: 0 0 1.4rem; color: #b7b2a7; line-height: 1.65; }
+.home-highlights-grid strong { color: var(--gold-light); font-size: .78rem; }
+.season-status.is-unavailable { border-color: #bda56f; }
+.season-status.is-unavailable .season-status-dot { background: #ad8c43; box-shadow: none; }
+.instagram-live-dot { background: #bba36e; box-shadow: none; animation: none; }
+.instagram-live.is-fallback .instagram-live-dot { background: #9c978c; }
+.instagram-live { white-space: normal; }
+.instagram-profile-embed .instagram-media { min-width: 0 !important; width: 100% !important; max-width: 100% !important; margin-inline: 0 !important; }
+.instagram-profile-embed[data-instagram-state="fallback"] .instagram-media { min-height: 0 !important; padding: 1.5rem !important; border: 1px solid #ffffff29; background: #171717; }
+.instagram-profile-embed[data-instagram-state="fallback"] .instagram-media a { color: var(--gold-light); line-height: 1.7; }
+.instagram-retry { margin-top: 1.5rem; }
+.instagram-retry[hidden] { display: none; }
+.gallery-lightbox figure { grid-template-rows: minmax(0, 1fr) auto auto; touch-action: pan-y pinch-zoom; }
+.gallery-lightbox img { -webkit-user-drag: none; }
+.gallery-swipe-hint { display: none; margin: .6rem 0 0; color: #bcb6aa; text-align: center; font-size: .7rem; line-height: 1.5; }
+@media (pointer: coarse) { .gallery-swipe-hint { display: block; } }
+@media (max-width: 640px) {
+  .home-highlights-grid { grid-template-columns: 1fr; }
+  .home-highlights-grid > a { padding: 1.35rem; }
+  .gallery-lightbox { height: 100dvh; max-height: 100dvh; padding-top: calc(4.25rem + env(safe-area-inset-top)); padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  .gallery-lightbox-close { top: calc(.6rem + env(safe-area-inset-top)); }
+  .gallery-lightbox-nav { bottom: calc(.65rem + env(safe-area-inset-bottom)); }
+  .gallery-lightbox-count { bottom: calc(1.55rem + env(safe-area-inset-bottom)); }
+  .instagram-profile { min-width: 0; }
+  .instagram-profile strong { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { .home-highlights-grid > a { transition: none; } }
