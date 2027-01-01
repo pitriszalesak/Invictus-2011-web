@@ -75,6 +75,7 @@ test("merges player seasons without duplicating them or dropping other clubs", (
   const once = STATS.careerRows(baseline, data, "Testovací hráč");
   assert.equal(once.length, 3);
   assert.deepEqual(STATS.careerRows(once, data, "Testovací hráč"), once);
+  assert.deepEqual(STATS.careerRows(baseline, data, { profile: "https://futsalhavirov.cz/hrac/testovaci-hrac/", name: "Testovací hráč" }), once);
   assert.deepEqual(STATS.totals(once), { matches: 13, goals: 7, yellow: 3, red: 0 });
 });
 

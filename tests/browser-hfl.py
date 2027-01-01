@@ -55,11 +55,13 @@ try:
             page.goto(base + path, wait_until="networkidle")
             page.wait_for_function("Boolean(window.HFL_STATS && window.HFL_STATS.ready)")
             page.evaluate("window.HFL_STATS.ready")
+            assert not errors, errors
 
         open_page("/index.html")
         assert page.locator("[data-hfl-standings] tbody tr").count() == 2
-        assert "Testovací soupeř" in page.locator("[data-next-match-card]").inner_text()
-        assert "Testovací hala" in page.locator("[data-match-details-card]").inner_text()
+        next_text = page.locator("[data-next-match-card]").text_content()
+        assert "Testovací soupeř" in next_text, next_text
+        assert "Testovací hala" in page.locator("[data-match-details-card]").text_content()
         assert page.locator("[data-hfl-team-stat='matches']").inner_text() == "199"
         assert page.locator("[data-hfl-team-stat='goals']").inner_text() == "399"
         assert page.locator("[data-recent-results] a", has_text="Celá sezona 2026/27").count() == 1

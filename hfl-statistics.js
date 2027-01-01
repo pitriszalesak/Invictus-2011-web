@@ -5,9 +5,10 @@
   const fields = ["matches", "goals", "yellow", "red"];
 
   function careerRows(base, snapshot, identity) {
+    const identities = typeof identity === "object" ? [identity.profile, identity.name].filter(Boolean) : [identity];
     const updates = [];
     for (const [season, record] of Object.entries(snapshot.seasonStats)) {
-      const player = record.players.find((item) => item.profile === identity || normalize(item.name) === normalize(identity));
+      const player = record.players.find((item) => identities.some((value) => item.profile === value || normalize(item.name) === normalize(value)));
       if (player) updates.push({ season, team: "Invictus 2011", ...Object.fromEntries(fields.map((key) => [key, player[key]])) });
     }
     const replaced = new Set(updates.map((row) => row.season));
@@ -129,7 +130,7 @@
   function apply(data) {
     if (!data) return;
     for (const player of root.playersData || []) {
-      const rows = careerRows(player.breakdown || [], data, player.profile || player.name);
+      const rows = careerRows(player.breakdown || [], data, player);
       Object.assign(player, totals(rows), { breakdown: rows });
     }
     for (const node of root.document.querySelectorAll("[data-hfl-team-stat]")) {
