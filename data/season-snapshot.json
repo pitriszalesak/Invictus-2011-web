@@ -1,0 +1,31 @@
+{
+  "season": "2026/27",
+  "phase": "Základní část",
+  "insertedAt": "2027-01-01",
+  "provenance": "Přepis obrázků dodaných klubem. Datum platnosti údajů nebylo v podkladech uvedeno. Nejde o automatickou aktualizaci.",
+  "standingsImage": "assets/season-2026-27/standings-source.png",
+  "scorersImage": "assets/season-2026-27/scorers-source.png",
+  "standings": [
+    {"rank": 1, "team": "Glory United", "played": 8, "won": 8, "drawn": 0, "lost": 0, "goalsFor": 52, "goalsAgainst": 11, "points": 24},
+    {"rank": 2, "team": "Hajduk Šumbark", "played": 8, "won": 8, "drawn": 0, "lost": 0, "goalsFor": 47, "goalsAgainst": 12, "points": 24},
+    {"rank": 3, "team": "TDK Havířov", "played": 10, "won": 7, "drawn": 1, "lost": 2, "goalsFor": 39, "goalsAgainst": 15, "points": 22},
+    {"rank": 4, "team": "DYNAMO Šumbark", "played": 10, "won": 6, "drawn": 0, "lost": 4, "goalsFor": 33, "goalsAgainst": 27, "points": 18},
+    {"rank": 5, "team": "BELLATORES FUTSAL", "played": 8, "won": 4, "drawn": 1, "lost": 3, "goalsFor": 29, "goalsAgainst": 26, "points": 13},
+    {"rank": 6, "team": "FK Junior Havířov", "played": 8, "won": 4, "drawn": 0, "lost": 4, "goalsFor": 17, "goalsAgainst": 13, "points": 12},
+    {"rank": 7, "team": "FO3 Havířov", "played": 8, "won": 3, "drawn": 2, "lost": 3, "goalsFor": 20, "goalsAgainst": 20, "points": 11},
+    {"rank": 8, "team": "Slovan Havířov", "played": 8, "won": 3, "drawn": 1, "lost": 4, "goalsFor": 21, "goalsAgainst": 25, "points": 10},
+    {"rank": 9, "team": "Real Wonderkids", "played": 6, "won": 3, "drawn": 0, "lost": 3, "goalsFor": 24, "goalsAgainst": 20, "points": 9},
+    {"rank": 10, "team": "FK Rapid Havířov", "played": 8, "won": 3, "drawn": 0, "lost": 5, "goalsFor": 23, "goalsAgainst": 28, "points": 9},
+    {"rank": 11, "team": "Tinder Surprise", "played": 8, "won": 2, "drawn": 0, "lost": 6, "goalsFor": 18, "goalsAgainst": 28, "points": 6},
+    {"rank": 12, "team": "Invictus 2011", "played": 8, "won": 2, "drawn": 0, "lost": 6, "goalsFor": 14, "goalsAgainst": 33, "points": 6},
+    {"rank": 13, "team": "FC Chlebíček", "played": 8, "won": 1, "drawn": 0, "lost": 7, "goalsFor": 11, "goalsAgainst": 62, "points": 3},
+    {"rank": 14, "team": "FK Slavoj Houfnice", "played": 8, "won": 0, "drawn": 1, "lost": 7, "goalsFor": 10, "goalsAgainst": 38, "points": 1}
+  ],
+  "scorers": [
+    {"rank": 1, "name": "Petr Zálešák", "played": 7, "goals": 3, "portraitY": 347},
+    {"rank": 2, "name": "David Vallo", "played": 6, "goals": 2, "portraitY": 521},
+    {"rank": 3, "name": "Dominik Soukop", "played": 8, "goals": 2, "portraitY": 695},
+    {"rank": 4, "name": "Jakub Malý", "played": 8, "goals": 2, "portraitY": 869},
+    {"rank": 5, "name": "Jakub Čespiva", "played": 8, "goals": 2, "portraitY": 1043}
+  ]
+}

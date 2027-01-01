@@ -10,11 +10,13 @@ window.MATCH_CENTER_DATA = {
     name: "Invictus 2011",
     logo: "assets/logo-invictus-2011.webp"
   },
+  // CURRENT_HFL_BEGIN
   status: {
-    kind: "unavailable",
-    label: "Ligová data čekají na ověření",
-    text: "Aktuální výsledky a rozpis momentálně nejsou k dispozici."
+    kind: "manual",
+    label: "12. místo · HFL",
+    text: "6 bodů · 8 zápasů · dodaný přehled"
   },
+  // CURRENT_HFL_END
   featuredEvent: {
     completed: true,
     statusLabel: "INVICUP 2026 dokončen",
@@ -43,8 +45,8 @@ window.MATCH_CENTER_DATA = {
   },
   pending: {
     kicker: "Havířovská futsalová liga",
-    title: "Aktuální rozpis ověřujeme",
-    description: "Ligový zdroj je momentálně nedostupný. Nové termíny a výsledky doplníme po ověření oficiálních údajů. Mezitím poznej tým nebo si prohlédni klubové fotografie.",
+    title: "Termín příštího zápasu ověřujeme",
+    description: "Průběžnou ligovou tabulku a klubové střelce pro sezonu 2026/27 najdeš níže podle dodaného přehledu. Nové termíny a jednotlivé výsledky doplníme po ověření rozpisu.",
     officialUrl: "https://www.futsalhavirov.cz/",
     visual: {
       image: "assets/history/vyrocni-logo-invictus-15-let-2026-2027.webp",
