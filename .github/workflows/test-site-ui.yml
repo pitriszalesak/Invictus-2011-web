@@ -1,4 +1,4 @@
-name: Web – úvod, Instagram a galerie
+name: Web – tabulky, úvod, Instagram a galerie
 
 on:
   pull_request:
@@ -10,6 +10,12 @@ on:
       - "script.js"
       - "match-center*.js"
       - "site-updates.css"
+      - "season-snapshot.css"
+      - "havirovska-liga.html"
+      - "data/season-snapshot.json"
+      - "scripts/render-season-snapshot.mjs"
+      - "assets/season-2026-27/**"
+      - "tests/test-season-snapshot.py"
       - "tests/test-site-ui.py"
       - "tests/check-live-site.py"
       - ".github/workflows/test-site-ui.yml"
@@ -23,6 +29,11 @@ on:
       - "script.js"
       - "match-center*.js"
       - "site-updates.css"
+      - "season-snapshot.css"
+      - "havirovska-liga.html"
+      - "data/season-snapshot.json"
+      - "scripts/render-season-snapshot.mjs"
+      - "assets/season-2026-27/**"
       - "tests/check-live-site.py"
       - ".github/workflows/test-site-ui.yml"
   workflow_dispatch:
@@ -32,7 +43,7 @@ permissions:
 
 jobs:
   browser:
-    name: Ověřit úvod, Instagram a dotykovou galerii
+    name: Ověřit tabulky, úvod, Instagram a dotykovou galerii
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -40,13 +51,25 @@ jobs:
       - uses: actions/checkout@v4
       - name: Zkontrolovat JavaScript
         run: node --check script.js && node --check gallery.js && node --check instagram.js && node --check match-center.js && node --check match-center-data.js
+      - name: Ověřit přepis a shodu statických tabulek
+        run: node scripts/render-season-snapshot.mjs --check
       - name: Připravit prohlížeč
         run: |
           python3 -m venv "$RUNNER_TEMP/site-browser"
           "$RUNNER_TEMP/site-browser/bin/python" -m pip install playwright==1.62.0
           "$RUNNER_TEMP/site-browser/bin/python" -m playwright install --with-deps chromium
       - name: Ověřit mobil i počítač bez ligového zdroje
-        run: '"$RUNNER_TEMP/site-browser/bin/python" tests/test-site-ui.py'
+        run: |
+          "$RUNNER_TEMP/site-browser/bin/python" tests/test-site-ui.py
+          "$RUNNER_TEMP/site-browser/bin/python" tests/test-season-snapshot.py
+      - name: Uložit náhledy tabulek
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: invictus-season-tables
+          path: ${{ runner.temp }}/invictus-snapshot-previews/*.png
+          if-no-files-found: ignore
+          retention-days: 7
 
   published:
     name: Potvrdit publikovanou verzi webu

@@ -6,7 +6,11 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ["index.html", "galerie.html", "gallery.js", "instagram.js", "script.js", "site-updates.css", "match-center-data.js", "match-center.js"]
+FILES = [
+    "index.html", "galerie.html", "havirovska-liga.html", "gallery.js", "instagram.js",
+    "script.js", "site-updates.css", "season-snapshot.css", "match-center-data.js", "match-center.js",
+    "data/season-snapshot.json", "assets/season-2026-27/standings-source.png", "assets/season-2026-27/scorers-source.png",
+]
 revision = os.environ.get("GITHUB_SHA", "manual-check")
 last_error = ""
 for attempt in range(18):
@@ -18,7 +22,7 @@ for attempt in range(18):
                 content = response.read(1_000_001)
                 if response.status != 200 or content != (ROOT / filename).read_bytes():
                     raise ValueError(filename + " zatím neodpovídá nasazené verzi.")
-        print("Ověřeno na https://invictus2011.cz/: úvod, galerie a všech šest souvisejících skriptů/stylů odpovídají publikované verzi.")
+        print("Ověřeno na https://invictus2011.cz/: všech " + str(len(FILES)) + " souborů včetně tabulek, údajů a zdrojových obrázků odpovídá publikované verzi.")
         sys.exit(0)
     except (OSError, ValueError) as error:
         last_error = str(error)

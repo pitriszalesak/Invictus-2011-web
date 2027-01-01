@@ -25,19 +25,35 @@ Sekce Instagram používá oficiální vložení veřejného profilu `@futsalinv
 
 ## Úvod, Instagram a mobilní galerie
 
-Úvodní stránka rozlišuje aktuální sezonu od archivních výsledků. Pokud nejsou nové ligové údaje ověřené, zobrazí odpovídající hlášení a odkazy na soupisku a galerii. Klubové novinky, fotografie a Instagram mají také vlastní přehled na úvodní stránce.
+Úvodní stránka rozlišuje aktuální sezonu od archivních výsledků. Průběžné pořadí a střelce z dodaného přehledu zobrazí i při nedostupnosti ligového zdroje; příští zápas čeká na ověřený rozpis. Klubové novinky, fotografie a Instagram mají také vlastní přehled na úvodní stránce.
 
 `instagram.js` načítá náhled až při otevření instagramové sekce. Při chybě nebo po 12 sekundách bez vytvořeného náhledu nabídne přímý odkaz a opakování. Přítomnost vloženého rámce neoznačuje jako ověřený živý obsah; Instagram může zobrazit přihlášení nebo obsah blokovat.
 
 `gallery.js` je společný pro úvodní i samostatnou galerii. Umožňuje ovládání tlačítky, šipkami, klávesou Escape a vodorovným tahem jednoho prstu. Vícedotykové gesto ponechává přiblížení prohlížeče. Mobilní ovládání respektuje bezpečné okraje displeje.
 
-Workflow **Web – úvod, Instagram a galerie** ověřuje změny v prohlížeči bez přístupu k ligovému zdroji. Po změně hlavní větve navíc porovná veřejně dostupné HTML, skripty a styl s nasazeným commitem. Testovací Instagram je oddělený od skutečného profilu.
+Workflow **Web – tabulky, úvod, Instagram a galerie** ověřuje změny v prohlížeči bez přístupu k ligovému zdroji. Po změně hlavní větve navíc porovná veřejně dostupné HTML, skripty, styly, data a zdrojové obrázky s nasazeným commitem. Testovací Instagram je oddělený od skutečného profilu.
 
 Lokální kontrola prohlížeče (Playwright 1.62.0 s nainstalovaným Chromium):
 
 ```bash
 python3 tests/test-site-ui.py
+python3 tests/test-season-snapshot.py
 ```
+
+## Průběžná tabulka a kluboví střelci 2026/27
+
+`data/season-snapshot.json` obsahuje přepis dvou obrázků dodaných klubem: `IMG_0647.png` (14 týmů) a `IMG_0645.png` (pět střelců). Datum 1. 1. 2027 označuje vložení, nikoli datum platnosti statistik. Pořadí při shodě bodů/gólů odpovídá podkladům. Pět uvedených střelců má dohromady 11 gólů; další tři týmové góly nikomu nepřiřazujeme bez podkladu.
+
+Původní PNG v `assets/season-2026-27` jsou zachována beze změny. Dekorativní výřezy přes SVG viewBox používají původní znaky a portréty vedle čitelného HTML textu. Tabulky fungují i bez JavaScriptu a jsou shodné na úvodu i na `havirovska-liga.html`. Na telefonu lze ligové statistiky posouvat do stran, přičemž klub zůstává viditelný.
+
+Po úpravě údajů spusťte:
+
+```bash
+node scripts/render-season-snapshot.mjs
+node scripts/render-season-snapshot.mjs --check
+```
+
+Generátor ověřuje bilance zápasů, body a součty gólů a aktualizuje obě tabulky i stav v `match-center-data.js`. Sám nic nestahuje z HFL. Automatická denní synchronizace zůstává samostatně v konceptu PR #14 a není součástí tohoto nasazení. Archivní výsledky a historické součty hráčů tímto přehledem neměníme.
 
 ## Obsah k doplnění
 

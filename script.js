@@ -141,6 +141,8 @@ const routeByHash = new Map([
   ["", "home"],
   ["#top", "home"],
   ["#sezona", "home"],
+  ["#aktualni-hfl", "home"],
+  ["#aktualni-strelci", "home"],
   ["#novinky", "news"],
   ["#klub", "club"],
   ["#rekordy", "club"],

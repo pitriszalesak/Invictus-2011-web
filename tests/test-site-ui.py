@@ -59,8 +59,9 @@ try:
 
         context, page = new_context()
         page.goto(BASE + "/index.html", wait_until="networkidle")
-        assert "čekají na ověření" in get_text(page, "[data-match-center-status]")
-        assert "rozpis ověřujeme" in get_text(page, "[data-next-match-card]")
+        assert "12. místo" in get_text(page, "[data-match-center-status]")
+        assert "6 bodů · 8 zápasů · dodaný přehled" in get_text(page, "[data-match-center-status]")
+        assert "Termín příštího zápasu ověřujeme" in get_text(page, "[data-next-match-card]")
         assert "září 2026" not in get_text(page, "[data-next-match-card]")
         assert "Před sezonou" not in get_text(page, "[data-match-center-status]")
         assert "Archivní" in get_text(page, "#recent-results-title")

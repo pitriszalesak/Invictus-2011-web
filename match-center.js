@@ -97,6 +97,7 @@
         : data.status.text;
     target.classList.toggle("has-match", hasMatch || Boolean(event));
     target.classList.toggle("is-unavailable", !hasMatch && !event && data.status.kind === "unavailable");
+    target.classList.toggle("is-manual", !hasMatch && !event && data.status.kind === "manual");
     target.innerHTML = `
       <span class="season-status-dot" aria-hidden="true"></span>
       <div>
@@ -173,6 +174,7 @@
   };
 
   const renderPendingMatch = (card, detailsCard) => {
+    const manualSnapshot = data.status.kind === "manual";
     card.className = "next-match-card is-pending";
     card.innerHTML = `
       <div class="match-card-topline">
@@ -189,10 +191,10 @@
       </div>
       <p class="match-card-copy">${escapeHtml(data.pending.description)}</p>
       <div class="match-card-actions">
-        <a class="button button-primary" href="soupiska.html">Poznej náš tým</a>
-        <a class="button button-ghost" href="galerie.html">Fotogalerie</a>
+        <a class="button button-primary" href="${manualSnapshot ? "#aktualni-hfl" : "soupiska.html"}">${manualSnapshot ? "Průběžná tabulka" : "Poznej náš tým"}</a>
+        <a class="button button-ghost" href="${manualSnapshot ? "#aktualni-strelci" : "galerie.html"}">${manualSnapshot ? "Kluboví střelci" : "Fotogalerie"}</a>
       </div>
-      <p class="match-updated">${data.status.kind === "unavailable" ? "Níže zobrazujeme poslední ověřené výsledky z archivu." : `Stav ověřen k ${escapeHtml(formatUpdatedDate(data.updatedAt))}`}</p>`;
+      <p class="match-updated">${manualSnapshot ? "Tabulka a střelci: ručně dodaný přehled. Jednotlivé výsledky níže jsou z archivu 2025/26." : data.status.kind === "unavailable" ? "Níže zobrazujeme poslední ověřené výsledky z archivu." : `Stav ověřen k ${escapeHtml(formatUpdatedDate(data.updatedAt))}`}</p>`;
 
     const visual = data.pending.visual;
     detailsCard.className = "match-details-card anniversary-season-card";

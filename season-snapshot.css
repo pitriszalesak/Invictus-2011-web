@@ -1,0 +1,103 @@
+.season-snapshot {
+  --snapshot-gold: #dab65e;
+  --snapshot-muted: #b0b1b8;
+  padding: clamp(3rem, 6vw, 5rem) max(1.25rem, calc((100vw - var(--max)) / 2));
+  color: #f3f3f4;
+  background: radial-gradient(ellipse at 95% 0, #3a302044, transparent 55%), #0b0c0f;
+  scroll-margin-top: 100px;
+}
+.snapshot-inner { max-width: var(--max); margin-inline: auto; min-width: 0; }
+.snapshot-heading { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 2rem; }
+.snapshot-kicker { margin: 0 0 .65rem; color: var(--snapshot-gold); font-size: .72rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+.snapshot-heading h2 { margin: 0; color: #f5f5f6; font-family: Arial, Helvetica, sans-serif; font-size: clamp(1.9rem, 4vw, 3.5rem); font-weight: 800; line-height: 1.1; }
+.snapshot-heading h2 em { color: #f5f5f6; }
+.snapshot-subtitle { margin: .75rem 0 0; color: var(--snapshot-muted); font-size: .9rem; }
+.snapshot-position { flex: 0 0 auto; display: grid; gap: .3rem; padding: 1rem 1.4rem; border: 1px solid #c7a34d77; border-radius: 16px; background: #141519; }
+.snapshot-position > span { color: var(--snapshot-gold); font-size: .68rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+.snapshot-position strong { font-size: 2rem; font-weight: 800; line-height: 1.25; }
+.snapshot-position small { color: #c6c6cd; font-size: .85rem; }
+.snapshot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; gap: 1.5rem; }
+.snapshot-card { min-width: 0; overflow: hidden; border: 1px solid #282a31; border-radius: 18px; background: #101216; }
+.snapshot-card-head { display: flex; align-items: center; justify-content: space-between; min-height: 80px; gap: 1rem; padding: 1.1rem 1.25rem; background: #191b21; }
+.snapshot-card-head h3 { margin: 0; color: var(--snapshot-gold); font-size: .85rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.snapshot-card-head > span { color: var(--snapshot-muted); font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.snapshot-card-head .snapshot-kicker { margin-bottom: .3rem; font-size: .56rem; }
+.snapshot-scorers .snapshot-card-head h3 { color: #f5f5f6; font-size: 1.2rem; letter-spacing: .02em; }
+.snapshot-card-head img { flex: 0 0 auto; width: 54px; height: 40px; object-fit: contain; }
+.snapshot-overflow { width: 100%; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-color: #9c8042 #191b21; }
+.snapshot-overflow:focus-visible { outline: 2px solid var(--snapshot-gold); outline-offset: -2px; }
+.snapshot-standing-table, .snapshot-scorer-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.snapshot-standing-table { --rank-width: 34px; --club-width: 212px; min-width: 620px; font-size: .82rem; }
+.snapshot-standing-table .snapshot-rank-col { width: var(--rank-width); }
+.snapshot-standing-table .snapshot-club-col { width: var(--club-width); }
+.snapshot-score-col { width: 70px; }
+.snapshot-points-col { width: 56px; }
+.snapshot-standing-table th, .snapshot-standing-table td { height: 45px; padding: .35rem .5rem; border-bottom: 1px solid #ffffff0b; background: #101216; color: #d3d4d9; text-align: center; }
+.snapshot-standing-table thead th, .snapshot-scorer-table thead th { height: 37px; background: #191b21; color: var(--snapshot-muted); font-size: .62rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.snapshot-standing-table abbr { text-decoration: none; }
+.snapshot-standing-table th:nth-child(2) { text-align: left; }
+.snapshot-standing-table tr > :first-child { position: sticky; left: 0; z-index: 1; padding-inline: .2rem; color: var(--snapshot-muted); font-weight: 700; }
+.snapshot-standing-table tr > :nth-child(2) { position: sticky; left: var(--rank-width); z-index: 1; box-shadow: 5px 0 8px #00000012; }
+.snapshot-standing-table tbody th { color: #ededf0; line-height: 1.35; }
+.snapshot-club, .snapshot-player { display: flex; align-items: center; gap: .7rem; }
+.snapshot-crest { display: block; flex: 0 0 30px; width: 30px; height: 30px; overflow: hidden; border-radius: 50%; }
+.snapshot-standing-table .snapshot-points { font-size: .94rem; font-weight: 800; }
+.snapshot-standing-table .snapshot-own > * { background: #2c2618; color: var(--snapshot-gold); }
+.snapshot-standing-table .snapshot-own > :first-child { box-shadow: inset 3px 0 #e0bf76; }
+.snapshot-standing-table .snapshot-own th { color: #fff1d2; }
+.snapshot-standing-table tbody tr:last-child > *, .snapshot-scorer-table tbody tr:last-child > * { border-bottom: 0; }
+.snapshot-scroll-hint { display: none; margin: 0; padding: .6rem 1rem; color: #d9c491; background: #201d16; font-size: .7rem; }
+.snapshot-table-note { margin: 0; padding: 1rem 1.2rem; color: var(--snapshot-muted); font-size: .68rem; line-height: 1.7; border-top: 1px solid #ffffff0b; }
+.snapshot-scorers { scroll-margin-top: 100px; }
+.snapshot-scorer-rank-col { width: 46px; }
+.snapshot-played-col { width: 66px; }
+.snapshot-goals-col { width: 62px; }
+.snapshot-scorer-table th, .snapshot-scorer-table td { padding: .6rem .45rem; border-bottom: 1px solid #ffffff0b; color: #c6c7cd; text-align: center; }
+.snapshot-scorer-table th:nth-child(2) { text-align: left; }
+.snapshot-scorer-table tbody th { color: #ededf0; font-size: 1rem; font-weight: 750; line-height: 1.3; }
+.snapshot-scorer-table tbody td { height: 105px; font-size: 1.05rem; font-weight: 700; }
+.snapshot-rank { display: grid; place-items: center; width: 26px; height: 26px; margin-inline: auto; border: 1px solid #ffffff2e; border-radius: 50%; color: #b5b6be; font-size: .65rem; }
+.snapshot-portrait { display: block; flex: 0 0 58px; width: 58px; height: 70px; overflow: hidden; border: 1px solid #ffffff2b; border-radius: 9px; background: #080808; }
+.snapshot-scorer-table .snapshot-goals { color: var(--snapshot-gold); font-size: 1.9rem; font-weight: 800; }
+.snapshot-leader { background: linear-gradient(90deg, #d5ab4f25, #d5ab4f03); }
+.snapshot-leader > :first-child { box-shadow: inset 3px 0 #e0bf76; }
+.snapshot-leader .snapshot-rank { color: #edcc7c; border-color: #b18f42; }
+.snapshot-leader th { color: #f3e1b5; }
+.snapshot-source { display: flex; min-height: 0; align-items: flex-start; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.4rem; padding: 0; border-top: 0; color: var(--snapshot-muted); text-align: left; text-transform: none; letter-spacing: normal; font-size: .7rem; line-height: 1.75; }
+.snapshot-source p { margin: 0; }
+.snapshot-source strong { color: #ddc58d; font-weight: 700; }
+.snapshot-source a { color: var(--snapshot-gold); text-underline-offset: .2em; }
+.snapshot-source a:focus-visible { outline: 2px solid var(--snapshot-gold); outline-offset: 4px; }
+.season-status.is-manual { border-color: #bda56f; }
+.season-status.is-manual .season-status-dot { background: #ad8c43; box-shadow: none; }
+@media (max-width: 1100px) {
+  .snapshot-grid { grid-template-columns: minmax(0, 1fr); }
+  .snapshot-scorer-table tbody td { height: 100px; }
+}
+@media (max-width: 720px) {
+  .snapshot-heading { align-items: start; flex-direction: column; }
+  .snapshot-position { width: 100%; grid-template-columns: 1fr auto; align-items: center; gap: .15rem 1rem; padding: .9rem 1rem; }
+  .snapshot-position strong { grid-column: 2; grid-row: 1 / 3; font-size: 1.6rem; }
+  .snapshot-position small { font-size: .78rem; }
+  .snapshot-card-head { padding: 1rem; }
+  .snapshot-scroll-hint { display: block; }
+  .snapshot-source { flex-direction: column; }
+}
+@media (max-width: 480px) {
+  .snapshot-standing-table { --rank-width: 30px; --club-width: 178px; }
+  .snapshot-standing-table th, .snapshot-standing-table td { padding-inline: .3rem; }
+  .snapshot-club { gap: .45rem; }
+  .snapshot-crest { flex-basis: 27px; width: 27px; height: 27px; }
+  .snapshot-scorer-rank-col { width: 28px; }
+  .snapshot-played-col { width: 46px; }
+  .snapshot-goals-col { width: 42px; }
+  .snapshot-scorer-table th, .snapshot-scorer-table td { padding-inline: .2rem; }
+  .snapshot-scorer-table thead th { font-size: .55rem; letter-spacing: .02em; }
+  .snapshot-scorer-table tbody th { font-size: .87rem; }
+  .snapshot-player { gap: .45rem; }
+  .snapshot-portrait { flex-basis: 40px; width: 40px; height: 49px; border-radius: 7px; }
+  .snapshot-rank { width: 21px; height: 21px; font-size: .55rem; }
+  .snapshot-scorer-table tbody td { height: 81px; }
+  .snapshot-scorer-table .snapshot-goals { font-size: 1.6rem; }
+  .snapshot-scorers .snapshot-card-head h3 { font-size: 1.05rem; }
+}
