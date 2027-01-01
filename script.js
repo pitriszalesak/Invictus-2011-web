@@ -126,71 +126,6 @@ toggle.addEventListener("click", () => {
   toggle.textContent = expanded ? "Skrýt část soupisky" : "Zobrazit celou soupisku";
 });
 
-const galleryLightbox = document.querySelector("#gallery-lightbox");
-const galleryLightboxImage = document.querySelector("#gallery-lightbox-image");
-const galleryLightboxCaption = document.querySelector("#gallery-lightbox-caption");
-const galleryLightboxCount = document.querySelector("#gallery-lightbox-count");
-const galleryLightboxClose = galleryLightbox.querySelector(".gallery-lightbox-close");
-const galleryLightboxPrevious = galleryLightbox.querySelector(".gallery-lightbox-prev");
-const galleryLightboxNext = galleryLightbox.querySelector(".gallery-lightbox-next");
-const galleryButtons = [...document.querySelectorAll(".gallery-open")];
-let activeGalleryIndex = 0;
-let lastGalleryTrigger = null;
-
-function showGalleryImage(index) {
-  activeGalleryIndex = (index + galleryButtons.length) % galleryButtons.length;
-  const button = galleryButtons[activeGalleryIndex];
-  const figure = button.closest(".gallery-item");
-  const image = button.querySelector("img");
-  const label = figure.querySelector("figcaption span")?.textContent.trim();
-  const description = figure.querySelector("figcaption p")?.textContent.trim() || image.alt;
-
-  galleryLightboxImage.src = image.currentSrc || image.src;
-  galleryLightboxImage.alt = image.alt;
-  galleryLightboxCaption.textContent = label ? `${label} — ${description}` : description;
-  galleryLightboxCount.textContent = `${activeGalleryIndex + 1} / ${galleryButtons.length}`;
-}
-
-function openGalleryImage(index, trigger) {
-  lastGalleryTrigger = trigger;
-  showGalleryImage(index);
-  galleryLightbox.showModal();
-  document.body.classList.add("modal-open");
-  galleryLightboxClose.focus();
-}
-
-function closeGalleryImage(restoreFocus = true) {
-  if (!galleryLightbox.open) return;
-  galleryLightbox.close();
-  document.body.classList.remove("modal-open");
-  if (restoreFocus) lastGalleryTrigger?.focus();
-  lastGalleryTrigger = null;
-}
-
-galleryButtons.forEach((button, index) => {
-  button.addEventListener("click", () => openGalleryImage(index, button));
-});
-galleryLightboxClose.addEventListener("click", () => closeGalleryImage());
-galleryLightboxPrevious.addEventListener("click", () => showGalleryImage(activeGalleryIndex - 1));
-galleryLightboxNext.addEventListener("click", () => showGalleryImage(activeGalleryIndex + 1));
-galleryLightbox.addEventListener("click", (event) => {
-  if (event.target === galleryLightbox) closeGalleryImage();
-});
-galleryLightbox.addEventListener("cancel", (event) => {
-  event.preventDefault();
-  closeGalleryImage();
-});
-galleryLightbox.addEventListener("keydown", (event) => {
-  if (event.key === "ArrowLeft") {
-    event.preventDefault();
-    showGalleryImage(activeGalleryIndex - 1);
-  }
-  if (event.key === "ArrowRight") {
-    event.preventDefault();
-    showGalleryImage(activeGalleryIndex + 1);
-  }
-});
-
 const menuButton = document.querySelector(".menu-button");
 const nav = document.querySelector("#main-nav");
 menuButton.addEventListener("click", () => {
@@ -226,46 +161,6 @@ const viewTitles = {
   contact: "Partneři a kontakt | Invictus 2011",
 };
 const viewSections = [...document.querySelectorAll("[data-view]")];
-let instagramScriptLoading = false;
-
-function loadInstagramEmbeds() {
-  if (window.instgrm?.Embeds?.process) {
-    window.instgrm.Embeds.process();
-    return;
-  }
-  if (instagramScriptLoading || document.querySelector("script[data-instagram-embed]")) return;
-
-  instagramScriptLoading = true;
-  const instagramScript = document.createElement("script");
-  instagramScript.src = "https://www.instagram.com/embed.js";
-  instagramScript.async = true;
-  instagramScript.dataset.instagramEmbed = "";
-  instagramScript.addEventListener("load", () => {
-    instagramScriptLoading = false;
-    window.instgrm?.Embeds?.process();
-  });
-  instagramScript.addEventListener("error", () => {
-    instagramScriptLoading = false;
-    instagramScript.remove();
-  });
-  document.body.append(instagramScript);
-}
-
-
-const instagramFeed = document.querySelector("[data-instagram-feed]");
-const instagramStatus = document.querySelector("[data-instagram-status]");
-const instagramUpdated = document.querySelector("[data-instagram-updated]");
-
-function loadInstagramFeed() {
-  if (!instagramFeed) return;
-
-  instagramFeed.setAttribute("aria-busy", "false");
-  instagramStatus.textContent = "Živý profil je aktivní";
-  instagramUpdated.textContent = "Aktualizováno přímo Instagramem";
-  document.querySelector(".instagram-live")?.classList.remove("is-fallback");
-  loadInstagramEmbeds();
-}
-
 function getRequestedView() {
   if (window.location.hash === "#obsah") {
     return document.body.dataset.currentView || "home";
@@ -282,7 +177,7 @@ function renderView() {
   document.title = viewTitles[requestedView];
 
   if (requestedView === "instagram") {
-    window.requestAnimationFrame(loadInstagramFeed);
+    window.requestAnimationFrame(() => window.InvictusInstagram?.load());
   }
 
   nav.querySelectorAll("a").forEach((link) => {
@@ -299,9 +194,7 @@ function renderView() {
     document.body.classList.remove("modal-open");
     lastPlayerTrigger = null;
   }
-  if (requestedView !== "gallery" && galleryLightbox.open) {
-    closeGalleryImage(false);
-  }
+  if (requestedView !== "gallery") window.InvictusGallery?.close(false);
 
   window.requestAnimationFrame(() => {
     const hash = window.location.hash;
