@@ -15,7 +15,7 @@
   const statusLabels = {
     complete: "Výsledek doložen",
     partial: "Částečný archiv",
-    current: "Probíhající sezona"
+    current: "Aktuální sezona"
   };
 
   const seasonId = (season) => `sezona-${season.replace("/", "-")}`;
@@ -40,10 +40,10 @@
     <article class="season-archive-card is-${escapeHtml(season.status)}" id="${seasonId(season.season)}">
       <div class="season-archive-media">
         ${renderPhoto(season)}
-        <figure class="season-archive-kit">
+        ${season.kitPhoto ? `<figure class="season-archive-kit">
           <img src="${escapeHtml(season.kitPhoto)}" alt="Dres Invictu používaný v sezoně ${escapeHtml(season.season)} – ${escapeHtml(season.kitLabel)}" width="720" height="960" loading="lazy">
           <figcaption><span>Dres sezony</span><strong>${escapeHtml(season.kitLabel)}</strong></figcaption>
-        </figure>
+        </figure>` : ""}
       </div>
       <div class="season-archive-body">
         <header class="season-archive-card-head">
@@ -84,5 +84,7 @@
     render(button.dataset.archiveFilter);
   }));
 
+  window.renderSeasonArchive = () => render(filters.find((button) => button.classList.contains("is-active"))?.dataset.archiveFilter || "all");
   render();
 })();
+

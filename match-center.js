@@ -1,5 +1,8 @@
-(() => {
-  const data = window.MATCH_CENTER_DATA;
+(async () => {
+  const snapshot = await (window.HFL?.ready || Promise.resolve(null));
+  const data = window.HFL
+    ? window.HFL.matchCenterData(window.MATCH_CENTER_DATA, snapshot)
+    : window.MATCH_CENTER_DATA;
   if (!data) return;
   const localTimeZone = "Europe/Prague";
 
@@ -34,7 +37,8 @@
     if (!parsed) return "—";
     return new Intl.DateTimeFormat("cs-CZ", {
       day: "numeric",
-      month: "numeric"
+      month: "numeric",
+      timeZone: localTimeZone
     }).format(parsed);
   };
 
@@ -50,9 +54,9 @@
 
   const formatUpdatedDate = (value) => {
     if (!value) return "—";
-    const parsed = parseDate(`${value}T12:00:00`);
+    const parsed = parseDate(value.length === 10 ? `${value}T12:00:00` : value);
     return parsed
-      ? new Intl.DateTimeFormat("cs-CZ").format(parsed)
+      ? new Intl.DateTimeFormat("cs-CZ", { timeZone: localTimeZone }).format(parsed)
       : value;
   };
 
@@ -66,10 +70,10 @@
     return { className: "is-draw", label: "Remíza", short: "R" };
   };
 
-  const logoMarkup = (team, large = false) => `
+  const logoMarkup = (team, large = false) => team.logo ? `
     <span class="team-logo${large ? " team-logo-large" : ""}">
       <img src="${escapeHtml(team.logo)}" alt="" width="128" height="128" loading="lazy">
-    </span>`;
+    </span>` : `<span class="team-logo${large ? " team-logo-large" : ""} team-logo-fallback" aria-hidden="true">${escapeHtml(team.name.split(/\s+/).slice(0, 2).map((part) => part[0]).join(""))}</span>`;
 
   const getFeaturedEvent = () => {
     const event = data.featuredEvent;
@@ -189,7 +193,7 @@
         <a class="button button-primary" href="souteze.html">Přehled soutěží</a>
         <a class="button button-ghost" href="${escapeHtml(data.pending.officialUrl)}" target="_blank" rel="noopener">Futsal Havířov ↗</a>
       </div>
-      <p class="match-updated">Stav ověřen k ${escapeHtml(formatUpdatedDate(data.updatedAt))}</p>`;
+      ${data.updatedAt ? `<p class="match-updated">Data načtena ${escapeHtml(formatUpdatedDate(data.updatedAt))}</p>` : ""}`;
 
     const visual = data.pending.visual;
     detailsCard.className = "match-details-card anniversary-season-card";
@@ -454,7 +458,7 @@
     if (!target) return;
     const results = data.recentResults.slice(0, 5);
     if (!results.length) {
-      target.innerHTML = '<p class="match-center-empty">Výsledky budou doplněny po prvních utkáních.</p>';
+      target.innerHTML = '<header class="recent-results-head"><h2 id="recent-results-title">Poslední <em>výsledky.</em></h2></header><p class="match-center-empty">Výsledky budou doplněny po jejich zveřejnění ligou.</p>';
       return;
     }
 
@@ -469,7 +473,7 @@
       <header class="recent-results-head">
         <div>
           <p class="eyebrow">${escapeHtml(data.recentResultsTitle)}</p>
-          <h2 id="recent-results-title">Posledních <em>pět.</em></h2>
+          <h2 id="recent-results-title">Poslední <em>výsledky.</em></h2>
         </div>
         <div class="recent-form-summary">
           <div>
@@ -484,19 +488,19 @@
           </div>
         </div>
       </header>
-      <div class="recent-results-layout">
+      <div class="recent-results-layout${results.length === 1 ? " is-single" : ""}">
         ${renderFeaturedResult(results[0])}
-        <div class="recent-result-list">
+        ${results.length > 1 ? `<div class="recent-result-list">
           <div class="recent-result-list-head">
-            <span>Čtyři předchozí zápasy</span>
+            <span>Předchozí zápasy</span>
             <small>Skóre z pohledu Invictu</small>
           </div>
           ${results.slice(1).map(renderResultRow).join("")}
-        </div>
+        </div>` : ""}
       </div>
       <div class="recent-results-footer">
         <p>Výsledky ověřeny ve <a href="${escapeHtml(data.resultsSourceUrl)}" target="_blank" rel="noopener">veřejné databázi Futsalu Havířov</a> · ${escapeHtml(formatUpdatedDate(data.resultsUpdatedAt))}</p>
-        <a href="${escapeHtml(data.seasonArchiveUrl)}">Celá sezona 2025/26 →</a>
+        <a href="${escapeHtml(data.seasonArchiveUrl)}">Celá sezona ${escapeHtml(data.recentResultsSeason || data.season)} →</a>
       </div>`;
   };
 
@@ -514,3 +518,4 @@
     renderMatchCenter();
   }
 })();
+
