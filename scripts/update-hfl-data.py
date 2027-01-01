@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zoneinfo import ZoneInfo
 
 SOURCE_URL = "https://www.futsalhavirov.cz/klub/invictus-2011/"
@@ -23,6 +23,12 @@ TEAM = "Invictus 2011"
 
 class SourceError(ValueError):
     pass
+
+
+class OfficialRedirects(HTTPRedirectHandler):
+    def redirect_request(self, request, response, code, message, headers, new_url):
+        official_link(new_url)
+        return super().redirect_request(request, response, code, message, headers, new_url)
 
 
 def normalize(value):
@@ -168,7 +174,9 @@ def parse_standings(tables, season):
                 raise SourceError("Nesouhlasí počet odehraných zápasů v ligové tabulce.")
             standings.append(row)
         teams = [normalize(row["team"]) for row in standings]
-        if len(standings) < 2 or normalize(TEAM) not in teams or len(set(teams)) != len(teams):
+        if normalize(TEAM) not in teams:
+            continue
+        if len(standings) < 2 or len(set(teams)) != len(teams):
             raise SourceError("Ligová tabulka je prázdná, duplicitní nebo v ní chybí Invictus.")
         candidates.append((table["caption"], standings))
     if len(candidates) != 1:
@@ -241,21 +249,88 @@ def parse_matches(tables, season):
     return sorted(matches.values(), key=lambda match: match["start"])
 
 
-def build_snapshot(html, season, now=None):
-    if not re.fullmatch(r"20\d{2}/\d{2}", season) or (int(season[:4]) + 1) % 100 != int(season[-2:]):
-        raise SourceError("Neplatný ročník soutěže.")
+def infer_season(tables, now):
+    seasons = set()
+    for table in tables:
+        headers, rows = table_rows(table)
+        match = re.search(r"(?<!\d)(20\d{2})\s*[/–-]\s*(?:20)?(\d{2})(?!\d)", table["caption"])
+        if match and column(headers, "body", "b", "pts") is not None and any(normalize(TEAM) in [normalize(text(cell)) for cell in row] for row in rows):
+            if (int(match[1]) + 1) % 100 == int(match[2]):
+                seasons.add(f"{match[1]}/{match[2]}")
+    if not seasons:
+        raise SourceError("Zdroj neobsahuje aktuální ročník soutěže.")
+    today = now.astimezone(PRAGUE)
+    current_year = today.year - (today.month < 7)
+    eligible = [season for season in seasons if int(season[:4]) <= current_year]
+    return max(eligible or seasons)
+
+
+def parse_players(tables):
+    players = {}
+    for table in tables:
+        headers, rows = table_rows(table)
+        name = column(headers, "hrac", "jmenoaprijmeni", "player")
+        indices = {"matches": column(headers, "z", "zapasy"), "goals": column(headers, "g", "goly"), "yellow": column(headers, "zk", "zlutekarty"), "red": column(headers, "ck", "cervenekarty")}
+        if name is None or any(index is None for index in indices.values()):
+            continue
+        for cells in rows:
+            if len(cells) != len(headers):
+                raise SourceError("Neúplný řádek hráčské statistiky.")
+            link = next((link for link in cells[name]["links"] if "/hrac/" in link), None)
+            if not link or not text(cells[name]):
+                raise SourceError("U hráče chybí oficiální profil.")
+            profile = official_link(link)
+            row = {"name": text(cells[name]), "profile": profile, **{key: integer(text(cells[index])) for key, index in indices.items()}}
+            if profile in players and players[profile] != row:
+                raise SourceError("Zdroj obsahuje rozporné hráčské statistiky.")
+            players[profile] = row
+    if not players:
+        raise SourceError("Ve zdroji chybí ověřitelná hráčská statistika.")
+    return list(players.values())
+
+
+def enrich_player_metadata(players, path=Path("players-data.js")):
+    if not path.exists():
+        return
+    content = path.read_text(encoding="utf-8-sig")
+    assignment = re.search(r"window\.playersData\s*=\s*", content)
+    if not assignment:
+        return
+    legacy, _ = json.JSONDecoder().raw_decode(content[assignment.end():])
+    known = {normalize(player["name"]): player for player in legacy}
+    for player in players:
+        original = known.get(normalize(player["name"]), {})
+        image = original.get("image")
+        if image and re.fullmatch(r"[a-zA-Z0-9._-]+\.(?:png|jpe?g|webp)", image):
+            player["image"] = image
+        old_rows = [row for row in original.get("breakdown", []) if normalize(row.get("team", "")) == normalize(TEAM) and row.get("season", "9999")[:4] <= "2025"]
+        player["baselineMatches"] = sum(row.get("matches", 0) for row in old_rows)
+        player["baselineGoals"] = sum(row.get("goals", 0) for row in old_rows)
+
+
+def build_snapshot(html, season="auto", now=None):
+    now = now or datetime.now(timezone.utc)
     parser = Tables()
     parser.feed(html)
+    if season == "auto":
+        season = infer_season(parser.tables, now)
+    if not re.fullmatch(r"20\d{2}/\d{2}", season) or (int(season[:4]) + 1) % 100 != int(season[-2:]):
+        raise SourceError("Neplatný ročník soutěže.")
     caption, standings = parse_standings(parser.tables, season)
+    players = parse_players(parser.tables)
+    enrich_player_metadata(players)
+    updated = now.isoformat(timespec="seconds")
     return {
         "schemaVersion": 1,
         "season": season,
         "competition": "Havířovská futsalová liga",
         "caption": caption,
         "sourceUrl": SOURCE_URL,
-        "updatedAt": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
+        "updatedAt": updated,
         "standings": standings,
         "matches": parse_matches(parser.tables, season),
+        "players": players,
+        "seasonStats": {season: {"updatedAt": updated, "team": next(row for row in standings if normalize(row["team"]) == normalize(TEAM)), "players": players}},
     }
 
 
@@ -263,7 +338,7 @@ def download_source(url=SOURCE_URL):
     request = Request(official_link(url), headers={"User-Agent": "Invictus2011WebsiteUpdater/1.0 (+https://invictus2011.cz)"})
     for attempt in range(3):
         try:
-            with urlopen(request, timeout=20) as response:
+            with build_opener(OfficialRedirects()).open(request, timeout=20) as response:
                 raw = response.read(4_000_001)
                 if len(raw) > 4_000_000:
                     raise SourceError("Odpověď ligového webu je příliš velká.")
@@ -275,8 +350,17 @@ def download_source(url=SOURCE_URL):
 
 
 def refresh(output, season):
-    snapshot = build_snapshot(download_source(), season)
     output = Path(output)
+    previous = None
+    if output.exists():
+        try:
+            previous = json.loads(output.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            pass
+    snapshot = build_snapshot(download_source(), season)
+    if isinstance(previous, dict) and previous.get("sourceUrl") == SOURCE_URL:
+        old_seasons = {key: value for key, value in previous.get("seasonStats", {}).items() if re.fullmatch(r"20\d{2}/\d{2}", key) and key != snapshot["season"]}
+        snapshot["seasonStats"] = {**old_seasons, **snapshot["seasonStats"]}
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = None
     try:
@@ -293,7 +377,7 @@ def refresh(output, season):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--season", default="2026/27")
+    parser.add_argument("--season", default="auto")
     parser.add_argument("--output", type=Path, default=Path("data/hfl.json"))
     parser.add_argument("--inspect", action="store_true", help="Inspect public source table headings without publishing data.")
     args = parser.parse_args()

@@ -1,4 +1,4 @@
-name: HFL – tabulka, výsledky a rozpis
+name: HFL – denní aktualizace statistik
 
 on:
   schedule:
@@ -10,6 +10,10 @@ on:
       - "scripts/update-hfl-data.py"
       - "hfl-live.js"
       - "hfl-live.css"
+      - "hfl-statistics.js"
+      - "page.js"
+      - "historical-stats.js"
+      - "season-archive.js"
       - "match-center.js"
       - "index.html"
       - "havirovska-liga.html"
@@ -20,6 +24,10 @@ on:
       - "scripts/update-hfl-data.py"
       - "hfl-live.js"
       - "hfl-live.css"
+      - "hfl-statistics.js"
+      - "page.js"
+      - "historical-stats.js"
+      - "season-archive.js"
       - "match-center.js"
       - "index.html"
       - "havirovska-liga.html"
@@ -45,20 +53,33 @@ jobs:
       - name: Ověřit napojení zápasového centra
         run: node --test tests/hfl-live.test.cjs
       - name: Ověřit JavaScript
-        run: node --check hfl-live.js && node --check match-center.js
+        run: node --check hfl-live.js && node --check hfl-statistics.js && node --check match-center.js && node --check historical-stats.js && node --check season-archive.js && node --check page.js
+
+  browser-check:
+    name: Ověřit web na mobilu (testovací data)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Připravit prohlížeč pro test
+        run: |
+          python3 -m venv "$RUNNER_TEMP/hfl-browser"
+          "$RUNNER_TEMP/hfl-browser/bin/python" -m pip install playwright==1.62.0
+          "$RUNNER_TEMP/hfl-browser/bin/python" -m playwright install --with-deps chromium
+      - name: Ověřit tabulky, profily a výpadek zdroje
+        run: '"$RUNNER_TEMP/hfl-browser/bin/python" tests/browser-hfl.py'
 
   source-check:
     name: Ověřit dostupnost živého zdroje
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 3
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - name: Načíst aktuální data bez publikování
         run: |
-          python3 scripts/update-hfl-data.py --inspect
-          python3 scripts/update-hfl-data.py --season 2026/27 --output "$RUNNER_TEMP/hfl-preview.json"
+          python3 scripts/update-hfl-data.py --output "$RUNNER_TEMP/hfl-preview.json"
           cat "$RUNNER_TEMP/hfl-preview.json"
 
   refresh:
@@ -74,7 +95,7 @@ jobs:
         with:
           ref: main
       - name: Načíst a zkontrolovat oficiální tabulku a zápasy
-        run: python3 scripts/update-hfl-data.py --season 2026/27 --output data/hfl.json
+        run: python3 scripts/update-hfl-data.py --output data/hfl.json
       - name: Uložit ověřená data
         shell: bash
         run: |

@@ -100,7 +100,7 @@
       <section class="history-ranking-card" aria-labelledby="${ranking.key}-ranking-title">
         <div class="history-ranking-leader">
           <figure class="history-ranking-photo">
-            <img src="${ranking.image}" alt="${escapeHtml(ranking.imageAlt)}" width="1024" height="1400" loading="lazy">
+            ${ranking.image ? `<img src="${ranking.image}" alt="${escapeHtml(ranking.imageAlt)}" width="1024" height="1400" loading="lazy">` : `<span class="history-ranking-kicker">${escapeHtml(leader.name)}</span>`}
           </figure>
           <div class="history-ranking-leader-copy">
             <span class="history-ranking-kicker">${escapeHtml(ranking.kicker)}</span>
@@ -175,6 +175,7 @@
   };
 
   window.HISTORICAL_STATS = historicalStats;
+  window.renderHistoricalStats = renderHistoricalStats;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", renderHistoricalStats, { once: true });
@@ -182,3 +183,4 @@
     renderHistoricalStats();
   }
 })();
+

@@ -5,6 +5,7 @@ const vm = require("node:vm");
 const fs = require("node:fs");
 const path = require("node:path");
 const HFL = require("../hfl-live.js");
+const STATS = require("../hfl-statistics.js");
 const root = path.resolve(__dirname, "..");
 const result = spawnSync("python3", ["-c", "import importlib.util,json; from pathlib import Path; s=importlib.util.spec_from_file_location('hfl','scripts/update-hfl-data.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); print(json.dumps(m.build_snapshot(Path('tests/fixtures/hfl-team.html').read_text(encoding='utf-8'),'2026/27')))"] , { cwd: root, encoding: "utf8" });
 assert.equal(result.status, 0, result.stderr);
@@ -67,4 +68,32 @@ test("keeps historical results explicitly historical when synchronization is una
   assert.equal(merged.updatedAt, null);
   assert.equal(merged.recentResultsSeason, "2025/26");
   assert.match(merged.status.label, /nejsou dostupná/);
+});
+
+test("merges player seasons without duplicating them or dropping other clubs", () => {
+  const baseline = [{ season: "2025/26", team: "Invictus 2011", matches: 10, goals: 4, yellow: 2, red: 0 }, { season: "2026/27", team: "Jiný klub", matches: 2, goals: 1, yellow: 0, red: 0 }];
+  const once = STATS.careerRows(baseline, data, "Testovací hráč");
+  assert.equal(once.length, 3);
+  assert.deepEqual(STATS.careerRows(once, data, "Testovací hráč"), once);
+  assert.deepEqual(STATS.totals(once), { matches: 13, goals: 7, yellow: 3, red: 0 });
+});
+
+test("adds only new HFL seasons to the verified historical baseline", () => {
+  assert.deepEqual(STATS.teamContributions(data, "2025/26"), { matches: 1, goals: 2, seasons: 1 });
+  assert.deepEqual(STATS.teamContributions(data, "2026/27"), { matches: 0, goals: 0, seasons: 0 });
+});
+
+test("updates historical rankings from a stable baseline", () => {
+  const baseline = [{ key: "goals", image: "known.webp", rows: [{ name: "Testovací hráč", value: 10 }] }];
+  const once = STATS.rankings(baseline, data);
+  assert.equal(once[0].rows[0].value, 12);
+  assert.deepEqual(STATS.rankings(baseline, data), once);
+  assert.equal(baseline[0].rows[0].value, 10);
+});
+
+test("client accepts a valid new season without requiring a release", () => {
+  const future = structuredClone(data);
+  future.season = "2027/28";
+  future.seasonStats = { "2027/28": future.seasonStats["2026/27"] };
+  assert.equal(HFL.validateData(future), future);
 });

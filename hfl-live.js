@@ -1,9 +1,10 @@
 (function (root) {
   "use strict";
-  const SEASON = "2026/27";
   const SOURCE = "https://www.futsalhavirov.cz/klub/invictus-2011/";
   const REMOTE = "https://raw.githubusercontent.com/pitriszalesak/Invictus-2011-web/main/data/hfl.json";
-  const CACHE_KEY = `invictus-hfl-${SEASON}`;
+  const CACHE_KEY = "invictus-hfl-v1";
+  const SCRIPT_URL = root.document?.currentScript?.src;
+  const validSeason = (value) => /^20\d{2}\/\d{2}$/.test(value) && (Number(value.slice(0, 4)) + 1) % 100 === Number(value.slice(-2));
   const normalize = (value) => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
   const isInvictus = (name) => normalize(name) === "invictus2011";
   const nonnegative = (value) => Number.isInteger(value) && value >= 0;
@@ -15,7 +16,7 @@
   };
 
   function validateData(data) {
-    if (data?.schemaVersion !== 1 || data.season !== SEASON || typeof data.caption !== "string" || typeof data.competition !== "string"
+    if (data?.schemaVersion !== 1 || !validSeason(data.season) || typeof data.caption !== "string" || typeof data.competition !== "string"
       || !Number.isFinite(Date.parse(data.updatedAt)) || !officialUrl(data.sourceUrl)
       || !Array.isArray(data.standings) || data.standings.length < 2 || !Array.isArray(data.matches)) throw new Error("Neplatná ligová data.");
     const teams = new Set();
@@ -32,6 +33,20 @@
         || typeof match.home !== "string" || typeof match.away !== "string" || (!isInvictus(match.home) && !isInvictus(match.away))
         || !officialUrl(match.url) || (!hasScore && !noScore) || !["played", "scheduled", "postponed", "cancelled"].includes(match.status)
         || (match.status === "played" && !hasScore) || (match.status === "scheduled" && !noScore)) throw new Error("Neplatný zápas.");
+    }
+    const validatePlayers = (players) => {
+      if (!Array.isArray(players) || !players.length) throw new Error("Chybí hráčské statistiky.");
+      for (const player of players) {
+        if (typeof player.name !== "string" || !player.name.trim() || !officialUrl(player.profile)
+          || !["matches", "goals", "yellow", "red"].every((key) => nonnegative(player[key]))) throw new Error("Neplatná hráčská statistika.");
+      }
+    };
+    validatePlayers(data.players);
+    if (!data.seasonStats || typeof data.seasonStats !== "object" || !data.seasonStats[data.season]) throw new Error("Chybí sezonní součty.");
+    for (const [season, record] of Object.entries(data.seasonStats)) {
+      if (!validSeason(season) || !Number.isFinite(Date.parse(record.updatedAt)) || !record.team || !isInvictus(record.team.team)
+        || !["played", "goalsFor", "goalsAgainst", "points"].every((key) => nonnegative(record.team[key]))) throw new Error("Neplatné sezonní součty.");
+      validatePlayers(record.players);
     }
     return data;
   }
@@ -147,6 +162,24 @@
     return wrapper;
   }
 
+  function playersTable(data) {
+    const { wrapper, body } = createTable(["Hráč", "Zápasy", "Góly", "ŽK", "ČK"], `Hráčské statistiky Invictusu ${data.season}`);
+    const players = [...data.players].sort((a, b) => b.goals - a.goals || b.matches - a.matches || a.name.localeCompare(b.name, "cs"));
+    for (const player of players) {
+      const row = element("tr");
+      const name = element("th");
+      name.scope = "row";
+      const link = element("a", player.name);
+      link.href = player.profile;
+      link.target = "_blank";
+      link.rel = "noopener";
+      name.append(link);
+      row.append(name, ...["matches", "goals", "yellow", "red"].map((key) => element("td", player[key])));
+      body.append(row);
+    }
+    return wrapper;
+  }
+
   function renderDashboards(data, cached = false) {
     for (const section of root.document.querySelectorAll("[data-hfl-live]")) {
       const status = section.querySelector("[data-hfl-status]");
@@ -162,11 +195,12 @@
       const { results, upcoming } = currentMatches(data);
       section.querySelector("[data-hfl-upcoming]")?.replaceChildren(matchesTable(upcoming, true));
       section.querySelector("[data-hfl-results]")?.replaceChildren(matchesTable(results, false));
+      section.querySelector("[data-hfl-players]")?.replaceChildren(playersTable(data));
     }
   }
 
   async function loadData() {
-    for (const url of [REMOTE, "data/hfl.json"]) {
+    for (const url of [REMOTE, new URL("data/hfl.json", SCRIPT_URL || root.location.href).href]) {
       const controller = new AbortController();
       const timeout = root.setTimeout(() => controller.abort(), 5000);
       try {
@@ -190,5 +224,11 @@
   if (root.document) {
     root.HFL = api;
     api.ready = loadData();
+    if (SCRIPT_URL) {
+      const script = root.document.createElement("script");
+      script.src = new URL("hfl-statistics.js?v=hfl-daily-v1", SCRIPT_URL).href;
+      script.async = true;
+      root.document.head.append(script);
+    }
   }
 })(typeof window !== "undefined" ? window : globalThis);

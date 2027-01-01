@@ -92,6 +92,41 @@ class HflSyncTests(unittest.TestCase):
                 SYNC.refresh(output, "2026/27")
             self.assertEqual(json.loads(output.read_text())["season"], "2026/27")
 
+    def test_detects_new_seasons_without_a_code_change(self):
+        data = SYNC.build_snapshot(HTML, "auto", NOW)
+        self.assertEqual(data["season"], "2026/27")
+        future = HTML.replace("2026", "YEAR_A").replace("2027", "2028").replace("YEAR_A", "2027").replace("2027/27", "2027/28")
+        data = SYNC.build_snapshot(future, "auto", datetime(2027, 9, 1, tzinfo=timezone.utc))
+        self.assertEqual(data["season"], "2027/28")
+
+    def test_imports_all_published_player_counters(self):
+        data = self.snapshot()
+        self.assertEqual(len(data["players"]), 2)
+        self.assertEqual({key: data["players"][0][key] for key in ("matches", "goals", "yellow", "red")}, {"matches": 1, "goals": 2, "yellow": 1, "red": 0})
+        self.assertEqual(data["seasonStats"]["2026/27"]["team"]["played"], 1)
+
+    def test_missing_player_statistics_do_not_become_zero(self):
+        with self.assertRaises(SYNC.SourceError):
+            self.snapshot(HTML.replace("<td>1</td><td>2</td><td>1</td><td>0</td>", "<td>1</td><td></td><td>1</td><td>0</td>"))
+
+    def test_rollover_retains_observed_previous_seasons(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "hfl.json"
+            previous = self.snapshot()
+            previous["seasonStats"]["2025/26"] = previous["seasonStats"]["2026/27"]
+            output.write_text(json.dumps(previous))
+            with patch.object(SYNC, "download_source", return_value=HTML):
+                result = SYNC.refresh(output, "auto")
+            self.assertIn("2025/26", result["seasonStats"])
+            self.assertIn("2026/27", result["seasonStats"])
+
+    def test_rejects_redirects_outside_the_official_https_hosts(self):
+        from urllib.request import Request
+        handler = SYNC.OfficialRedirects()
+        for target in ("https://example.com/", "http://www.futsalhavirov.cz/", "http://127.0.0.1/"):
+            with self.subTest(target=target), self.assertRaises(SYNC.SourceError):
+                handler.redirect_request(Request(SYNC.SOURCE_URL), None, 302, "Found", {}, target)
+
 
 if __name__ == "__main__":
     unittest.main()
