@@ -119,7 +119,7 @@ const profilePage = (player, players, index, updatedAt) => {
   const url = `${BASE_URL}/hraci/${player.slug}.html`;
   const image = absolutePlayerImage(player);
   const hasStatistics = Number.isInteger(player.matches) && Number.isInteger(player.goals);
-  const description = `${player.name} – ${player.position.toLowerCase()} futsalového klubu Invictus 2011.${hasStatistics ? ` ${player.matches} zápasů a ${player.goals} gólů v dostupné evidenci Futsalu Havířov.` : ""}`;
+  const description = `${player.name} – ${player.position.toLowerCase()}${player.captain ? " a kapitán" : ""} futsalového klubu Invictus 2011.${hasStatistics ? ` ${player.matches} zápasů a ${player.goals} gólů v dostupné evidenci Futsalu Havířov.` : ""}`;
   const nameParts = player.name.trim().split(/\s+/);
   const schema = {
     "@context": "https://schema.org",
@@ -142,6 +142,7 @@ const profilePage = (player, players, index, updatedAt) => {
       delete schema[key];
     }
   });
+  const captainBadge = player.captain ? "<abbr class=\"player-captain\" title=\"Kapitán týmu\" aria-label=\"Kapitán týmu\">K</abbr>" : "";
   const portrait = playerImage(player)
     ? `<img src="${playerImage(player)}" alt="${escapeHtml(player.name)} – ${escapeHtml(player.position.toLowerCase())} Invictus 2011" width="840" height="800">`
     : `<span aria-hidden="true">${escapeHtml(player.initials || initials(player.name))}</span>`;
@@ -177,7 +178,7 @@ const profilePage = (player, players, index, updatedAt) => {
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=orlice-20260726">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=orlice-20260726">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="../player-portraits.css?v=bust-20270102-v1">
+  <link rel="stylesheet" href="../player-portraits.css?v=bust-20270102-v2-captain">
   <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
 </head>
 <body class="standalone-section-page player-profile-page">
@@ -215,6 +216,7 @@ const profilePage = (player, players, index, updatedAt) => {
           <p class="eyebrow">Hráčský profil · Invictus 2011</p>
           <div class="player-profile-role">
             <span>${escapeHtml(formatNumber(player.number))}</span>
+            ${captainBadge}
             <strong>${escapeHtml(player.position)}</strong>
           </div>
           <h1 id="player-name">${escapeHtml(player.name)}</h1>

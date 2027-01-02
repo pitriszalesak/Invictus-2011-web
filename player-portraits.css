@@ -11,3 +11,6 @@
 .modal-portrait{min-height:0;height:auto;aspect-ratio:1.05;align-self:start}
 .modal-portrait img{width:100%;height:auto;aspect-ratio:1.05;object-fit:cover;object-position:center;filter:none}
 @media(max-width:600px){.player-card .player-info{padding:.75rem .65rem .85rem}}
+
+.player-captain{display:inline-grid;place-items:center;align-self:center;flex-shrink:0;min-width:1.2rem;height:1.2rem;padding:0 .2rem;border:1px solid var(--gold);color:var(--gold-light);background:rgba(193,161,67,.1);font:800 .7rem/1 Arial,sans-serif;letter-spacing:0;text-decoration:none;vertical-align:middle;cursor:inherit}
+.player-captain[hidden]{display:none}

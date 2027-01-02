@@ -320,6 +320,7 @@ window.playersData = [
         "position": "Útočník",
         "name": "Jakub Čespiva",
         "slug": "jakub-cespiva",
+        "captain": true,
         "image": "jakub-cespiva-bust-2026-27.webp",
         "initials": null,
         "birth": "10.2.1993",

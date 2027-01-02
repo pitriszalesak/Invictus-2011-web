@@ -34,7 +34,7 @@ sortedPlayers.forEach((player) => {
   const card = document.createElement("a");
   card.className = `player-card${player.image ? "" : " missing"}`;
   card.href = `hraci/${player.slug}.html`;
-  card.setAttribute("aria-label", `Otevřít profil hráče ${player.name}`);
+  card.setAttribute("aria-label", `Otevřít profil hráče ${player.name}${player.captain ? ", kapitán týmu" : ""}`);
   if (!player.image) card.dataset.initials = player.initials;
 
   if (player.image) {
@@ -49,7 +49,8 @@ sortedPlayers.forEach((player) => {
 
   const info = document.createElement("div");
   info.className = "player-info";
-  info.innerHTML = `<div class="player-role"><span class="player-number">${formatJerseyNumber(player.number)}</span><span class="player-position">${player.position}</span></div><h3>${player.name}</h3>`;
+  const captainBadge = player.captain ? "<abbr class=\"player-captain\" title=\"Kapitán týmu\" aria-label=\"Kapitán týmu\">K</abbr>" : "";
+  info.innerHTML = `<div class="player-role"><span class="player-number">${formatJerseyNumber(player.number)}</span>${captainBadge}<span class="player-position">${player.position}</span></div><h3>${player.name}</h3>`;
   card.append(info);
   grid.append(card);
 });
@@ -62,6 +63,7 @@ function openPlayer(player, trigger) {
   lastPlayerTrigger = trigger;
   document.querySelector("#modal-player-number").textContent = formatJerseyNumber(player.number);
   document.querySelector("#modal-player-position").textContent = player.position;
+  document.querySelector("#modal-player-captain").hidden = !player.captain;
   document.querySelector("#modal-player-name").textContent = player.name;
   document.querySelector("#modal-player-birth").textContent = player.birth || "Neuvedeno";
   document.querySelector("#modal-matches").textContent = formatPlayerStat(player.matches);
