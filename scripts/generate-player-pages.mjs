@@ -47,6 +47,7 @@ const sortPlayers = (players) => players
   });
 
 const formatNumber = (number) => Number.isInteger(number) ? `#${number}` : "—";
+const formatStat = (value) => Number.isInteger(value) && value >= 0 ? value : "—";
 
 const formatUpdatedAt = (value) => {
   if (!value) return "neuvedeno";
@@ -117,7 +118,8 @@ const profileNavigation = (players, index) => {
 const profilePage = (player, players, index, updatedAt) => {
   const url = `${BASE_URL}/hraci/${player.slug}.html`;
   const image = absolutePlayerImage(player);
-  const description = `${player.name} – ${player.position.toLowerCase()} futsalového klubu Invictus 2011. ${player.matches} zápasů a ${player.goals} gólů v dostupné evidenci Futsalu Havířov.`;
+  const hasStatistics = Number.isInteger(player.matches) && Number.isInteger(player.goals);
+  const description = `${player.name} – ${player.position.toLowerCase()} futsalového klubu Invictus 2011.${hasStatistics ? ` ${player.matches} zápasů a ${player.goals} gólů v dostupné evidenci Futsalu Havířov.` : ""}`;
   const nameParts = player.name.trim().split(/\s+/);
   const schema = {
     "@context": "https://schema.org",
@@ -217,10 +219,10 @@ const profilePage = (player, players, index, updatedAt) => {
           <h1 id="player-name">${escapeHtml(player.name)}</h1>
           <p class="player-profile-born">Narozen <strong>${escapeHtml(player.birth || "neuvedeno")}</strong></p>
           <div class="player-profile-stats" role="group" aria-label="Statistiky hráče ${escapeHtml(player.name)}">
-            <div><strong>${Number(player.matches) || 0}</strong><span>Zápasy</span></div>
-            <div><strong>${Number(player.goals) || 0}</strong><span>Góly</span></div>
-            <div><strong>${Number(player.yellow) || 0}</strong><span>Žluté karty</span></div>
-            <div><strong>${Number(player.red) || 0}</strong><span>Červené karty</span></div>
+            <div><strong>${formatStat(player.matches)}</strong><span>Zápasy</span></div>
+            <div><strong>${formatStat(player.goals)}</strong><span>Góly</span></div>
+            <div><strong>${formatStat(player.yellow)}</strong><span>Žluté karty</span></div>
+            <div><strong>${formatStat(player.red)}</strong><span>Červené karty</span></div>
           </div>
           <div class="player-profile-actions">
             <button class="button button-primary" type="button" data-share-profile data-share-text="Hráčský profil ${escapeHtml(player.name)} – Invictus 2011">Sdílet profil</button>
@@ -237,17 +239,17 @@ const profilePage = (player, players, index, updatedAt) => {
               <p class="eyebrow">Dostupná evidence</p>
               <h2 id="player-seasons-title">Sezona po sezoně.</h2>
             </div>
-            <p>Individuální statistiky z veřejné databáze Futsalu Havířov.</p>
+            <p>${hasStatistics ? "Individuální statistiky z veřejné databáze Futsalu Havířov." : "Historické statistiky doplníme po jejich ověření."}</p>
           </div>
           <div class="season-table-wrap">
             <table class="season-table">
               <caption class="sr-only">Statistiky hráče ${escapeHtml(player.name)} podle sezon</caption>
               <thead><tr><th>Sezona</th><th>Klub</th><th>Z</th><th>G</th><th>ŽK</th><th>ČK</th></tr></thead>
-              <tbody>${seasonRows(player)}
+              <tbody>${seasonRows(player) || '<tr><td colspan="6">Dosud nemáme doložené statistiky hráče podle sezon.</td></tr>'}
               </tbody>
             </table>
           </div>
-          <p class="player-profile-note">Statistiky zahrnují pouze dohledané ročníky ve veřejné databázi Futsalu Havířov. Aktualizováno ${escapeHtml(formatUpdatedAt(updatedAt))}.</p>
+          <p class="player-profile-note">${hasStatistics ? `Statistiky zahrnují pouze dohledané ročníky ve veřejné databázi Futsalu Havířov. Aktualizováno ${escapeHtml(formatUpdatedAt(updatedAt))}.` : "Pomlčka označuje nedoložený údaj."}</p>
         </section>
 
         ${profileNavigation(players, index)}
@@ -297,3 +299,4 @@ const main = async () => {
 };
 
 await main();
+

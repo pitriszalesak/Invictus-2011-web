@@ -4,6 +4,10 @@ function formatJerseyNumber(number) {
   return Number.isInteger(number) ? `#${number}` : "—";
 }
 
+function formatPlayerStat(value) {
+  return Number.isInteger(value) && value >= 0 ? value : "—";
+}
+
 const positionOrder = new Map([
   ["Brankář", 0],
   ["Obránce", 1],
@@ -60,11 +64,14 @@ function openPlayer(player, trigger) {
   document.querySelector("#modal-player-position").textContent = player.position;
   document.querySelector("#modal-player-name").textContent = player.name;
   document.querySelector("#modal-player-birth").textContent = player.birth || "Neuvedeno";
-  document.querySelector("#modal-matches").textContent = player.matches;
-  document.querySelector("#modal-goals").textContent = player.goals;
-  document.querySelector("#modal-yellow").textContent = player.yellow;
-  document.querySelector("#modal-red").textContent = player.red;
-  document.querySelector("#modal-source").href = player.profile;
+  document.querySelector("#modal-matches").textContent = formatPlayerStat(player.matches);
+  document.querySelector("#modal-goals").textContent = formatPlayerStat(player.goals);
+  document.querySelector("#modal-yellow").textContent = formatPlayerStat(player.yellow);
+  document.querySelector("#modal-red").textContent = formatPlayerStat(player.red);
+  const sourceLink = document.querySelector("#modal-source");
+  sourceLink.hidden = !player.profile;
+  if (player.profile) sourceLink.href = player.profile;
+  else sourceLink.removeAttribute("href");
 
   const biography = document.querySelector("#modal-player-biography");
   const biographyContent = document.querySelector("#modal-player-bio");
@@ -125,3 +132,4 @@ toggle.addEventListener("click", () => {
   toggle.setAttribute("aria-expanded", String(expanded));
   toggle.textContent = expanded ? "Skrýt část soupisky" : "Zobrazit celou soupisku";
 });
+

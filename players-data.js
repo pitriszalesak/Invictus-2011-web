@@ -254,7 +254,7 @@ window.playersData = [
         "position": "Brankář",
         "name": "Jakub Mojzeš",
         "slug": "jakub-mojzes",
-        "image": "jakub-mojzes-roster-2026-27.webp",
+        "image": "jakub-mojzes-tyrkys-2026-27.webp",
         "initials": null,
         "birth": "26.4.1993",
         "seasons": "2015/16, 2020/22, 2022/23, 2023/24, 2024/25, 2025/26",
@@ -736,6 +736,42 @@ window.playersData = [
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/ondrej-smolka/",
         "hidden": false
+    },
+    {
+        "number": 88,
+        "position": "Hráč v poli",
+        "name": "Dominik Soukop",
+        "slug": "dominik-soukop",
+        "hidden": false,
+        "image": "dominik-soukop-roster-2026-27.webp",
+        "initials": "DS",
+        "birth": "4.9.1999",
+        "seasons": "2026/27",
+        "matches": null,
+        "goals": null,
+        "yellow": null,
+        "red": null,
+        "breakdown": [],
+        "profile": null,
+        "bio": []
+    },
+    {
+        "number": 7,
+        "position": "Hráč v poli",
+        "name": "Dominik Stebel",
+        "slug": "dominik-stebel",
+        "hidden": false,
+        "image": "dominik-stebel-roster-2026-27.webp",
+        "initials": "DS",
+        "birth": "25.11.1999",
+        "seasons": "2026/27",
+        "matches": null,
+        "goals": null,
+        "yellow": null,
+        "red": null,
+        "breakdown": [],
+        "profile": null,
+        "bio": []
     }
 ];
 
