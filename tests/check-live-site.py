@@ -16,6 +16,7 @@ FILES += ["match-records.css", "sezona-2026-27.html", "data/match-records-2026-2
 records = json.loads((ROOT / "data/match-records-2026-27.json").read_text(encoding="utf-8"))
 FILES += ["zapasy/" + match["id"] + ".html" for match in records["matches"]]
 FILES += ["players-data.js", "soupiska.html", "hraci/dominik-soukop.html", "hraci/dominik-stebel.html"]
+FILES += ["hraci/nicolas-adamcik.html", "assets/players/nicolas-adamcik-roster-2026-27.webp"]
 revision = os.environ.get("GITHUB_SHA", "manual-check")
 last_error = ""
 for attempt in range(18):

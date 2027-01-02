@@ -772,6 +772,35 @@ window.playersData = [
         "breakdown": [],
         "profile": null,
         "bio": []
+    },
+    {
+        "number": 14,
+        "position": "Útočník",
+        "name": "Nicolas Adamčík",
+        "slug": "nicolas-adamcik",
+        "hidden": false,
+        "image": "nicolas-adamcik-roster-2026-27.webp",
+        "initials": "NA",
+        "birth": "30.12.2003",
+        "seasons": "2026/27",
+        "matches": null,
+        "goals": null,
+        "yellow": null,
+        "red": null,
+        "breakdown": [
+            {
+                "season": "2026/27",
+                "team": "Invictus 2011",
+                "matches": 6,
+                "goals": 1,
+                "yellow": 0,
+                "red": 0
+            }
+        ],
+        "profile": null,
+        "bio": [
+            "V prvních osmi utkáních sezony 2026/27 nastoupil šestkrát a vstřelil jeden gól. Údaje vycházejí z klubových zápisů do 18. prosince 2026."
+        ]
     }
 ];
 
