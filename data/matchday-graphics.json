@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "timeZone": "Europe/Prague",
+  "matchesPerDay": 2,
+  "updatedAt": "2027-01-02",
+  "days": [
+    {
+      "date": "2026-10-09",
+      "label": "9. 10. 2026",
+      "matchIds": [
+        "2026-10-09-chlebicek-invictus",
+        "2026-10-09-invictus-real-wonderkids"
+      ],
+      "wins": 1,
+      "draws": 0,
+      "losses": 1,
+      "points": 3,
+      "revision": "852ff0c7b26f7b0c33d5",
+      "files": {
+        "instagram": {
+          "path": "assets/matchday-graphics/2026-10-09-instagram.png",
+          "url": "assets/matchday-graphics/2026-10-09-instagram.png?v=852ff0c7b26f7b0c33d5",
+          "width": 1080,
+          "height": 1350,
+          "downloadName": "Invictus-vysledky-2026-10-09-instagram.png",
+          "bytes": 1117834,
+          "sha256": "51911fbc90016763e4e157090952d27b95e7ccc340764a943da2ddc654f1c778"
+        },
+        "story": {
+          "path": "assets/matchday-graphics/2026-10-09-story.png",
+          "url": "assets/matchday-graphics/2026-10-09-story.png?v=852ff0c7b26f7b0c33d5",
+          "width": 1080,
+          "height": 1920,
+          "downloadName": "Invictus-vysledky-2026-10-09-story.png",
+          "bytes": 1381213,
+          "sha256": "b2564f2a7addf8b1956d04d6ebb1c6e40fe71c30c8a0b02f4684162197e5fe9e"
+        },
+        "preview": {
+          "path": "assets/matchday-graphics/2026-10-09-preview.webp",
+          "url": "assets/matchday-graphics/2026-10-09-preview.webp?v=852ff0c7b26f7b0c33d5",
+          "width": 360,
+          "height": 450,
+          "downloadName": "Invictus-vysledky-2026-10-09-preview.webp",
+          "bytes": 17602,
+          "sha256": "b00adb10bdc7683b0acb846132901de1719c061b85e5d28e969ea3ee2c16fac3"
+        }
+      }
+    },
+    {
+      "date": "2026-11-21",
+      "label": "21. 11. 2026",
+      "matchIds": [
+        "2026-11-21-hajduk-invictus",
+        "2026-11-21-invictus-rapid"
+      ],
+      "wins": 0,
+      "draws": 0,
+      "losses": 2,
+      "points": 0,
+      "revision": "83c3e462fc66a586faba",
+      "files": {
+        "instagram": {
+          "path": "assets/matchday-graphics/2026-11-21-instagram.png",
+          "url": "assets/matchday-graphics/2026-11-21-instagram.png?v=83c3e462fc66a586faba",
+          "width": 1080,
+          "height": 1350,
+          "downloadName": "Invictus-vysledky-2026-11-21-instagram.png",
+          "bytes": 1113435,
+          "sha256": "0371e1247145aa59135be11a22563acf69e074a4bf55f6536370eb06153c8088"
+        },
+        "story": {
+          "path": "assets/matchday-graphics/2026-11-21-story.png",
+          "url": "assets/matchday-graphics/2026-11-21-story.png?v=83c3e462fc66a586faba",
+          "width": 1080,
+          "height": 1920,
+          "downloadName": "Invictus-vysledky-2026-11-21-story.png",
+          "bytes": 1377674,
+          "sha256": "37daaa3d2bac502b58b323257bd1f22f2db824e4c8e5291dd04af33e4ad3fd26"
+        },
+        "preview": {
+          "path": "assets/matchday-graphics/2026-11-21-preview.webp",
+          "url": "assets/matchday-graphics/2026-11-21-preview.webp?v=83c3e462fc66a586faba",
+          "width": 360,
+          "height": 450,
+          "downloadName": "Invictus-vysledky-2026-11-21-preview.webp",
+          "bytes": 18336,
+          "sha256": "a4642aa2bb801b8a3c71ce415fc5597655a03b8d6047cea5f6100d2b42eb282a"
+        }
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "label": "28. 11. 2026",
+      "matchIds": [
+        "2026-11-28-dynamo-invictus",
+        "2026-11-28-invictus-tinder"
+      ],
+      "wins": 0,
+      "draws": 0,
+      "losses": 2,
+      "points": 0,
+      "revision": "78d9adb2d577f8ceba42",
+      "files": {
+        "instagram": {
+          "path": "assets/matchday-graphics/2026-11-28-instagram.png",
+          "url": "assets/matchday-graphics/2026-11-28-instagram.png?v=78d9adb2d577f8ceba42",
+          "width": 1080,
+          "height": 1350,
+          "downloadName": "Invictus-vysledky-2026-11-28-instagram.png",
+          "bytes": 1104943,
+          "sha256": "0beecebad0062079a29a74bc24e45390733475d64326712ba9611f4b4ec0a090"
+        },
+        "story": {
+          "path": "assets/matchday-graphics/2026-11-28-story.png",
+          "url": "assets/matchday-graphics/2026-11-28-story.png?v=78d9adb2d577f8ceba42",
+          "width": 1080,
+          "height": 1920,
+          "downloadName": "Invictus-vysledky-2026-11-28-story.png",
+          "bytes": 1368890,
+          "sha256": "4d833d862275edcab5f1b78ef65b70ef9f3e780dfbad238f3fea60e2582c177b"
+        },
+        "preview": {
+          "path": "assets/matchday-graphics/2026-11-28-preview.webp",
+          "url": "assets/matchday-graphics/2026-11-28-preview.webp?v=78d9adb2d577f8ceba42",
+          "width": 360,
+          "height": 450,
+          "downloadName": "Invictus-vysledky-2026-11-28-preview.webp",
+          "bytes": 17190,
+          "sha256": "66585eade89d80438392c3b7198909705c08e9cd96990a70ab0bf529e4c6a55f"
+        }
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "label": "18. 12. 2026",
+      "matchIds": [
+        "2026-12-18-invictus-tdk",
+        "2026-12-18-slovan-invictus"
+      ],
+      "wins": 1,
+      "draws": 0,
+      "losses": 1,
+      "points": 3,
+      "revision": "a7c0e8cfd369db973229",
+      "files": {
+        "instagram": {
+          "path": "assets/matchday-graphics/2026-12-18-instagram.png",
+          "url": "assets/matchday-graphics/2026-12-18-instagram.png?v=a7c0e8cfd369db973229",
+          "width": 1080,
+          "height": 1350,
+          "downloadName": "Invictus-vysledky-2026-12-18-instagram.png",
+          "bytes": 1120699,
+          "sha256": "79d0c3e5f0415ab82d0bec3a6d5d8de7a0df93139c6d81228e155371cf91d211"
+        },
+        "story": {
+          "path": "assets/matchday-graphics/2026-12-18-story.png",
+          "url": "assets/matchday-graphics/2026-12-18-story.png?v=a7c0e8cfd369db973229",
+          "width": 1080,
+          "height": 1920,
+          "downloadName": "Invictus-vysledky-2026-12-18-story.png",
+          "bytes": 1385417,
+          "sha256": "49333dd0c79a9387df2069b0d4387bc532bdf51af6960fe664c7f7d6934a6c77"
+        },
+        "preview": {
+          "path": "assets/matchday-graphics/2026-12-18-preview.webp",
+          "url": "assets/matchday-graphics/2026-12-18-preview.webp?v=a7c0e8cfd369db973229",
+          "width": 360,
+          "height": 450,
+          "downloadName": "Invictus-vysledky-2026-12-18-preview.webp",
+          "bytes": 17436,
+          "sha256": "a85f684d91b9d831eba848d43d043c03566413d10b4f4bf3b61cbe887c473909"
+        }
+      }
+    }
+  ],
+  "incompleteDays": []
+}
