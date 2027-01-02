@@ -89,9 +89,12 @@ try:
             for match in MATCHES:
                 page.goto(BASE + "/zapasy/" + match["id"] + ".html", wait_until="networkidle")
                 assert page.locator("h1").count() == 1
-                assert match["home"]["name"] in page.locator(".record-scoreboard").inner_text()
-                assert match["away"]["name"] in page.locator(".record-scoreboard").inner_text()
-                assert "Poločas " + str(match["halfTime"]["home"]) + ":" + str(match["halfTime"]["away"]) in page.locator(".record-scoreboard").inner_text()
+                # The club stylesheet displays team headings in uppercase.
+                scoreboard = page.locator(".record-scoreboard").text_content() or ""
+                assert match["home"]["name"] in scoreboard, (width, match["id"], scoreboard)
+                assert match["away"]["name"] in scoreboard, (width, match["id"], scoreboard)
+                assert "Poločas " + str(match["halfTime"]["home"]) + ":" + str(match["halfTime"]["away"]) in scoreboard
+                assert page.locator(".record-main-score > strong").text_content() == str(match["score"]["home"]) + ":" + str(match["score"]["away"])
                 assert page.locator(".record-squad-table").count() == 2
                 assert page.locator(".record-squad-table tbody tr").count() == len(match["homePlayers"]) + len(match["awayPlayers"])
                 assert page.locator(".record-back").get_attribute("href") == "../sezona-2026-27.html"
@@ -100,7 +103,7 @@ try:
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, match["id"])
                 if match["disciplineEvents"]:
                     assert "27′" in page.locator(".record-incident").inner_text()
-                    assert "Petr Zálešák #17" in page.locator(".record-incident").inner_text()
+                    assert "Petr Zálešák #17" in page.locator(".record-incident").text_content()
                 if width == 390 and match["id"] in ("2026-10-09-invictus-real-wonderkids", "2026-11-28-invictus-tinder"):
                     page.screenshot(path=str(PREVIEWS / (match["id"] + "-390.png")), full_page=True)
                 if width == 1440 and match["id"] == "2026-11-21-invictus-rapid":
