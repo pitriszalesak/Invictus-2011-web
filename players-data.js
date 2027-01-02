@@ -739,7 +739,7 @@ window.playersData = [
     },
     {
         "number": 88,
-        "position": "Hráč v poli",
+        "position": "Obránce",
         "name": "Dominik Soukop",
         "slug": "dominik-soukop",
         "hidden": false,
@@ -757,7 +757,7 @@ window.playersData = [
     },
     {
         "number": 7,
-        "position": "Hráč v poli",
+        "position": "Útočník",
         "name": "Dominik Stebel",
         "slug": "dominik-stebel",
         "hidden": false,
@@ -777,4 +777,5 @@ window.playersData = [
 
 window.playersDataUpdatedAt = "2026-07-23";
 window.playersRosterUpdatedAt = "2027-01-02";
+
 

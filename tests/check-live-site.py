@@ -15,6 +15,7 @@ FILES = [
 FILES += ["match-records.css", "sezona-2026-27.html", "data/match-records-2026-27.json"]
 records = json.loads((ROOT / "data/match-records-2026-27.json").read_text(encoding="utf-8"))
 FILES += ["zapasy/" + match["id"] + ".html" for match in records["matches"]]
+FILES += ["players-data.js", "soupiska.html", "hraci/dominik-soukop.html", "hraci/dominik-stebel.html"]
 revision = os.environ.get("GITHUB_SHA", "manual-check")
 last_error = ""
 for attempt in range(18):
@@ -35,4 +36,5 @@ for attempt in range(18):
             time.sleep(10)
 print("Živý web nebylo možné potvrdit: " + last_error, file=sys.stderr)
 sys.exit(1)
+
 
