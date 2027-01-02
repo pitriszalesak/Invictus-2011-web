@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
-for (const script of ["render-match-records.mjs", "sync-player-season-stats.mjs", "generate-player-pages.mjs", "sync-club-totals.mjs"]) {
+for (const script of ["render-matchday-graphics.mjs", "render-match-records.mjs", "sync-player-season-stats.mjs", "generate-player-pages.mjs", "sync-club-totals.mjs"]) {
   execFileSync(process.execPath, [path.join(ROOT, "scripts", script), ...(check ? ["--check"] : [])],
     { cwd: ROOT, stdio: "inherit" });
 }
@@ -30,5 +30,5 @@ for (const file of ["index.html", "soupiska.html", "historie.html"]) {
   }
 }
 if (check && changed.length) throw new Error("Zastaralé verze dat ve stránkách: " + changed.join(", "));
-console.log(check ? "Zápisy, hráčské statistiky, profily, klubové žebříčky a úvodní klubová čísla jsou aktuální."
-  : "Obnoveny zápisy, hráčské statistiky, profily, klubové žebříčky a úvodní klubová čísla.");
+console.log(check ? "Zápisy, výsledkové grafiky, hráčské statistiky, profily, klubové žebříčky a úvodní klubová čísla jsou aktuální."
+  : "Obnoveny zápisy, výsledkové grafiky, hráčské statistiky, profily, klubové žebříčky a úvodní klubová čísla.");
