@@ -16,6 +16,7 @@ FILES = [
 FILES += ["match-records.css", "sezona-2026-27.html", "data/match-records-2026-27.json"]
 records = json.loads((ROOT / "data/match-records-2026-27.json").read_text(encoding="utf-8"))
 FILES += ["zapasy/" + match["id"] + ".html" for match in records["matches"]]
+FILES += ["player-portraits.css", "roster.js", "data/player-portrait-crops.json"]
 player_source = (ROOT / "players-data.js").read_text(encoding="utf-8")
 players, _ = json.JSONDecoder().raw_decode(player_source.split("=", 1)[1].lstrip())
 active_players = [player for player in players if not player.get("hidden", False)]

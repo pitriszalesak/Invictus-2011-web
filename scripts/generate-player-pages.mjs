@@ -143,7 +143,7 @@ const profilePage = (player, players, index, updatedAt) => {
     }
   });
   const portrait = playerImage(player)
-    ? `<img src="${playerImage(player)}" alt="${escapeHtml(player.name)} – ${escapeHtml(player.position.toLowerCase())} Invictus 2011" width="1024" height="1400">`
+    ? `<img src="${playerImage(player)}" alt="${escapeHtml(player.name)} – ${escapeHtml(player.position.toLowerCase())} Invictus 2011" width="840" height="800">`
     : `<span aria-hidden="true">${escapeHtml(player.initials || initials(player.name))}</span>`;
 
   return `${GENERATED_MARKER}
@@ -177,6 +177,7 @@ const profilePage = (player, players, index, updatedAt) => {
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=orlice-20260726">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=orlice-20260726">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../player-portraits.css?v=bust-20270102-v1">
   <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
 </head>
 <body class="standalone-section-page player-profile-page">

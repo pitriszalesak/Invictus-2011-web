@@ -42,8 +42,8 @@ sortedPlayers.forEach((player) => {
     image.src = `assets/players/${player.image}`;
     image.alt = `Profilová fotografie – ${player.name}`;
     image.loading = "lazy";
-    image.width = 1024;
-    image.height = 1400;
+    image.width = 840;
+    image.height = 800;
     card.append(image);
   }
 
@@ -91,8 +91,8 @@ function openPlayer(player, trigger) {
     const image = document.createElement("img");
     image.src = `assets/players/${player.image}`;
     image.alt = `Profilová fotografie – ${player.name}`;
-    image.width = 1024;
-    image.height = 1400;
+    image.width = 840;
+    image.height = 800;
     portrait.append(image);
   } else {
     portrait.textContent = player.initials;

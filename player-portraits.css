@@ -1,0 +1,13 @@
+/* Bust portraits follow the club crop reference: head, shoulders and jersey. */
+.player-card{aspect-ratio:auto;background:#111;border:1px solid var(--line)}
+.player-card img{display:block;width:100%;height:auto;aspect-ratio:1.05;object-fit:cover;object-position:center;transition:none}
+.player-card:hover img{transform:none}
+.player-card::after{display:none}
+.player-card .player-info{position:relative;inset:auto;padding:.9rem 1rem 1rem;border-top:1px solid var(--line);background:#111}
+.player-card .player-info h3{line-height:1.2}
+.player-profile-hero{min-height:0;align-items:start}
+.player-profile-photo{min-height:0;height:auto;aspect-ratio:1.05;align-self:start}
+.player-profile-photo img{display:block;width:100%;height:auto;aspect-ratio:1.05;object-fit:cover;object-position:center}
+.modal-portrait{min-height:0;height:auto;aspect-ratio:1.05;align-self:start}
+.modal-portrait img{width:100%;height:auto;aspect-ratio:1.05;object-fit:cover;object-position:center;filter:none}
+@media(max-width:600px){.player-card .player-info{padding:.75rem .65rem .85rem}}
