@@ -24,7 +24,9 @@ const loadPlayers = async () => {
   });
   return {
     players: Array.isArray(sandbox.window.playersData) ? sandbox.window.playersData : [],
-    updatedAt: sandbox.window.playersDataUpdatedAt || null
+    updatedAt: sandbox.window.playersDataUpdatedAt || null,
+    historicalUpdatedAt: sandbox.window.playersHistoricalDataUpdatedAt || null,
+    currentSeason: sandbox.window.playersCurrentSeason || null
   };
 };
 
@@ -89,7 +91,7 @@ const biographyMarkup = (player) => {
 
 const seasonRows = (player) => (Array.isArray(player.breakdown) ? player.breakdown : [])
   .map((season) => `
-                <tr>
+                <tr${season.current ? ' data-current-season="true"' : ""}>
                   <td>${escapeHtml(season.season)}</td>
                   <th scope="row">${escapeHtml(season.team)}</th>
                   <td>${Number(season.matches) || 0}</td>
@@ -115,11 +117,18 @@ const profileNavigation = (players, index) => {
         </nav>`;
 };
 
-const profilePage = (player, players, index, updatedAt) => {
+const profilePage = (player, players, index, updatedAt, historicalUpdatedAt, currentSeason) => {
   const url = `${BASE_URL}/hraci/${player.slug}.html`;
   const image = absolutePlayerImage(player);
   const hasStatistics = Number.isInteger(player.matches) && Number.isInteger(player.goals);
-  const description = `${player.name} – ${player.position.toLowerCase()}${player.captain ? " a kapitán" : ""} futsalového klubu Invictus 2011.${hasStatistics ? ` ${player.matches} zápasů a ${player.goals} gólů v dostupné evidenci Futsalu Havířov.` : ""}`;
+  const description = `${player.name} – ${player.position.toLowerCase()}${player.captain ? " a kapitán" : ""} futsalového klubu Invictus 2011.${hasStatistics ? ` ${player.matches} zápasů a ${player.goals} gólů v dostupné hráčské evidenci.` : ""}`;
+  const currentOnly = player.statsCoverage === "current-season-only";
+  const statisticsSummary = currentSeason
+    ? `${currentOnly ? "Dosud doložena sezona" : "Součet dostupné evidence včetně sezony"} ${currentSeason.season}.`
+    : "Součet dostupné evidence.";
+  const statisticsSource = currentSeason
+    ? `Sezona ${escapeHtml(currentSeason.season)}: <a href="../sezona-2026-27.html">${currentSeason.matchCount} klubových zápisů</a> do ${escapeHtml(currentSeason.throughLabel)}. ${currentOnly ? "Další ročníky doplníme po ověření." : `Starší dohledané ročníky: Futsal Havířov, stav k ${escapeHtml(formatUpdatedAt(historicalUpdatedAt))}.`} Aktualizováno ${escapeHtml(formatUpdatedAt(updatedAt))}.`
+    : `Dohledané ročníky z veřejné databáze Futsalu Havířov. Aktualizováno ${escapeHtml(formatUpdatedAt(updatedAt))}.`;
   const nameParts = player.name.trim().split(/\s+/);
   const schema = {
     "@context": "https://schema.org",
@@ -178,7 +187,7 @@ const profilePage = (player, players, index, updatedAt) => {
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=orlice-20260726">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=orlice-20260726">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="../player-portraits.css?v=bust-20270102-v2-captain">
+  <link rel="stylesheet" href="../player-portraits.css?v=bust-20270102-v3-statistics">
   <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
 </head>
 <body class="standalone-section-page player-profile-page">
@@ -221,12 +230,13 @@ const profilePage = (player, players, index, updatedAt) => {
           </div>
           <h1 id="player-name">${escapeHtml(player.name)}</h1>
           <p class="player-profile-born">Narozen <strong>${escapeHtml(player.birth || "neuvedeno")}</strong></p>
-          <div class="player-profile-stats" role="group" aria-label="Statistiky hráče ${escapeHtml(player.name)}">
+          <div class="player-profile-stats" role="group" aria-label="Součet doložených statistik hráče ${escapeHtml(player.name)}">
             <div><strong>${formatStat(player.matches)}</strong><span>Zápasy</span></div>
             <div><strong>${formatStat(player.goals)}</strong><span>Góly</span></div>
             <div><strong>${formatStat(player.yellow)}</strong><span>Žluté karty</span></div>
             <div><strong>${formatStat(player.red)}</strong><span>Červené karty</span></div>
           </div>
+          <p class="player-profile-stats-note">${escapeHtml(statisticsSummary)}</p>
           <div class="player-profile-actions">
             <button class="button button-primary" type="button" data-share-profile data-share-text="Hráčský profil ${escapeHtml(player.name)} – Invictus 2011">Sdílet profil</button>
             ${player.profile ? `<a class="button button-outline" href="${escapeHtml(player.profile)}" target="_blank" rel="noopener">Profil na Futsal Havířov ↗</a>` : ""}
@@ -242,7 +252,7 @@ const profilePage = (player, players, index, updatedAt) => {
               <p class="eyebrow">Dostupná evidence</p>
               <h2 id="player-seasons-title">Sezona po sezoně.</h2>
             </div>
-            <p>${hasStatistics ? "Individuální statistiky z veřejné databáze Futsalu Havířov." : "Historické statistiky doplníme po jejich ověření."}</p>
+            <p>${escapeHtml(currentOnly ? "Dosud máme doloženou sezonu 2026/27." : "Letošní sezona z klubových zápisů, starší ročníky z Futsalu Havířov.")}</p>
           </div>
           <div class="season-table-wrap">
             <table class="season-table">
@@ -252,7 +262,7 @@ const profilePage = (player, players, index, updatedAt) => {
               </tbody>
             </table>
           </div>
-          <p class="player-profile-note">${hasStatistics ? `Statistiky zahrnují pouze dohledané ročníky ve veřejné databázi Futsalu Havířov. Aktualizováno ${escapeHtml(formatUpdatedAt(updatedAt))}.` : "Pomlčka označuje nedoložený údaj."}</p>
+          <p class="player-profile-note">${statisticsSource}</p>
         </section>
 
         ${profileNavigation(players, index)}
@@ -274,7 +284,7 @@ const profilePage = (player, players, index, updatedAt) => {
 };
 
 const main = async () => {
-  const { players: allPlayers, updatedAt } = await loadPlayers();
+  const { players: allPlayers, updatedAt, historicalUpdatedAt, currentSeason } = await loadPlayers();
   const players = sortPlayers(allPlayers);
   await mkdir(OUTPUT_DIR, { recursive: true });
   const expected = new Set(players.map((player) => `${player.slug}.html`));
@@ -288,7 +298,7 @@ const main = async () => {
     }
     const index = players.indexOf(player);
     const output = path.join(OUTPUT_DIR, `${player.slug}.html`);
-    await writeFile(output, profilePage(player, players, index, updatedAt), "utf8");
+    await writeFile(output, profilePage(player, players, index, updatedAt, historicalUpdatedAt, currentSeason), "utf8");
   }
 
   for (const filename of await readdir(OUTPUT_DIR)) {

@@ -1,0 +1,96 @@
+{
+  "season": "2026/27",
+  "matchCount": 8,
+  "throughDate": "2026-12-18",
+  "throughLabel": "18. 12. 2026",
+  "updatedAt": "2027-01-02",
+  "updatedLabel": "2. 1. 2027",
+  "sourceLabel": "Klubové zápisy o utkání",
+  "teamGoals": 14,
+  "players": [
+    {
+      "name": "David Vallo",
+      "matches": 6,
+      "goals": 2,
+      "yellow": 1,
+      "red": 0
+    },
+    {
+      "name": "Dominik Bartoň",
+      "matches": 4,
+      "goals": 0,
+      "yellow": 0,
+      "red": 0
+    },
+    {
+      "name": "Dominik Soukop",
+      "matches": 8,
+      "goals": 2,
+      "yellow": 1,
+      "red": 0
+    },
+    {
+      "name": "Dominik Stebel",
+      "matches": 8,
+      "goals": 0,
+      "yellow": 0,
+      "red": 0
+    },
+    {
+      "name": "Filip Hrbek",
+      "matches": 0,
+      "goals": 0,
+      "yellow": 0,
+      "red": 0
+    },
+    {
+      "name": "Jakub Čespiva",
+      "matches": 8,
+      "goals": 2,
+      "yellow": 0,
+      "red": 0
+    },
+    {
+      "name": "Jakub Malý",
+      "matches": 8,
+      "goals": 2,
+      "yellow": 1,
+      "red": 0
+    },
+    {
+      "name": "Jakub Mojzeš",
+      "matches": 8,
+      "goals": 0,
+      "yellow": 0,
+      "red": 0
+    },
+    {
+      "name": "Ján Štromp",
+      "matches": 2,
+      "goals": 1,
+      "yellow": 0,
+      "red": 0
+    },
+    {
+      "name": "Martin Myšák",
+      "matches": 4,
+      "goals": 1,
+      "yellow": 0,
+      "red": 0
+    },
+    {
+      "name": "Nicolas Adamčík",
+      "matches": 6,
+      "goals": 1,
+      "yellow": 0,
+      "red": 0
+    },
+    {
+      "name": "Petr Zálešák",
+      "matches": 7,
+      "goals": 3,
+      "yellow": 3,
+      "red": 1
+    }
+  ]
+}

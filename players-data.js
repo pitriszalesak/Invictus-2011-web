@@ -57,10 +57,10 @@ window.playersData = [
         "image": "david-vallo-bust-2026-27.webp",
         "initials": null,
         "birth": "20.11.1996",
-        "seasons": "2015/16, 2020/22, 2024/25, 2025/26",
-        "matches": 54,
-        "goals": 21,
-        "yellow": 2,
+        "seasons": "2015/16, 2020/22, 2024/25, 2025/26, 2026/27",
+        "matches": 60,
+        "goals": 23,
+        "yellow": 3,
         "red": 0,
         "breakdown": [
             {
@@ -94,10 +94,21 @@ window.playersData = [
                 "team": "Invictus 2011",
                 "matches": 19,
                 "season": "2025/26"
+            },
+            {
+                "season": "2026/27",
+                "team": "Invictus 2011",
+                "matches": 6,
+                "goals": 2,
+                "yellow": 1,
+                "red": 0,
+                "source": "club-match-records",
+                "current": true
             }
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/david-vallo/",
-        "hidden": false
+        "hidden": false,
+        "statsCoverage": "historical-and-current"
     },
     {
         "number": 11,
@@ -107,7 +118,7 @@ window.playersData = [
         "image": "filip-hrbek-bust-2026-27.webp",
         "initials": null,
         "birth": "27.10.1992",
-        "seasons": "2015/16, 2020/22, 2024/25, 2025/26",
+        "seasons": "2015/16, 2020/22, 2024/25, 2025/26, 2026/27",
         "matches": 30,
         "goals": 0,
         "yellow": 5,
@@ -144,10 +155,21 @@ window.playersData = [
                 "team": "Invictus 2011",
                 "matches": 11,
                 "season": "2025/26"
+            },
+            {
+                "season": "2026/27",
+                "team": "Invictus 2011",
+                "matches": 0,
+                "goals": 0,
+                "yellow": 0,
+                "red": 0,
+                "source": "club-match-records",
+                "current": true
             }
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/filip-hrbek/",
-        "hidden": false
+        "hidden": false,
+        "statsCoverage": "historical-and-current"
     },
     {
         "number": 2,
@@ -207,10 +229,10 @@ window.playersData = [
         "image": "jakub-maly-bust-2026-27.webp",
         "initials": null,
         "birth": "15.5.1993",
-        "seasons": "2015/16, 2020/22, 2024/25, 2025/26",
-        "matches": 63,
-        "goals": 7,
-        "yellow": 4,
+        "seasons": "2015/16, 2020/22, 2024/25, 2025/26, 2026/27",
+        "matches": 71,
+        "goals": 9,
+        "yellow": 5,
         "red": 0,
         "breakdown": [
             {
@@ -244,10 +266,21 @@ window.playersData = [
                 "team": "Invictus 2011",
                 "matches": 18,
                 "season": "2025/26"
+            },
+            {
+                "season": "2026/27",
+                "team": "Invictus 2011",
+                "matches": 8,
+                "goals": 2,
+                "yellow": 1,
+                "red": 0,
+                "source": "club-match-records",
+                "current": true
             }
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/jakub-maly/",
-        "hidden": false
+        "hidden": false,
+        "statsCoverage": "historical-and-current"
     },
     {
         "number": 1,
@@ -257,8 +290,8 @@ window.playersData = [
         "image": "jakub-mojzes-bust-2026-27.webp",
         "initials": null,
         "birth": "26.4.1993",
-        "seasons": "2015/16, 2020/22, 2022/23, 2023/24, 2024/25, 2025/26",
-        "matches": 72,
+        "seasons": "2015/16, 2020/22, 2022/23, 2023/24, 2024/25, 2025/26, 2026/27",
+        "matches": 80,
         "goals": 1,
         "yellow": 0,
         "red": 0,
@@ -310,10 +343,21 @@ window.playersData = [
                 "team": "Invictus 2011",
                 "matches": 19,
                 "season": "2025/26"
+            },
+            {
+                "season": "2026/27",
+                "team": "Invictus 2011",
+                "matches": 8,
+                "goals": 0,
+                "yellow": 0,
+                "red": 0,
+                "source": "club-match-records",
+                "current": true
             }
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/jakub-mojzes/",
-        "hidden": false
+        "hidden": false,
+        "statsCoverage": "historical-and-current"
     },
     {
         "number": 4,
@@ -324,9 +368,9 @@ window.playersData = [
         "image": "jakub-cespiva-bust-2026-27.webp",
         "initials": null,
         "birth": "10.2.1993",
-        "seasons": "2015/16, 2020/22, 2024/25, 2025/26",
-        "matches": 59,
-        "goals": 32,
+        "seasons": "2015/16, 2020/22, 2024/25, 2025/26, 2026/27",
+        "matches": 67,
+        "goals": 34,
         "yellow": 4,
         "red": 0,
         "breakdown": [
@@ -361,10 +405,21 @@ window.playersData = [
                 "team": "Invictus 2011",
                 "matches": 19,
                 "season": "2025/26"
+            },
+            {
+                "season": "2026/27",
+                "team": "Invictus 2011",
+                "matches": 8,
+                "goals": 2,
+                "yellow": 0,
+                "red": 0,
+                "source": "club-match-records",
+                "current": true
             }
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/jakub-cespiva/",
-        "hidden": false
+        "hidden": false,
+        "statsCoverage": "historical-and-current"
     },
     {
         "number": 37,
@@ -374,9 +429,9 @@ window.playersData = [
         "image": "jan-stromp-bust-2026-27.webp",
         "initials": null,
         "birth": "2.7.1999",
-        "seasons": "2024/25, 2025/26",
-        "matches": 8,
-        "goals": 9,
+        "seasons": "2024/25, 2025/26, 2026/27",
+        "matches": 10,
+        "goals": 10,
         "yellow": 1,
         "red": 0,
         "breakdown": [
@@ -395,10 +450,21 @@ window.playersData = [
                 "team": "Invictus 2011",
                 "matches": 2,
                 "season": "2025/26"
+            },
+            {
+                "season": "2026/27",
+                "team": "Invictus 2011",
+                "matches": 2,
+                "goals": 1,
+                "yellow": 0,
+                "red": 0,
+                "source": "club-match-records",
+                "current": true
             }
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/jan-stromp/",
-        "hidden": false
+        "hidden": false,
+        "statsCoverage": "historical-and-current"
     },
     {
         "number": 6,
@@ -408,9 +474,9 @@ window.playersData = [
         "image": "martin-mysak-bust-2026-27.webp",
         "initials": null,
         "birth": "12.7.1999",
-        "seasons": "2020/22, 2024/25, 2025/26",
-        "matches": 16,
-        "goals": 3,
+        "seasons": "2020/22, 2024/25, 2025/26, 2026/27",
+        "matches": 20,
+        "goals": 4,
         "yellow": 2,
         "red": 0,
         "breakdown": [
@@ -437,10 +503,21 @@ window.playersData = [
                 "team": "Invictus 2011",
                 "matches": 10,
                 "season": "2025/26"
+            },
+            {
+                "season": "2026/27",
+                "team": "Invictus 2011",
+                "matches": 4,
+                "goals": 1,
+                "yellow": 0,
+                "red": 0,
+                "source": "club-match-records",
+                "current": true
             }
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/martin-mysak/",
-        "hidden": false
+        "hidden": false,
+        "statsCoverage": "historical-and-current"
     },
     {
         "number": 17,
@@ -450,11 +527,11 @@ window.playersData = [
         "image": "petr-zalesak-bust-2026-27.webp",
         "initials": null,
         "birth": "10.4.1995",
-        "seasons": "2015/16, 2018/19, 2020/22, 2024/25, 2025/26",
-        "matches": 63,
-        "goals": 23,
-        "yellow": 9,
-        "red": 1,
+        "seasons": "2015/16, 2018/19, 2020/22, 2024/25, 2025/26, 2026/27",
+        "matches": 70,
+        "goals": 26,
+        "yellow": 12,
+        "red": 2,
         "breakdown": [
             {
                 "goals": 7,
@@ -495,10 +572,21 @@ window.playersData = [
                 "team": "Invictus 2011",
                 "matches": 17,
                 "season": "2025/26"
+            },
+            {
+                "season": "2026/27",
+                "team": "Invictus 2011",
+                "matches": 7,
+                "goals": 3,
+                "yellow": 3,
+                "red": 1,
+                "source": "club-match-records",
+                "current": true
             }
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/petr-zalesak/",
-        "hidden": false
+        "hidden": false,
+        "statsCoverage": "historical-and-current"
     },
     {
         "number": 88,
@@ -748,13 +836,25 @@ window.playersData = [
         "initials": "DS",
         "birth": "4.9.1999",
         "seasons": "2026/27",
-        "matches": null,
-        "goals": null,
-        "yellow": null,
-        "red": null,
-        "breakdown": [],
+        "matches": 8,
+        "goals": 2,
+        "yellow": 1,
+        "red": 0,
+        "breakdown": [
+            {
+                "season": "2026/27",
+                "team": "Invictus 2011",
+                "matches": 8,
+                "goals": 2,
+                "yellow": 1,
+                "red": 0,
+                "source": "club-match-records",
+                "current": true
+            }
+        ],
         "profile": null,
-        "bio": []
+        "bio": [],
+        "statsCoverage": "current-season-only"
     },
     {
         "number": 7,
@@ -766,13 +866,25 @@ window.playersData = [
         "initials": "DS",
         "birth": "25.11.1999",
         "seasons": "2026/27",
-        "matches": null,
-        "goals": null,
-        "yellow": null,
-        "red": null,
-        "breakdown": [],
+        "matches": 8,
+        "goals": 0,
+        "yellow": 0,
+        "red": 0,
+        "breakdown": [
+            {
+                "season": "2026/27",
+                "team": "Invictus 2011",
+                "matches": 8,
+                "goals": 0,
+                "yellow": 0,
+                "red": 0,
+                "source": "club-match-records",
+                "current": true
+            }
+        ],
         "profile": null,
-        "bio": []
+        "bio": [],
+        "statsCoverage": "current-season-only"
     },
     {
         "number": 14,
@@ -784,10 +896,10 @@ window.playersData = [
         "initials": "NA",
         "birth": "30.12.2003",
         "seasons": "2026/27",
-        "matches": null,
-        "goals": null,
-        "yellow": null,
-        "red": null,
+        "matches": 6,
+        "goals": 1,
+        "yellow": 0,
+        "red": 0,
         "breakdown": [
             {
                 "season": "2026/27",
@@ -795,17 +907,31 @@ window.playersData = [
                 "matches": 6,
                 "goals": 1,
                 "yellow": 0,
-                "red": 0
+                "red": 0,
+                "source": "club-match-records",
+                "current": true
             }
         ],
         "profile": null,
         "bio": [
             "V prvních osmi utkáních sezony 2026/27 nastoupil šestkrát a vstřelil jeden gól. Údaje vycházejí z klubových zápisů do 18. prosince 2026."
-        ]
+        ],
+        "statsCoverage": "current-season-only"
     }
 ];
 
-window.playersDataUpdatedAt = "2026-07-23";
+window.playersDataUpdatedAt = "2027-01-02";
 window.playersRosterUpdatedAt = "2027-01-02";
 
-
+/* CURRENT_PLAYER_SEASON_BEGIN */
+window.playersCurrentSeason = {
+    "season": "2026/27",
+    "matchCount": 8,
+    "throughDate": "2026-12-18",
+    "throughLabel": "18. 12. 2026",
+    "updatedAt": "2027-01-02",
+    "updatedLabel": "2. 1. 2027",
+    "sourceLabel": "Klubové zápisy o utkání"
+};
+window.playersHistoricalDataUpdatedAt = "2026-07-23";
+/* CURRENT_PLAYER_SEASON_END */
