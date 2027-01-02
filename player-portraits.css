@@ -14,3 +14,7 @@
 
 .player-captain{display:inline-grid;place-items:center;align-self:center;flex-shrink:0;min-width:1.2rem;height:1.2rem;padding:0 .2rem;border:1px solid var(--gold);color:var(--gold-light);background:rgba(193,161,67,.1);font:800 .7rem/1 Arial,sans-serif;letter-spacing:0;text-decoration:none;vertical-align:middle;cursor:inherit}
 .player-captain[hidden]{display:none}
+
+.player-profile-stats-note{margin:-.2rem 0 1.4rem;color:var(--muted);font-size:.85rem;line-height:1.55}
+.season-table tr[data-current-season="true"],#modal-seasons tr[data-current-season="true"]{background:rgba(193,161,67,.1)}
+.season-table tr[data-current-season="true"] td:first-child,#modal-seasons tr[data-current-season="true"] td:first-child{color:var(--gold-light);font-weight:700}

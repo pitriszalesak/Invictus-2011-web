@@ -68,13 +68,34 @@ node scripts/render-match-records.mjs
 node scripts/render-match-records.mjs --check
 ```
 
-Generátor ověřuje součty branek a aktualizuje přehled, jednotlivé zápisy i poslední výsledky v zápasovém centru. Nemění historické kariérní statistiky hráčů. Prohlížečové testy kontrolují všech osm detailů na počítači i telefonu, navigaci, karty a rozměry stránky.
+Generátor ověřuje součty branek a aktualizuje přehled, jednotlivé zápisy i poslední výsledky v zápasovém centru. Hráčské součty navazuje samostatný přepočet popsaný níže. Prohlížečové testy kontrolují všech osm detailů na počítači i telefonu, navigaci, karty a rozměry stránky.
 
 ```bash
 python3 tests/browser-match-records.py
 ```
 
+## Hráčské statistiky včetně sezony 2026/27
+
+Letošní starty, góly a karty se počítají z jednotlivých sestav v `data/match-records-2026-27.json`. Každý uvedený hráč má jeden start za utkání; druhá žlutá a následné vyloučení se nepřičítají znovu z textové poznámky. Nuly u hráčů bez letošního startu jsou výslovné. Po změně zápisů spusťte:
+
+```bash
+node scripts/render-match-records.mjs
+node scripts/sync-player-season-stats.mjs
+node scripts/generate-player-pages.mjs
+node scripts/sync-player-season-stats.mjs --check
+python3 tests/test-player-season-statistics.py --data-only
+```
+
+Přepočet nahrazuje pouze řádek Invictusu pro aktuální sezonu a znovu sečte doložené sezonní řádky v profilu. Opakované spuštění je bezpečné; ani dříve vložená Nicolasova sezona se nezdvojuje. Historické řádky a ostatní kluby zůstávají zachované. Soukop, Stebel a Adamčík mají zatím doloženou jen sezonu 2026/27, což profily výslovně uvádějí. Profilové součty jsou součty dostupných hráčských záznamů, nikoli záruka kompletní kariéry.
+
+Klubové žebříčky na úvodu a v historii započítávají výhradně Invictus, včetně ověřených karvinských a ostravských údajů. Jejich neměnný podklad do sezony 2025/26 je v `data/club-rankings-baseline.json`; k němu přibývá letošní sezona právě jednou. Proto se klubové součty mohou lišit od individuálních profilů. Přehled přepočtené sezony je v `data/player-season-2026-27.json`. Smazaní hráči se do aktivní soupisky nevracejí, jejich doložené zápasy zůstávají v historii.
+
+Při přechodu na další sezonu je potřeba nejprve ověřit a aktualizovat historický podklad. Test obsahuje konkrétní kontrolní součty z prvních osmi zápisů; při doplnění dalších utkání aktualizujte také tyto očekávané hodnoty podle nových zápisů. Úplná kontrola profilů, součtů, modalů a žebříčků v prohlížeči:
+
+```bash
+python3 tests/test-player-season-statistics.py
+```
+
 ## Obsah k doplnění
 
 Kontaktní e-mail zatím není uvedený. Klubový Instagram je propojený.
-

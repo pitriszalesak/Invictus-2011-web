@@ -11,6 +11,13 @@ on:
       - "match-center*.js"
       - "match-records.css"
       - "player-portraits.css"
+      - "historie.html"
+      - "historical-stats.js"
+      - "soupiska.html"
+      - "scripts/sync-player-season-stats.mjs"
+      - "data/club-rankings-baseline.json"
+      - "data/player-season-2026-27.json"
+      - "tests/test-player-season-statistics.py"
       - "players-data.js"
       - "roster.js"
       - "hraci/**"
@@ -43,6 +50,13 @@ on:
       - "match-center*.js"
       - "match-records.css"
       - "player-portraits.css"
+      - "historie.html"
+      - "historical-stats.js"
+      - "soupiska.html"
+      - "scripts/sync-player-season-stats.mjs"
+      - "data/club-rankings-baseline.json"
+      - "data/player-season-2026-27.json"
+      - "tests/test-player-season-statistics.py"
       - "players-data.js"
       - "roster.js"
       - "hraci/**"
@@ -78,7 +92,7 @@ jobs:
       - name: Zkontrolovat JavaScript
         run: node --check script.js && node --check gallery.js && node --check instagram.js && node --check match-center.js && node --check match-center-data.js
       - name: Ověřit přepis a shodu statických tabulek
-        run: node scripts/render-season-snapshot.mjs --check && node scripts/render-match-records.mjs --check
+        run: node scripts/render-season-snapshot.mjs --check && node scripts/render-match-records.mjs --check && node scripts/sync-player-season-stats.mjs --check
       - name: Připravit prohlížeč
         run: |
           python3 -m venv "$RUNNER_TEMP/site-browser"
@@ -90,6 +104,7 @@ jobs:
           "$RUNNER_TEMP/site-browser/bin/python" tests/test-season-snapshot.py
           "$RUNNER_TEMP/site-browser/bin/python" tests/browser-match-records.py
           "$RUNNER_TEMP/site-browser/bin/python" tests/test-player-portraits.py
+          "$RUNNER_TEMP/site-browser/bin/python" tests/test-player-season-statistics.py
       - name: Uložit náhledy webu
         if: always()
         uses: actions/upload-artifact@v4
@@ -99,6 +114,7 @@ jobs:
             ${{ runner.temp }}/invictus-snapshot-previews/*.png
             ${{ runner.temp }}/invictus-match-record-previews/*.png
             ${{ runner.temp }}/invictus-portrait-previews/*.png
+            ${{ runner.temp }}/invictus-player-statistics-previews/*.png
           if-no-files-found: ignore
           retention-days: 7
 

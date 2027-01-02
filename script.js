@@ -70,6 +70,14 @@ function openPlayer(player, trigger) {
   document.querySelector("#modal-goals").textContent = formatPlayerStat(player.goals);
   document.querySelector("#modal-yellow").textContent = formatPlayerStat(player.yellow);
   document.querySelector("#modal-red").textContent = formatPlayerStat(player.red);
+  const currentSeason = window.playersCurrentSeason;
+  const statisticsNote = document.querySelector("#modal-statistics-note");
+  if (currentSeason && statisticsNote) {
+    const coverage = player.statsCoverage === "current-season-only"
+      ? `Dosud doložena sezona ${currentSeason.season}.`
+      : `Součet dostupné evidence včetně sezony ${currentSeason.season}.`;
+    statisticsNote.textContent = `${coverage} Letošní údaje: ${currentSeason.matchCount} klubových zápisů do ${currentSeason.throughLabel}. Aktualizováno ${currentSeason.updatedLabel}.`;
+  }
   const sourceLink = document.querySelector("#modal-source");
   sourceLink.hidden = !player.profile;
   if (player.profile) sourceLink.href = player.profile;
@@ -104,6 +112,7 @@ function openPlayer(player, trigger) {
   seasons.replaceChildren();
   player.breakdown.forEach((season) => {
     const row = document.createElement("tr");
+    if (season.current) row.dataset.currentSeason = "true";
     row.innerHTML = `<td>${season.season}</td><td>${season.team}</td><td>${season.matches}</td><td>${season.goals}</td><td>${season.yellow}</td><td>${season.red}</td>`;
     seasons.append(row);
   });

@@ -1,81 +1,145 @@
 (() => {
   const historicalStats = {
-    updated: "4. 8. 2026",
-    intro: "Pořadí spojuje ověřené individuální záznamy z Havířovské, Karvinské a Ostravské futsalové ligy. Započítáváme pouze čísla přiřazená ke konkrétním hráčům, nikoli týmové branky z kontumací.",
-    rankings: [
+    "updated": "2. 1. 2027",
+    "intro": "Pořadí spojuje ověřené individuální záznamy z Havířovské, Karvinské a Ostravské futsalové ligy. Započítáváme pouze čísla přiřazená ke konkrétním hráčům, nikoli týmové branky z kontumací. Sezona 2026/27 zahrnuje 8 dodaných zápisů do 18. 12. 2026. Součty vycházejí z dosud doložené evidence.",
+    "rankings": [
       {
-        key: "matches",
-        kicker: "Nejvíce zápasů",
-        image: "assets/players/jakub-maly.webp",
-        imageAlt: "Jakub Malý – lídr dohledaných startů za Invictus 2011",
-        leaderDescription: "dohledaných zápasů za Invictus",
-        tableCaption: "Prvních deset hráčů podle počtu dohledaných zápasů za Invictus 2011",
-        valueLabel: "Zápasy",
-        rows: [
-          { name: "Jakub Malý", value: 88 },
-          { name: "Jakub Mojzeš", value: 87 },
-          { name: "David Vallo", value: 78 },
-          { name: "Petr Zálešák", value: 77 },
-          { name: "Jakub Čespiva", value: 70 },
-          { name: "Tomáš Malý", value: 53 },
-          { name: "Jakub Horňák", value: 32 },
-          { name: "Filip Hrbek", value: 27 },
-          { name: "Adam Sivera", value: 23 },
-          { name: "Martin Myšák", value: 21 }
+        "key": "matches",
+        "kicker": "Nejvíce zápasů",
+        "image": "assets/players/jakub-maly-bust-2026-27.webp",
+        "imageAlt": "Jakub Malý – nejvíce zápasů za Invictus 2011",
+        "leaderDescription": "dohledaných zápasů za Invictus",
+        "tableCaption": "Prvních deset hráčů podle počtu dohledaných zápasů za Invictus 2011",
+        "valueLabel": "Zápasy",
+        "rows": [
+          {
+            "name": "Jakub Malý",
+            "value": 96
+          },
+          {
+            "name": "Jakub Mojzeš",
+            "value": 95
+          },
+          {
+            "name": "David Vallo",
+            "value": 84
+          },
+          {
+            "name": "Petr Zálešák",
+            "value": 84
+          },
+          {
+            "name": "Jakub Čespiva",
+            "value": 78
+          },
+          {
+            "name": "Tomáš Malý",
+            "value": 53
+          },
+          {
+            "name": "Jakub Horňák",
+            "value": 32
+          },
+          {
+            "name": "Filip Hrbek",
+            "value": 27
+          },
+          {
+            "name": "Martin Myšák",
+            "value": 25
+          },
+          {
+            "name": "Adam Sivera",
+            "value": 23
+          }
         ]
       },
       {
-        key: "goals",
-        kicker: "Nejvíce gólů",
-        image: "assets/players/jakub-cespiva.webp",
-        imageAlt: "Jakub Čespiva – nejlepší dohledaný střelec Invictus 2011",
-        leaderDescription: "dohledaných gólů za Invictus",
-        tableCaption: "Prvních deset hráčů podle počtu dohledaných gólů za Invictus 2011",
-        valueLabel: "Góly",
-        rows: [
-          { name: "Jakub Čespiva", value: 54 },
-          { name: "David Vallo", value: 42 },
-          { name: "Petr Zálešák", value: 28 },
-          { name: "Tomáš Malý", value: 25 },
-          { name: "Jakub Malý", value: 21 },
-          { name: "Daniel Klimša", value: 13 },
-          { name: "Ján Štromp", value: 9 },
-          { name: "Adam Sivera", value: 5 },
-          { name: "Martin Myšák", value: 5 },
-          { name: "Tomáš Poncza", value: 4 }
+        "key": "goals",
+        "kicker": "Nejvíce gólů",
+        "image": "assets/players/jakub-cespiva-bust-2026-27.webp",
+        "imageAlt": "Jakub Čespiva – nejvíce gólů za Invictus 2011",
+        "leaderDescription": "dohledaných gólů za Invictus",
+        "tableCaption": "Prvních deset hráčů podle počtu dohledaných gólů za Invictus 2011",
+        "valueLabel": "Góly",
+        "rows": [
+          {
+            "name": "Jakub Čespiva",
+            "value": 56
+          },
+          {
+            "name": "David Vallo",
+            "value": 44
+          },
+          {
+            "name": "Petr Zálešák",
+            "value": 31
+          },
+          {
+            "name": "Tomáš Malý",
+            "value": 25
+          },
+          {
+            "name": "Jakub Malý",
+            "value": 23
+          },
+          {
+            "name": "Daniel Klimša",
+            "value": 13
+          },
+          {
+            "name": "Ján Štromp",
+            "value": 10
+          },
+          {
+            "name": "Martin Myšák",
+            "value": 6
+          },
+          {
+            "name": "Adam Sivera",
+            "value": 5
+          },
+          {
+            "name": "Tomáš Poncza",
+            "value": 4
+          }
         ]
       }
     ],
-    coverage: [
+    "coverage": [
       {
-        league: "Havířov",
-        description: "Dohledané hráčské řádky sezon 2015/16, 2020/22 a 2022/23–2025/26: zápasy i góly."
+        "league": "Havířov",
+        "description": "Dohledané hráčské řádky sezon 2015/16, 2020/22 a 2022/23–2025/26: zápasy i góly. Sezona 2026/27: 8 klubových zápisů do 18. 12. 2026."
       },
       {
-        league: "Karviná",
-        description: "Sezony 2019/20 a 2021/22 včetně nadstavby: zápasy i góly."
+        "league": "Karviná",
+        "description": "Sezony 2019/20 a 2021/22 včetně nadstavby: zápasy i góly."
       },
       {
-        league: "Ostrava",
-        description: "Sezony 2023/24–2025/26: góly. FAČR v souhrnné tabulce neuvádí počet hráčských startů, proto je do žebříčku zápasů nepřičítáme."
+        "league": "Ostrava",
+        "description": "Sezony 2023/24–2025/26: góly. FAČR v souhrnné tabulce neuvádí počet hráčských startů, proto je do žebříčku zápasů nepřičítáme."
       }
     ],
-    sources: [
+    "sources": [
       {
-        label: "Futsal Havířov",
-        url: "https://www.futsalhavirov.cz/klub/invictus-2011/"
+        "label": "Futsal Havířov",
+        "url": "https://www.futsalhavirov.cz/klub/invictus-2011/"
       },
       {
-        label: "Futsal Karviná 2019/20",
-        url: "https://futsalkarvina.cz/statistiky.asp?filtrpost=&filtrtym=313&kategorie=1LIGA&order1=strely&order2=tm&sezona=2020-3"
+        "label": "Futsal Karviná 2019/20",
+        "url": "https://futsalkarvina.cz/statistiky.asp?filtrpost=&filtrtym=313&kategorie=1LIGA&order1=strely&order2=tm&sezona=2020-3"
       },
       {
-        label: "Futsal Karviná 2021/22",
-        url: "https://futsalkarvina.cz/statistiky.asp?filtrpost=&filtrtym=313&limit=&order2=tym&sezona=20223LIGA"
+        "label": "Futsal Karviná 2021/22",
+        "url": "https://futsalkarvina.cz/statistiky.asp?filtrpost=&filtrtym=313&limit=&order2=tym&sezona=20223LIGA"
       },
       {
-        label: "FAČR – Invictus Ostrava",
-        url: "https://www.fotbal.cz/futsal/club/club/a84ff330-691f-4980-b9c5-d063357697c5"
+        "label": "FAČR – Invictus Ostrava",
+        "url": "https://www.fotbal.cz/futsal/club/club/a84ff330-691f-4980-b9c5-d063357697c5"
+      },
+      {
+        "label": "Zápisy Invictusu 2026/27",
+        "url": "sezona-2026-27.html"
       }
     ]
   };
