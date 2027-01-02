@@ -1,0 +1,161 @@
+{
+  "updatedAt": "2027-01-02",
+  "reference": "IMG_0764.jpeg",
+  "aspectRatio": 1.05,
+  "portraits": [
+    {
+      "slug": "david-vallo",
+      "name": "David Vallo",
+      "source": "david-vallo-roster-2026-27.webp",
+      "image": "david-vallo-bust-2026-27.webp",
+      "sourceWidth": 1024,
+      "sourceHeight": 1399,
+      "crop": {
+        "left": 112,
+        "top": 42,
+        "width": 800,
+        "height": 762
+      }
+    },
+    {
+      "slug": "filip-hrbek",
+      "name": "Filip Hrbek",
+      "source": "filip-hrbek-roster-2026-27.webp",
+      "image": "filip-hrbek-bust-2026-27.webp",
+      "sourceWidth": 1024,
+      "sourceHeight": 1399,
+      "crop": {
+        "left": 112,
+        "top": 42,
+        "width": 800,
+        "height": 762
+      }
+    },
+    {
+      "slug": "jakub-maly",
+      "name": "Jakub Malý",
+      "source": "jakub-maly-roster-2026-27.webp",
+      "image": "jakub-maly-bust-2026-27.webp",
+      "sourceWidth": 1024,
+      "sourceHeight": 1399,
+      "crop": {
+        "left": 118,
+        "top": 42,
+        "width": 788,
+        "height": 750
+      }
+    },
+    {
+      "slug": "jakub-mojzes",
+      "name": "Jakub Mojzeš",
+      "source": "jakub-mojzes-tyrkys-2026-27.webp",
+      "image": "jakub-mojzes-bust-2026-27.webp",
+      "sourceWidth": 1024,
+      "sourceHeight": 1399,
+      "crop": {
+        "left": 130,
+        "top": 42,
+        "width": 764,
+        "height": 728
+      }
+    },
+    {
+      "slug": "jakub-cespiva",
+      "name": "Jakub Čespiva",
+      "source": "jakub-cespiva-roster-2026-27.webp",
+      "image": "jakub-cespiva-bust-2026-27.webp",
+      "sourceWidth": 1024,
+      "sourceHeight": 1399,
+      "crop": {
+        "left": 112,
+        "top": 42,
+        "width": 800,
+        "height": 762
+      }
+    },
+    {
+      "slug": "jan-stromp",
+      "name": "Ján Štromp",
+      "source": "jan-stromp-roster-2026-27.webp",
+      "image": "jan-stromp-bust-2026-27.webp",
+      "sourceWidth": 1024,
+      "sourceHeight": 1399,
+      "crop": {
+        "left": 112,
+        "top": 42,
+        "width": 800,
+        "height": 762
+      }
+    },
+    {
+      "slug": "martin-mysak",
+      "name": "Martin Myšák",
+      "source": "martin-mysak-roster-2026-27.webp",
+      "image": "martin-mysak-bust-2026-27.webp",
+      "sourceWidth": 1024,
+      "sourceHeight": 1399,
+      "crop": {
+        "left": 112,
+        "top": 42,
+        "width": 800,
+        "height": 762
+      }
+    },
+    {
+      "slug": "petr-zalesak",
+      "name": "Petr Zálešák",
+      "source": "petr-zalesak-roster-2026-27.webp",
+      "image": "petr-zalesak-bust-2026-27.webp",
+      "sourceWidth": 1024,
+      "sourceHeight": 1399,
+      "crop": {
+        "left": 112,
+        "top": 17,
+        "width": 800,
+        "height": 762
+      }
+    },
+    {
+      "slug": "dominik-soukop",
+      "name": "Dominik Soukop",
+      "source": "dominik-soukop-roster-2026-27.webp",
+      "image": "dominik-soukop-bust-2026-27.webp",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "crop": {
+        "left": 99,
+        "top": 90,
+        "width": 826,
+        "height": 787
+      }
+    },
+    {
+      "slug": "dominik-stebel",
+      "name": "Dominik Stebel",
+      "source": "dominik-stebel-roster-2026-27.webp",
+      "image": "dominik-stebel-bust-2026-27.webp",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "crop": {
+        "left": 99,
+        "top": 90,
+        "width": 826,
+        "height": 787
+      }
+    },
+    {
+      "slug": "nicolas-adamcik",
+      "name": "Nicolas Adamčík",
+      "source": "nicolas-adamcik-roster-2026-27.webp",
+      "image": "nicolas-adamcik-bust-2026-27.webp",
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "crop": {
+        "left": 67,
+        "top": 67,
+        "width": 890,
+        "height": 848
+      }
+    }
+  ]
+}

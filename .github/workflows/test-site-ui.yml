@@ -10,6 +10,13 @@ on:
       - "script.js"
       - "match-center*.js"
       - "match-records.css"
+      - "player-portraits.css"
+      - "players-data.js"
+      - "roster.js"
+      - "hraci/**"
+      - "scripts/generate-player-pages.mjs"
+      - "data/player-portrait-crops.json"
+      - "tests/test-player-portraits.py"
       - "sezona-2026-27.html"
       - "zapasy/**"
       - "data/match-records-2026-27.json"
@@ -35,6 +42,13 @@ on:
       - "script.js"
       - "match-center*.js"
       - "match-records.css"
+      - "player-portraits.css"
+      - "players-data.js"
+      - "roster.js"
+      - "hraci/**"
+      - "scripts/generate-player-pages.mjs"
+      - "data/player-portrait-crops.json"
+      - "tests/test-player-portraits.py"
       - "sezona-2026-27.html"
       - "zapasy/**"
       - "data/match-records-2026-27.json"
@@ -75,14 +89,16 @@ jobs:
           "$RUNNER_TEMP/site-browser/bin/python" tests/test-site-ui.py
           "$RUNNER_TEMP/site-browser/bin/python" tests/test-season-snapshot.py
           "$RUNNER_TEMP/site-browser/bin/python" tests/browser-match-records.py
-      - name: Uložit náhledy tabulek
+          "$RUNNER_TEMP/site-browser/bin/python" tests/test-player-portraits.py
+      - name: Uložit náhledy webu
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: invictus-season-tables
+          name: invictus-web-previews
           path: |
             ${{ runner.temp }}/invictus-snapshot-previews/*.png
             ${{ runner.temp }}/invictus-match-record-previews/*.png
+            ${{ runner.temp }}/invictus-portrait-previews/*.png
           if-no-files-found: ignore
           retention-days: 7
 
