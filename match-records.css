@@ -117,5 +117,16 @@
 .season-log-score{font-size:1.5rem}.season-log-state{width:1.3rem;height:1.3rem;font-size:.6rem}.season-log-row>small{grid-column:1/4;margin-top:.2rem;font-size:.54rem}
 .season-log-footer{display:block}.season-log-footer a{display:inline-block;margin-top:1rem}
 }
-@media print{.site-header,footer,.record-back,.record-navigation{display:none}.record-container{width:100%;padding:0}.record-hero,.record-panel{break-inside:avoid}.record-hero h1{font-size:2rem}.record-scoreboard{margin-top:1rem}.record-main-score>strong{font-size:4rem}}
+.matchday-graphic{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:1.5rem;margin:1rem 0 2.2rem;padding:1.25rem;border:1px solid rgba(211,177,110,.3);background:linear-gradient(120deg,rgba(211,177,110,.09),transparent 65%),#121318;color:#f5f4f1}
+.matchday-graphic>img{display:block;width:120px;height:150px;object-fit:contain;background:#090909;border:1px solid rgba(211,177,110,.22)}
+.matchday-graphic-content{min-width:0}.matchday-graphic-content>.eyebrow{margin:0 0 .45rem;font-size:.57rem;line-height:1.5;color:var(--record-gold)}
+.matchday-graphic-content>h3{margin:0;font-size:clamp(1.25rem,2.4vw,1.8rem);line-height:1.1;text-transform:uppercase;letter-spacing:.01em;color:#f5f4f1}
+.matchday-graphic-date{margin:.5rem 0 .9rem;color:var(--record-muted);font-size:.77rem}
+.matchday-graphic-downloads{display:flex;flex-wrap:wrap;gap:.6rem}
+.matchday-graphic-downloads>a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .8rem;min-height:44px;padding:.65rem .85rem;border:1px solid #8e7547;color:#e8c98c;background:#171611;text-decoration:none}
+.matchday-graphic-downloads>a>span:first-child{font-size:.72rem;font-weight:800;line-height:1.4}.matchday-graphic-downloads small{grid-column:1;font-size:.56rem;color:#c0b9ab;line-height:1.4}
+.matchday-graphic-downloads>a>span:last-child{grid-column:2;grid-row:1/3;align-self:center;font-size:1.2rem}
+.matchday-graphic-downloads>a:hover,.matchday-graphic-downloads>a:focus-visible{background:#d3b16e;border-color:#d3b16e;color:#111;outline-offset:3px}.matchday-graphic-downloads>a:hover small,.matchday-graphic-downloads>a:focus-visible small{color:#262013}
+@media(max-width:600px){.matchday-graphic{grid-template-columns:70px minmax(0,1fr);gap:1rem;padding:1rem .75rem;align-items:start}.matchday-graphic>img{width:70px;height:auto}.matchday-graphic-content>h3{font-size:1.15rem;overflow-wrap:anywhere}.matchday-graphic-content>.eyebrow{font-size:.48rem;letter-spacing:.08em}.matchday-graphic-date{font-size:.67rem}.matchday-graphic-downloads{display:grid;grid-template-columns:1fr}.matchday-graphic-downloads>a{padding:.6rem .65rem}.matchday-graphic-downloads>a>span:first-child{font-size:.66rem}}
+@media print{.site-header,footer,.record-back,.record-navigation,.matchday-graphic{display:none}.record-container{width:100%;padding:0}.record-hero,.record-panel{break-inside:avoid}.record-hero h1{font-size:2rem}.record-scoreboard{margin-top:1rem}.record-main-score>strong{font-size:4rem}}
 

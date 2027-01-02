@@ -96,6 +96,16 @@ python3 tests/test-player-season-statistics.py
 
 ## Automatické aktualizace po vložení zápisu
 
+### Výsledková grafika pro oba zápasy hracího dne
+
+Po uložení zápisů do hlavní větve se automaticky vytvoří také společný obrázek pro dva zápasy se stejným datem v časovém pásmu Europe/Prague. První samostatný zápis už aktualizuje výsledky a statistiky; grafika počká na druhý. Časy určují pořadí obou utkání a domácí/hosté zůstávají podle zápisu. Výsledky, vlastní střelci, bodový zisk i bilance dne vycházejí ze stejných dat jako digitální zápisy.
+
+Schválená černo-zlatá šablona, původní znaky všech 14 klubů a licencovaná písma jsou v `assets/social-template`; jejich nastavení je v `data/matchday-graphic-config.json`. Generátor `scripts/render-matchday-graphics.mjs` vytváří PNG 1080 × 1350 pro příspěvek a PNG 1080 × 1920 pro Stories. Malý WebP náhled na stránce šetří přenos dat. Odkazy ke stažení jsou u jednotlivých hracích dnů na `sezona-2026-27.html`, v detailech obou utkání a pro nejnovější dokončený den na úvodu.
+
+Oprava skóre nebo střelce obnoví oba obrázky i verzi odkazu pro vyprázdnění cache. Nezměněné podklady se znovu nevykreslují. Po odebrání jednoho ze dvou zápisů zmizí i neúplná grafika a její odkazy. Manifest `data/matchday-graphics.json` eviduje úplné i čekající dny a kontrolní součty všech exportů v `assets/matchday-graphics`. Neplatné skóre, nesouhlasící střelci, duplicitní zápis, třetí zápas ve stejný den nebo chybějící znak ukončí generování před zápisem výstupů.
+
+Přepočet je součástí společného příkazu `node scripts/refresh-season.mjs` i jednoho publikačního workflow. Pro místní spuštění je potřeba Node.js, Inkscape a ImageMagick (`convert`); Ubuntu: `sudo apt-get install inkscape imagemagick`. Písma se načítají ze složky šablony s vlastní dočasnou konfigurací. Jejich licence OFL jsou přiložené. Izolovaná zkouška `python3 tests/test-matchday-graphics.py` ověřuje doplnění druhého utkání, české datum přes půlnoc UTC, opravy, opakování, obnovu chybějícího souboru, odstranění a odmítnutí chybných dat. Prohlížečové testy kontrolují skutečné stažení obou PNG, odkazy bez JavaScriptu a zobrazení na telefonu i počítači. Kontrola po publikaci porovnává se zdrojem také manifest a všechny vygenerované obrázky. Obrázky se na Instagram samy neodesílají.
+
 Stačí přidat nebo opravit utkání v `data/match-records-2026-27.json`, upravit `updatedAt` na datum přepisu a uložit změnu do hlavní větve. Samotné přiložení fotografie do chatu ještě není digitální přepis; při zpracování nové fotografie doplňujeme tento jediný datový podklad. Jednotlivé zápasy musí mít jedinečné ID. Změny lze před sloučením zkontrolovat v PR.
 
 Workflow **Aktualizace zápisů a hráčských statistik** automaticky obnoví rozpis a výsledky, digitální zápisy, sezonní řádky hráčů, dostupné součty, samostatné profily, klubové žebříčky na úvodu i v historii a mapu webu. Před publikováním kontroluje součty branek a karet a duplicity. Oprava stejného zápisu nahrazuje původní hodnoty. Odstranění zápisu také odstraní jeho generovanou stránku; ručně vytvořené stránky bez značky generátoru nemaže.

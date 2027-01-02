@@ -16,6 +16,9 @@ FILES = [
 FILES += ["data/club-totals.json"]
 FILES += ["historie.html", "historical-stats.js", "data/player-season-2026-27.json", "data/club-rankings-baseline.json"]
 FILES += ["match-records.css", "sezona-2026-27.html", "data/match-records-2026-27.json"]
+FILES += ["data/matchday-graphics.json"]
+graphics = json.loads((ROOT / "data/matchday-graphics.json").read_text(encoding="utf-8"))
+FILES += [file["path"] for day in graphics["days"] for file in day["files"].values()]
 records = json.loads((ROOT / "data/match-records-2026-27.json").read_text(encoding="utf-8"))
 FILES += ["zapasy/" + match["id"] + ".html" for match in records["matches"]]
 FILES += ["player-portraits.css", "roster.js", "data/player-portrait-crops.json"]
@@ -34,9 +37,10 @@ for attempt in range(18):
         for filename in FILES:
             url = "https://invictus2011.cz/" + filename + "?deployment=" + revision
             request = Request(url, headers={"User-Agent": "Invictus-website-check/1.0", "Cache-Control": "no-cache", "Accept-Encoding": "identity"})
+            expected = (ROOT / filename).read_bytes()
             with urlopen(request, timeout=10) as response:
-                content = response.read(1_000_001)
-                if response.status != 200 or content != (ROOT / filename).read_bytes():
+                content = response.read(len(expected) + 1)
+                if response.status != 200 or content != expected:
                     raise ValueError(filename + " zatím neodpovídá nasazené verzi.")
         for filename in REMOVED_PROFILES:
             url = "https://invictus2011.cz/" + filename + "?deployment=" + revision
@@ -47,7 +51,7 @@ for attempt in range(18):
             except HTTPError as error:
                 if error.code not in (404, 410):
                     raise
-        print("Ověřeno na https://invictus2011.cz/: všech " + str(len(FILES)) + " souborů včetně aktivní soupisky, portrétů a zápisů odpovídá publikované verzi. Vyřazené profily jsou odstraněné.")
+        print("Ověřeno na https://invictus2011.cz/: všech " + str(len(FILES)) + " souborů včetně soupisky, portrétů, zápisů a výsledkových grafik odpovídá publikované verzi. Vyřazené profily jsou odstraněné.")
         sys.exit(0)
     except (OSError, ValueError) as error:
         last_error = str(error)

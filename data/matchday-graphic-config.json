@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "timezone": "Europe/Prague",
+  "matchesPerDay": 2,
+  "club": {
+    "id": "invictus-2011",
+    "name": "Invictus 2011",
+    "handle": "@futsalinvictus2011",
+    "website": "invictus2011.cz",
+    "city": "Havířov"
+  },
+  "background": "assets/social-template/background.jpg",
+  "fonts": [
+    "assets/social-template/fonts/BarlowCondensed-Bold.ttf",
+    "assets/social-template/fonts/BarlowCondensed-Regular.ttf",
+    "assets/social-template/fonts/Jost-Regular.ttf",
+    "assets/social-template/fonts/Jost-Bold.ttf"
+  ],
+  "teams": [
+    {
+      "id": "invictus-2011",
+      "name": "Invictus 2011",
+      "logo": "assets/social-template/logos/invictus.png"
+    },
+    {
+      "id": "tdk-havirov",
+      "name": "TDK Havířov",
+      "logo": "assets/social-template/logos/tdk.png"
+    },
+    {
+      "id": "slovan-havirov",
+      "name": "Slovan Havířov",
+      "logo": "assets/social-template/logos/slovan.png"
+    },
+    {
+      "id": "glory-united",
+      "name": "Glory United",
+      "logo": "assets/social-template/logos/glory.png"
+    },
+    {
+      "id": "hajduk-sumbark",
+      "name": "Hajduk Šumbark",
+      "logo": "assets/social-template/logos/hajduk.png"
+    },
+    {
+      "id": "dynamo-sumbark",
+      "name": "DYNAMO Šumbark",
+      "logo": "assets/social-template/logos/dynamo.png"
+    },
+    {
+      "id": "bellatores-futsal",
+      "name": "BELLATORES FUTSAL",
+      "logo": "assets/social-template/logos/bellatores.png"
+    },
+    {
+      "id": "fk-junior-havirov",
+      "name": "FK Junior Havířov",
+      "logo": "assets/social-template/logos/junior.png"
+    },
+    {
+      "id": "fo3-havirov",
+      "name": "FO3 Havířov",
+      "logo": "assets/social-template/logos/fo3.png",
+      "aliases": [
+        "F03 Havířov",
+        "f03-havirov"
+      ]
+    },
+    {
+      "id": "real-wonderkids",
+      "name": "Real Wonderkids",
+      "logo": "assets/social-template/logos/real.png"
+    },
+    {
+      "id": "fk-rapid-havirov",
+      "name": "FK Rapid Havířov",
+      "logo": "assets/social-template/logos/rapid.png"
+    },
+    {
+      "id": "tinder-surprise",
+      "name": "Tinder Surprise",
+      "logo": "assets/social-template/logos/tinder.png"
+    },
+    {
+      "id": "fc-chlebicek",
+      "name": "FC Chlebíček",
+      "logo": "assets/social-template/logos/chlebicek.png"
+    },
+    {
+      "id": "fk-slavoj-houfnice",
+      "name": "FK Slavoj Houfnice",
+      "logo": "assets/social-template/logos/slavoj.png"
+    }
+  ]
+}
