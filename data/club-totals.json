@@ -1,0 +1,87 @@
+{
+  "foundedYear": 2011,
+  "yearsTogether": 15,
+  "season": "2026/27",
+  "historicalMatches": 198,
+  "historicalGoals": 397,
+  "currentMatches": 8,
+  "currentGoals": 14,
+  "matches": 206,
+  "goals": 411,
+  "updatedAt": "2027-01-02",
+  "source": "season-archive-data.js + data/match-records-2026-27.json",
+  "historicalCoverage": [
+    {
+      "season": "2025/26",
+      "competition": "havirov",
+      "matches": 21,
+      "goalsFor": 39
+    },
+    {
+      "season": "2025/26",
+      "competition": "ostrava",
+      "matches": 14,
+      "goalsFor": 22
+    },
+    {
+      "season": "2024/25",
+      "competition": "havirov",
+      "matches": 22,
+      "goalsFor": 44
+    },
+    {
+      "season": "2024/25",
+      "competition": "ostrava",
+      "matches": 15,
+      "goalsFor": 21
+    },
+    {
+      "season": "2023/24",
+      "competition": "ostrava",
+      "matches": 9,
+      "goalsFor": 14
+    },
+    {
+      "season": "2021/22",
+      "competition": "havirov",
+      "matches": 21,
+      "goalsFor": 40
+    },
+    {
+      "season": "2021/22",
+      "competition": "karvina",
+      "matches": 13,
+      "goalsFor": 30
+    },
+    {
+      "season": "2019/20",
+      "competition": "karvina",
+      "matches": 15,
+      "goalsFor": 31
+    },
+    {
+      "season": "2018/19",
+      "competition": "karvina",
+      "matches": 15,
+      "goalsFor": 36
+    },
+    {
+      "season": "2017/18",
+      "competition": "karvina",
+      "matches": 15,
+      "goalsFor": 44
+    },
+    {
+      "season": "2016/17",
+      "competition": "karvina",
+      "matches": 16,
+      "goalsFor": 44
+    },
+    {
+      "season": "2015/16",
+      "competition": "havirov",
+      "matches": 22,
+      "goalsFor": 32
+    }
+  ]
+}
