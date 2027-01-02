@@ -46,7 +46,7 @@ window.MATCH_CENTER_DATA = {
   pending: {
     kicker: "Havířovská futsalová liga",
     title: "Termín příštího zápasu ověřujeme",
-    description: "Všech osm odehraných utkání sezony 2026/27 najdeš níže i s digitálními zápisy. Termín příštího zápasu doplníme podle zveřejněného rozpisu.",
+    description: "Dosavadní utkání sezony 2026/27 (8) najdeš níže i s digitálními zápisy. Termín příštího zápasu doplníme podle zveřejněného rozpisu.",
     officialUrl: "https://www.futsalhavirov.cz/",
     visual: {
       image: "assets/history/vyrocni-logo-invictus-15-let-2026-2027.webp",
