@@ -33,7 +33,6 @@ def refresh(root, ok=True, check=False):
 with tempfile.TemporaryDirectory(prefix="invictus-season-refresh-") as tmp:
     root = Path(tmp) / "repo"
     shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(".git", "assets", "__pycache__", "node_modules"))
-    shutil.copytree(ROOT / "assets/social-template", root / "assets/social-template")
     refresh(root)
     refresh(root, check=True)
     before_files = digest(root)
