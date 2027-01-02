@@ -1,5 +1,6 @@
 """Confirm that GitHub Pages serves the exact published website files."""
 import os
+import json
 import sys
 import time
 from pathlib import Path
@@ -11,6 +12,9 @@ FILES = [
     "script.js", "site-updates.css", "season-snapshot.css", "match-center-data.js", "match-center.js",
     "data/season-snapshot.json", "assets/season-2026-27/standings-source.png", "assets/season-2026-27/scorers-source.png",
 ]
+FILES += ["match-records.css", "sezona-2026-27.html", "data/match-records-2026-27.json"]
+records = json.loads((ROOT / "data/match-records-2026-27.json").read_text(encoding="utf-8"))
+FILES += ["zapasy/" + match["id"] + ".html" for match in records["matches"]]
 revision = os.environ.get("GITHUB_SHA", "manual-check")
 last_error = ""
 for attempt in range(18):
@@ -31,3 +35,4 @@ for attempt in range(18):
             time.sleep(10)
 print("Živý web nebylo možné potvrdit: " + last_error, file=sys.stderr)
 sys.exit(1)
+

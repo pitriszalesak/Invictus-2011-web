@@ -64,12 +64,13 @@ try:
         assert "Termín příštího zápasu ověřujeme" in get_text(page, "[data-next-match-card]")
         assert "září 2026" not in get_text(page, "[data-next-match-card]")
         assert "Před sezonou" not in get_text(page, "[data-match-center-status]")
-        assert "Archivní" in get_text(page, "#recent-results-title")
-        assert "Forma v archivu" in get_text(page, "[data-recent-results]")
+        assert "Rozpis a" in get_text(page, "#recent-results-title")
+        assert "Posledních 5 utkání" in get_text(page, "[data-recent-results]")
+        assert page.locator("[data-season-records] [data-match-link]").count() == 8
         assert page.locator(".home-highlights-grid > a").count() == 3
         assert page.locator("script[data-instagram-embed]").count() == 0
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        print("Homepage: accurate league status, labelled archive, club links, lazy Instagram and mobile width passed.")
+        print("Homepage: accurate league status, current match records, club links, lazy Instagram and mobile width passed.")
 
         page.goto(BASE + "/index.html#instagram", wait_until="networkidle")
         page.wait_for_function("document.querySelector('[data-instagram-feed]').dataset.instagramState==='fallback'")
@@ -156,3 +157,4 @@ try:
         browser.close()
 finally:
     server.shutdown()
+

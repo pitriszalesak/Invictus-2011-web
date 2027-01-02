@@ -42,7 +42,7 @@ python3 tests/test-season-snapshot.py
 
 ## Průběžná tabulka a kluboví střelci 2026/27
 
-`data/season-snapshot.json` obsahuje přepis dvou obrázků dodaných klubem: `IMG_0647.png` (14 týmů) a `IMG_0645.png` (pět střelců). Datum 1. 1. 2027 označuje vložení, nikoli datum platnosti statistik. Pořadí při shodě bodů/gólů odpovídá podkladům. Pět uvedených střelců má dohromady 11 gólů; další tři týmové góly nikomu nepřiřazujeme bez podkladu.
+`data/season-snapshot.json` obsahuje přepis dvou obrázků dodaných klubem: `IMG_0647.png` (14 týmů) a `IMG_0645.png` (pět střelců). Datum 1. 1. 2027 označuje vložení, nikoli datum platnosti statistik. Pořadí při shodě bodů/gólů odpovídá podkladům. Pět uvedených střelců má dohromady 11 gólů. Všech 14 týmových branek je nyní doložených v samostatných digitálních zápisech; dodaný výběr pěti střelců zůstává zachovaný.
 
 Původní PNG v `assets/season-2026-27` jsou zachována beze změny. Dekorativní výřezy přes SVG viewBox používají původní znaky a portréty vedle čitelného HTML textu. Tabulky fungují i bez JavaScriptu a jsou shodné na úvodu i na `havirovska-liga.html`. Na telefonu lze ligové statistiky posouvat do stran, přičemž klub zůstává viditelný.
 
@@ -55,6 +55,26 @@ node scripts/render-season-snapshot.mjs --check
 
 Generátor ověřuje bilance zápasů, body a součty gólů a aktualizuje obě tabulky i stav v `match-center-data.js`. Sám nic nestahuje z HFL. Automatická denní synchronizace zůstává samostatně v konceptu PR #14 a není součástí tohoto nasazení. Archivní výsledky a historické součty hráčů tímto přehledem neměníme.
 
+## Digitální zápisy sezony 2026/27
+
+Sezona má přehled všech osmi odehraných zápasů na úvodní stránce a na `sezona-2026-27.html`. Každý výsledek odkazuje na samostatný digitální zápis ve složce `zapasy`: skóre, poločas, sestavy obou týmů, střelci, karty a oficiální osoby.
+
+Údaje pocházejí z fotografií zápisů dodaných klubem. Ve veřejném přepisu nejsou data narození, podpisy ani původní snímky. Nečitelná jména jsou označená. Herní čísla odpovídají konkrétním zápisům a mohou se lišit od aktuálních čísel na soupisce.
+
+Jediný podklad je `data/match-records-2026-27.json`. Po jeho úpravě spusťte:
+
+```bash
+node scripts/render-match-records.mjs
+node scripts/render-match-records.mjs --check
+```
+
+Generátor ověřuje součty branek a aktualizuje přehled, jednotlivé zápisy i poslední výsledky v zápasovém centru. Nemění historické kariérní statistiky hráčů. Prohlížečové testy kontrolují všech osm detailů na počítači i telefonu, navigaci, karty a rozměry stránky.
+
+```bash
+python3 tests/browser-match-records.py
+```
+
 ## Obsah k doplnění
 
 Kontaktní e-mail zatím není uvedený. Klubový Instagram je propojený.
+

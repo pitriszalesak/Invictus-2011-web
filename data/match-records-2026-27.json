@@ -1,0 +1,1361 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "competition": "Havířovská futsalová liga",
+  "updatedAt": "2027-01-02",
+  "sourceLabel": "Zápisy o utkání dodané klubem",
+  "venue": "MSH Slávie",
+  "matches": [
+    {
+      "id": "2026-10-09-chlebicek-invictus",
+      "source": "IMG_0754.webp",
+      "start": "2026-10-09T21:00:00+02:00",
+      "sheetMatchNumber": 1,
+      "home": {
+        "id": "fc-chlebicek",
+        "name": "FC Chlebíček",
+        "crestRow": 12
+      },
+      "away": {
+        "id": "invictus-2011",
+        "name": "Invictus 2011",
+        "logo": "assets/logo-invictus-2011.webp"
+      },
+      "score": {
+        "home": 0,
+        "away": 4
+      },
+      "halfTime": {
+        "home": 0,
+        "away": 1
+      },
+      "officials": {
+        "referee": "Jaroslav Kypuš",
+        "secondReferee": "Pavol Jantoš",
+        "timekeeper": "Daniel Janák"
+      },
+      "homePlayers": [
+        {
+          "number": "3",
+          "name": "Axel Abel Bardales Alarcon",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "2",
+          "name": "Filip Seman",
+          "goals": 0,
+          "yellowCards": 1,
+          "redCards": 0
+        },
+        {
+          "number": "4",
+          "name": "Jakub Grygar",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "8",
+          "name": "Lukáš Kočava",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "12",
+          "name": "Lukáš Sklenář",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "1",
+          "name": "Matěj Morský",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "goalkeeper": true
+        },
+        {
+          "number": "6",
+          "name": "Oliver Böhm",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "10",
+          "name": "Ondřej Kuhn",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "9",
+          "name": "Pavel Sýkora",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "captain": true
+        },
+        {
+          "number": "11",
+          "name": "Piero Bardales",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "7",
+          "name": "Zdeněk Špíryt",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        }
+      ],
+      "awayPlayers": [
+        {
+          "number": "8",
+          "name": "David Vallo",
+          "goals": 2,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "11",
+          "name": "Dominik Bartoň",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "88",
+          "name": "Dominik Soukop",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "7",
+          "name": "Dominik Stebel",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "4",
+          "name": "Jakub Čespiva",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0,
+          "captain": true
+        },
+        {
+          "number": "10",
+          "name": "Jakub Malý",
+          "goals": 0,
+          "yellowCards": 1,
+          "redCards": 0
+        },
+        {
+          "number": "1",
+          "name": "Jakub Mojzeš",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "goalkeeper": true
+        },
+        {
+          "number": "9",
+          "name": "Martin Myšák",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "17",
+          "name": "Petr Zálešák",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        }
+      ],
+      "staff": {
+        "home": [
+          {
+            "role": "Vedoucí",
+            "name": "Pavel Sýkora"
+          }
+        ],
+        "away": []
+      },
+      "disciplineEvents": [],
+      "notes": []
+    },
+    {
+      "id": "2026-10-09-invictus-real-wonderkids",
+      "source": "IMG_0755.webp",
+      "start": "2026-10-09T22:20:00+02:00",
+      "sheetMatchNumber": 3,
+      "home": {
+        "id": "invictus-2011",
+        "name": "Invictus 2011",
+        "logo": "assets/logo-invictus-2011.webp"
+      },
+      "away": {
+        "id": "real-wonderkids",
+        "name": "Real Wonderkids",
+        "crestRow": 8
+      },
+      "score": {
+        "home": 2,
+        "away": 5
+      },
+      "halfTime": {
+        "home": 0,
+        "away": 2
+      },
+      "officials": {
+        "referee": "Jaroslav Kypuš",
+        "secondReferee": "Pavol Jantoš",
+        "timekeeper": "Daniel Janák"
+      },
+      "homePlayers": [
+        {
+          "number": "8",
+          "name": "David Vallo",
+          "goals": 0,
+          "yellowCards": 1,
+          "redCards": 0
+        },
+        {
+          "number": "11",
+          "name": "Dominik Bartoň",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "88",
+          "name": "Dominik Soukop",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "7",
+          "name": "Dominik Stebel",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "4",
+          "name": "Jakub Čespiva",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "10",
+          "name": "Jakub Malý",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "1",
+          "name": "Jakub Mojzeš",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "9",
+          "name": "Martin Myšák",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "17",
+          "name": "Petr Zálešák",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        }
+      ],
+      "awayPlayers": [
+        {
+          "number": "8",
+          "name": "David Smetana",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "11",
+          "name": "Dominik Lakomý",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "14",
+          "name": "Ondřej (příjmení nečitelné)",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0,
+          "nameUncertain": true
+        },
+        {
+          "number": "5",
+          "name": "Ondřej Przybyla",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "15",
+          "name": "Radek Molenda",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "19",
+          "name": "Viktor Stavař",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "10",
+          "name": "Vojtěch (příjmení nečitelné)",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "nameUncertain": true
+        },
+        {
+          "number": "16",
+          "name": "Daniel Uhrin",
+          "goals": 2,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "21",
+          "name": "Jáchym (příjmení nečitelné)",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "nameUncertain": true
+        }
+      ],
+      "staff": {
+        "home": [],
+        "away": []
+      },
+      "disciplineEvents": [],
+      "notes": [
+        "U hráčů Real Wonderkids č. 14, 10 a 21 není příjmení na dodané fotografii jednoznačně čitelné."
+      ]
+    },
+    {
+      "id": "2026-11-21-hajduk-invictus",
+      "source": "IMG_0756.webp",
+      "start": "2026-11-21T20:40:00+01:00",
+      "sheetMatchNumber": 2,
+      "home": {
+        "id": "hajduk-sumbark",
+        "name": "Hajduk Šumbark",
+        "crestRow": 1
+      },
+      "away": {
+        "id": "invictus-2011",
+        "name": "Invictus 2011",
+        "logo": "assets/logo-invictus-2011.webp"
+      },
+      "score": {
+        "home": 3,
+        "away": 0
+      },
+      "halfTime": {
+        "home": 3,
+        "away": 0
+      },
+      "officials": {
+        "referee": "Jiří Picmaus",
+        "secondReferee": "Tomáš Herda",
+        "timekeeper": "Julie Steinerová"
+      },
+      "homePlayers": [
+        {
+          "number": "4",
+          "name": "Filip Přichystal",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "15",
+          "name": "Jan Pecold",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "1",
+          "name": "Marek Zagóra",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "3",
+          "name": "Matěj Urbaník",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "22",
+          "name": "Milan Zagóra",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "24",
+          "name": "Nikolas Dunička",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "captain": true
+        },
+        {
+          "number": "51",
+          "name": "Tomáš Kijonka",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "99",
+          "name": "Tomáš Zbavitel",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "88",
+          "name": "Richard Nesvadba",
+          "goals": 2,
+          "yellowCards": 0,
+          "redCards": 0
+        }
+      ],
+      "awayPlayers": [
+        {
+          "number": "11",
+          "name": "Dominik Bartoň",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "88",
+          "name": "Dominik Soukop",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "7",
+          "name": "Dominik Stebel",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "10",
+          "name": "Jakub Malý",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "1",
+          "name": "Jakub Mojzeš",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "goalkeeper": true
+        },
+        {
+          "number": "4",
+          "name": "Jakub Čespiva",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "captain": true
+        },
+        {
+          "number": "9",
+          "name": "Martin Myšák",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "17",
+          "name": "Petr Zálešák",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "14",
+          "name": "Nicolas Adamčík",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        }
+      ],
+      "staff": {
+        "home": [],
+        "away": []
+      },
+      "disciplineEvents": [],
+      "notes": [
+        "Jména členů realizačního týmu domácích nejsou z fotografie dostatečně čitelná."
+      ]
+    },
+    {
+      "id": "2026-11-21-invictus-rapid",
+      "source": "IMG_0757.webp",
+      "start": "2026-11-21T21:20:00+01:00",
+      "sheetMatchNumber": 3,
+      "home": {
+        "id": "invictus-2011",
+        "name": "Invictus 2011",
+        "logo": "assets/logo-invictus-2011.webp"
+      },
+      "away": {
+        "id": "fk-rapid-havirov",
+        "name": "FK Rapid Havířov",
+        "crestRow": 9
+      },
+      "score": {
+        "home": 3,
+        "away": 11
+      },
+      "halfTime": {
+        "home": 1,
+        "away": 5
+      },
+      "officials": {
+        "referee": "Jiří Picmaus",
+        "secondReferee": "Tomáš Herda",
+        "timekeeper": "Julie Steinerová"
+      },
+      "homePlayers": [
+        {
+          "number": "11",
+          "name": "Dominik Bartoň",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "88",
+          "name": "Dominik Soukop",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "7",
+          "name": "Dominik Stebel",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "10",
+          "name": "Jakub Malý",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "1",
+          "name": "Jakub Mojzeš",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "goalkeeper": true
+        },
+        {
+          "number": "4",
+          "name": "Jakub Čespiva",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "captain": true
+        },
+        {
+          "number": "9",
+          "name": "Martin Myšák",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "17",
+          "name": "Petr Zálešák",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "14",
+          "name": "Nicolas Adamčík",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        }
+      ],
+      "awayPlayers": [
+        {
+          "number": "3",
+          "name": "Adam Durczok",
+          "goals": 3,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "5",
+          "name": "Dalibor Ganaj",
+          "goals": 2,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "4",
+          "name": "Jakub Karkoška",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "captain": true
+        },
+        {
+          "number": "8",
+          "name": "Petr Čermák",
+          "goals": 2,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "9",
+          "name": "Václav Zajíček",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "11",
+          "name": "Patrik Špíchal",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "99",
+          "name": "Ondřej Uhlíř",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "1",
+          "name": "Kristián (příjmení nečitelné)",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "nameUncertain": true
+        },
+        {
+          "number": "13",
+          "name": "Daniel Novák",
+          "goals": 2,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "12",
+          "name": "Rohan Ghamas",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0,
+          "nameUncertain": true
+        }
+      ],
+      "staff": {
+        "home": [],
+        "away": []
+      },
+      "disciplineEvents": [],
+      "notes": [
+        "U ručně dopsaných hráčů Rapidu č. 1 a 12 zůstává čtení jména částečně nejisté."
+      ]
+    },
+    {
+      "id": "2026-11-28-dynamo-invictus",
+      "source": "IMG_0758.webp",
+      "start": "2026-11-28T20:00:00+01:00",
+      "sheetMatchNumber": 1,
+      "home": {
+        "id": "dynamo-sumbark",
+        "name": "DYNAMO Šumbark",
+        "crestRow": 3
+      },
+      "away": {
+        "id": "invictus-2011",
+        "name": "Invictus 2011",
+        "logo": "assets/logo-invictus-2011.webp"
+      },
+      "score": {
+        "home": 4,
+        "away": 1
+      },
+      "halfTime": {
+        "home": 1,
+        "away": 1
+      },
+      "officials": {
+        "referee": "Šárka Dytková",
+        "secondReferee": "Pavol Jantoš",
+        "timekeeper": "Julie Steinerová"
+      },
+      "homePlayers": [
+        {
+          "number": "25",
+          "name": "Denis Bartoš",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0,
+          "captain": true
+        },
+        {
+          "number": "14",
+          "name": "Denis Zelinka",
+          "goals": 0,
+          "yellowCards": 1,
+          "redCards": 0
+        },
+        {
+          "number": "10",
+          "name": "Dominik Pastušek",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "8",
+          "name": "Kryštof Křístek",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "7",
+          "name": "Marek Frais",
+          "goals": 1,
+          "yellowCards": 1,
+          "redCards": 0
+        },
+        {
+          "number": "6",
+          "name": "Matěj Cyž",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "67",
+          "name": "Radim Malík",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": null,
+          "name": "Jiří Kulhánek",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "goalkeeper": true
+        }
+      ],
+      "awayPlayers": [
+        {
+          "number": "8",
+          "name": "David Vallo",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "88",
+          "name": "Dominik Soukop",
+          "goals": 0,
+          "yellowCards": 1,
+          "redCards": 0
+        },
+        {
+          "number": "7",
+          "name": "Dominik Stebel",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "10",
+          "name": "Jakub Malý",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "1",
+          "name": "Jakub Mojzeš",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "goalkeeper": true
+        },
+        {
+          "number": "4",
+          "name": "Jakub Čespiva",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "captain": true
+        },
+        {
+          "number": "14",
+          "name": "Nicolas Adamčík",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "17",
+          "name": "Petr Zálešák",
+          "goals": 0,
+          "yellowCards": 1,
+          "redCards": 0
+        }
+      ],
+      "staff": {
+        "home": [],
+        "away": []
+      },
+      "disciplineEvents": [],
+      "notes": [
+        "U brankáře Jiřího Kulhánka není v zápisu dopsané číslo dresu."
+      ]
+    },
+    {
+      "id": "2026-11-28-invictus-tinder",
+      "source": "IMG_0759.webp",
+      "start": "2026-11-28T20:40:00+01:00",
+      "sheetMatchNumber": 2,
+      "home": {
+        "id": "invictus-2011",
+        "name": "Invictus 2011",
+        "logo": "assets/logo-invictus-2011.webp"
+      },
+      "away": {
+        "id": "tinder-surprise",
+        "name": "Tinder Surprise",
+        "crestRow": 10
+      },
+      "score": {
+        "home": 0,
+        "away": 4
+      },
+      "halfTime": {
+        "home": 0,
+        "away": 1
+      },
+      "officials": {
+        "referee": "Šárka Dytková",
+        "secondReferee": "Pavol Jantoš",
+        "timekeeper": "Julie Steinerová"
+      },
+      "homePlayers": [
+        {
+          "number": "8",
+          "name": "David Vallo",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "88",
+          "name": "Dominik Soukop",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "7",
+          "name": "Dominik Stebel",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "10",
+          "name": "Jakub Malý",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "1",
+          "name": "Jakub Mojzeš",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "4",
+          "name": "Jakub Čespiva",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "14",
+          "name": "Nicolas Adamčík",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "17",
+          "name": "Petr Zálešák",
+          "goals": 0,
+          "yellowCards": 2,
+          "redCards": 1
+        }
+      ],
+      "awayPlayers": [
+        {
+          "number": "88",
+          "name": "Daniel Slivka",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "8",
+          "name": "Jakub Miksa",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "66",
+          "name": "Marek Korzeniowski",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "7",
+          "name": "Michal Mikulec",
+          "goals": 2,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "00",
+          "name": "Tomáš Kostka",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "77",
+          "name": "Václav Bilan",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "16",
+          "name": "Zdeněk Weiss",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "captain": true
+        },
+        {
+          "number": "1",
+          "name": "Jakub Stříž",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "goalkeeper": true
+        }
+      ],
+      "staff": {
+        "home": [],
+        "away": []
+      },
+      "disciplineEvents": [
+        {
+          "minute": 27,
+          "teamId": "invictus-2011",
+          "player": "Petr Zálešák",
+          "number": "17",
+          "type": "second-yellow-red",
+          "description": "Vyloučení po druhém napomenutí."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "2026-12-18-invictus-tdk",
+      "source": "IMG_0761.webp",
+      "start": "2026-12-18T21:40:00+01:00",
+      "sheetMatchNumber": 2,
+      "home": {
+        "id": "invictus-2011",
+        "name": "Invictus 2011",
+        "logo": "assets/logo-invictus-2011.webp"
+      },
+      "away": {
+        "id": "tdk-havirov",
+        "name": "TDK Havířov",
+        "crestRow": 2
+      },
+      "score": {
+        "home": 2,
+        "away": 5
+      },
+      "halfTime": {
+        "home": 1,
+        "away": 3
+      },
+      "officials": {
+        "referee": "Daniel Janák",
+        "secondReferee": "Pavol Jantoš",
+        "timekeeper": "Julie Steinerová"
+      },
+      "homePlayers": [
+        {
+          "number": "8",
+          "name": "David Vallo",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "88",
+          "name": "Dominik Soukop",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "7",
+          "name": "Dominik Stebel",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "10",
+          "name": "Jakub Malý",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "1",
+          "name": "Jakub Mojzeš",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "goalkeeper": true
+        },
+        {
+          "number": "4",
+          "name": "Jakub Čespiva",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "captain": true
+        },
+        {
+          "number": "37",
+          "name": "Ján Štromp",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "14",
+          "name": "Nicolas Adamčík",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        }
+      ],
+      "awayPlayers": [
+        {
+          "number": "8",
+          "name": "David Cileček",
+          "goals": 5,
+          "yellowCards": 0,
+          "redCards": 0,
+          "captain": true
+        },
+        {
+          "number": "17",
+          "name": "Filip Slivka",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "27",
+          "name": "Libor Stebel",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "6",
+          "name": "Marcin Zyla",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "19",
+          "name": "Matěj Zapp",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "31",
+          "name": "Michal Vudarčík",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "goalkeeper": true
+        },
+        {
+          "number": "18",
+          "name": "Radek Žika",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "21",
+          "name": "Vojtěch Masopust",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        }
+      ],
+      "staff": {
+        "home": [],
+        "away": []
+      },
+      "disciplineEvents": [],
+      "notes": []
+    },
+    {
+      "id": "2026-12-18-slovan-invictus",
+      "source": "IMG_0760.webp",
+      "start": "2026-12-18T22:20:00+01:00",
+      "sheetMatchNumber": 3,
+      "home": {
+        "id": "slovan-havirov",
+        "name": "Slovan Havířov",
+        "crestRow": 7
+      },
+      "away": {
+        "id": "invictus-2011",
+        "name": "Invictus 2011",
+        "logo": "assets/logo-invictus-2011.webp"
+      },
+      "score": {
+        "home": 1,
+        "away": 2
+      },
+      "halfTime": {
+        "home": 0,
+        "away": 2
+      },
+      "officials": {
+        "referee": "Daniel Janák",
+        "secondReferee": "Pavol Jantoš",
+        "timekeeper": "Julie Steinerová"
+      },
+      "homePlayers": [
+        {
+          "number": "1",
+          "name": "Jan Jerga",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "goalkeeper": true
+        },
+        {
+          "number": "8",
+          "name": "Kamil Novák",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "12",
+          "name": "Kevin Holeš",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "16",
+          "name": "Marcel Petr",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "5",
+          "name": "Martin Mencel",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "2",
+          "name": "Michal Vacek",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "9",
+          "name": "Patrik Matyáš",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "3",
+          "name": "Pavel Vysloužil",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "7",
+          "name": "Tomáš Machel",
+          "goals": 0,
+          "yellowCards": 1,
+          "redCards": 0,
+          "captain": true
+        }
+      ],
+      "awayPlayers": [
+        {
+          "number": "8",
+          "name": "David Vallo",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "88",
+          "name": "Dominik Soukop",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "7",
+          "name": "Dominik Stebel",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "10",
+          "name": "Jakub Malý",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "1",
+          "name": "Jakub Mojzeš",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0,
+          "goalkeeper": true
+        },
+        {
+          "number": "4",
+          "name": "Jakub Čespiva",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0,
+          "captain": true
+        },
+        {
+          "number": "37",
+          "name": "Ján Štromp",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "14",
+          "name": "Nicolas Adamčík",
+          "goals": 0,
+          "yellowCards": 0,
+          "redCards": 0
+        },
+        {
+          "number": "17",
+          "name": "Petr Zálešák",
+          "goals": 1,
+          "yellowCards": 0,
+          "redCards": 0
+        }
+      ],
+      "staff": {
+        "home": [],
+        "away": []
+      },
+      "disciplineEvents": [],
+      "notes": []
+    }
+  ]
+}
+
