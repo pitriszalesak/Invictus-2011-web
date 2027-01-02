@@ -457,6 +457,7 @@
   const renderRecentResults = () => {
     const target = document.querySelector("[data-recent-results]");
     if (!target) return;
+    if (target.querySelector("[data-season-records]")) return;
     const results = data.recentResults.slice(0, 5);
     if (!results.length) {
       target.innerHTML = '<header class="recent-results-head"><h2 id="recent-results-title">Výsledky</h2></header><p class="match-center-empty">Ověřené výsledky zatím nejsou k dispozici.</p>';
@@ -519,3 +520,4 @@
     renderMatchCenter();
   }
 })();
+

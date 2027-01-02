@@ -1,0 +1,119 @@
+"""Verify the eight supplied reports and the usable public match pages."""
+import functools
+import http.server
+import json
+import os
+import threading
+from collections import defaultdict
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = json.loads((ROOT / "data/match-records-2026-27.json").read_text(encoding="utf-8"))
+MATCHES = sorted(DATA["matches"], key=lambda item: item["start"])
+assert len(MATCHES) == 8
+assert len({m["id"] for m in MATCHES}) == 8
+statistics = defaultdict(lambda: {"matches": 0, "goals": 0, "yellow": 0, "red": 0})
+score_for = score_against = wins = 0
+for match in MATCHES:
+    for side in ("home", "away"):
+        assert sum(p["goals"] for p in match[side + "Players"]) == match["score"][side], match["id"]
+        assert match["halfTime"][side] <= match["score"][side]
+    home = match["home"]["id"] == "invictus-2011"
+    own = match["homePlayers"] if home else match["awayPlayers"]
+    a = match["score"]["home" if home else "away"]
+    b = match["score"]["away" if home else "home"]
+    score_for += a
+    score_against += b
+    wins += a > b
+    for player in own:
+        stats = statistics[player["name"]]
+        stats["matches"] += 1
+        stats["goals"] += player["goals"]
+        stats["yellow"] += player["yellowCards"]
+        stats["red"] += player["redCards"]
+assert (score_for, score_against, wins) == (14, 33, 2)
+assert statistics["Petr Zálešák"] == {"matches": 7, "goals": 3, "yellow": 3, "red": 1}
+assert statistics["Dominik Soukop"] == {"matches": 8, "goals": 2, "yellow": 1, "red": 0}
+assert statistics["David Vallo"]["matches"] == 6
+assert statistics["Ján Štromp"]["goals"] == 1
+assert statistics["Martin Myšák"]["matches"] == 4
+assert "birth" not in json.dumps(DATA).lower()
+assert "signature" not in json.dumps(DATA).lower()
+assert MATCHES[-2]["home"]["name"] == "Invictus 2011"
+assert MATCHES[-2]["away"]["name"] == "TDK Havířov"
+assert MATCHES[-1]["home"]["name"] == "Slovan Havířov"
+assert MATCHES[-1]["away"]["name"] == "Invictus 2011"
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+server = http.server.ThreadingHTTPServer(
+    ("127.0.0.1", 0), functools.partial(Handler, directory=str(ROOT))
+)
+threading.Thread(target=server.serve_forever, daemon=True).start()
+BASE = "http://127.0.0.1:" + str(server.server_port)
+PREVIEWS = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "invictus-match-record-previews"
+PREVIEWS.mkdir(parents=True, exist_ok=True)
+
+try:
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        errors = []
+        failures = []
+        for width in (320, 390, 1440):
+            context = browser.new_context(
+                viewport={"width": width, "height": 900},
+                is_mobile=width < 700, has_touch=width < 700,
+                timezone_id="Europe/Prague"
+            )
+            context.route("**/*", lambda route: route.continue_()
+                          if route.request.url.startswith(BASE) else route.abort())
+            page = context.new_page()
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.on("response", lambda response: failures.append(response.url)
+                    if response.status >= 400 and response.url.startswith(BASE) else None)
+            for entry in ("index.html#sezona", "sezona-2026-27.html"):
+                page.goto(BASE + "/" + entry, wait_until="networkidle")
+                links = page.locator("[data-season-records] [data-match-link]")
+                assert links.count() == 8, entry
+                assert len(set(links.evaluate_all("(nodes) => nodes.map(n => n.getAttribute('href'))"))) == 8
+                assert "14:33" in page.locator(".season-log-summary").inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, entry)
+                if width == 390 and entry == "sezona-2026-27.html":
+                    page.screenshot(path=str(PREVIEWS / "sezona-390.png"), full_page=True)
+            for match in MATCHES:
+                page.goto(BASE + "/zapasy/" + match["id"] + ".html", wait_until="networkidle")
+                assert page.locator("h1").count() == 1
+                assert match["home"]["name"] in page.locator(".record-scoreboard").inner_text()
+                assert match["away"]["name"] in page.locator(".record-scoreboard").inner_text()
+                assert "Poločas " + str(match["halfTime"]["home"]) + ":" + str(match["halfTime"]["away"]) in page.locator(".record-scoreboard").inner_text()
+                assert page.locator(".record-squad-table").count() == 2
+                assert page.locator(".record-squad-table tbody tr").count() == len(match["homePlayers"]) + len(match["awayPlayers"])
+                assert page.locator(".record-back").get_attribute("href") == "../sezona-2026-27.html"
+                assert page.locator('.record-squad-table td').count() > 0
+                assert "Narozen" not in page.locator("main").inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, match["id"])
+                if match["disciplineEvents"]:
+                    assert "27′" in page.locator(".record-incident").inner_text()
+                    assert "Petr Zálešák #17" in page.locator(".record-incident").inner_text()
+                if width == 390 and match["id"] in ("2026-10-09-invictus-real-wonderkids", "2026-11-28-invictus-tinder"):
+                    page.screenshot(path=str(PREVIEWS / (match["id"] + "-390.png")), full_page=True)
+                if width == 1440 and match["id"] == "2026-11-21-invictus-rapid":
+                    page.screenshot(path=str(PREVIEWS / "rapid-1440.png"), full_page=True)
+            page.goto(BASE + "/sezona-2026-27.html", wait_until="networkidle")
+            page.locator("[data-match-link]").first.click()
+            assert page.url.endswith("/zapasy/" + MATCHES[0]["id"] + ".html")
+            page.locator(".record-back").click()
+            assert page.url.endswith("/sezona-2026-27.html")
+            context.close()
+        assert not errors, errors
+        assert not failures, failures
+        browser.close()
+        print("Match reports: all 8 results, scorers, discipline, 320/390/1440 layouts and navigation passed.")
+finally:
+    server.shutdown()

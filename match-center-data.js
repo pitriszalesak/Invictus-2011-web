@@ -46,7 +46,7 @@ window.MATCH_CENTER_DATA = {
   pending: {
     kicker: "Havířovská futsalová liga",
     title: "Termín příštího zápasu ověřujeme",
-    description: "Průběžnou ligovou tabulku a klubové střelce pro sezonu 2026/27 najdeš níže podle dodaného přehledu. Nové termíny a jednotlivé výsledky doplníme po ověření rozpisu.",
+    description: "Všech osm odehraných utkání sezony 2026/27 najdeš níže i s digitálními zápisy. Termín příštího zápasu doplníme podle zveřejněného rozpisu.",
     officialUrl: "https://www.futsalhavirov.cz/",
     visual: {
       image: "assets/history/vyrocni-logo-invictus-15-let-2026-2027.webp",
@@ -80,67 +80,115 @@ window.MATCH_CENTER_DATA = {
    */
   nextMatch: null,
 
-  recentResultsTitle: "Archiv · sezona 2025/26",
-  recentResultsSeason: "2025/26",
-  resultsUpdatedAt: "2026-07-26",
-  resultsSourceUrl: "https://www.futsalhavirov.cz/klub/invictus-2011/",
-  seasonArchiveUrl: "havirovska-liga.html",
+  recentResultsTitle: "HFL · sezona 2026/27",
+  recentResultsSeason: "2026/27",
+  resultsUpdatedAt: "2027-01-02",
+  resultsSourceUrl: "sezona-2026-27.html",
+  seasonArchiveUrl: "sezona-2026-27.html",
   recentResults: [
     {
-      start: "2026-04-03T22:20:00+02:00",
-      competition: "HFL · skupina o udržení",
-      isHome: true,
-      opponent: {
-        name: "Slovan Havířov",
-        logo: "assets/teams/slovan-havirov.png"
+      "start": "2026-12-18T22:20:00+01:00",
+      "competition": "HFL · základní část",
+      "isHome": false,
+      "opponent": {
+        "id": "slovan-havirov",
+        "name": "Slovan Havířov",
+        "crestRow": 7
       },
-      invictusScore: 3,
-      opponentScore: 2,
-      note: "Ligovou sezonu uzavřel Invictus domácím vítězstvím nad Slovanem Havířov."
+      "invictusScore": 2,
+      "opponentScore": 1,
+      "detailUrl": "zapasy/2026-12-18-slovan-invictus.html"
     },
     {
-      start: "2026-04-03T21:00:00+02:00",
-      competition: "HFL · skupina o udržení",
-      isHome: false,
-      opponent: {
-        name: "Tinder Surprise",
-        logo: "assets/teams/tinder-surprise.png"
+      "start": "2026-12-18T21:40:00+01:00",
+      "competition": "HFL · základní část",
+      "isHome": true,
+      "opponent": {
+        "id": "tdk-havirov",
+        "name": "TDK Havířov",
+        "crestRow": 2
       },
-      invictusScore: 4,
-      opponentScore: 6
+      "invictusScore": 2,
+      "opponentScore": 5,
+      "detailUrl": "zapasy/2026-12-18-invictus-tdk.html"
     },
     {
-      start: "2026-03-27T22:20:00+01:00",
-      competition: "HFL · skupina o udržení",
-      isHome: true,
-      opponent: {
-        name: "FK Slavoj Houfnice",
-        logo: "assets/teams/fk-slavoj-houfnice.png"
+      "start": "2026-11-28T20:40:00+01:00",
+      "competition": "HFL · základní část",
+      "isHome": true,
+      "opponent": {
+        "id": "tinder-surprise",
+        "name": "Tinder Surprise",
+        "crestRow": 10
       },
-      invictusScore: 1,
-      opponentScore: 3
+      "invictusScore": 0,
+      "opponentScore": 4,
+      "detailUrl": "zapasy/2026-11-28-invictus-tinder.html"
     },
     {
-      start: "2026-03-27T21:00:00+01:00",
-      competition: "HFL · skupina o udržení",
-      isHome: false,
-      opponent: {
-        name: "DYNAMO Šumbark",
-        logo: "assets/teams/dynamo-sumbark.png"
+      "start": "2026-11-28T20:00:00+01:00",
+      "competition": "HFL · základní část",
+      "isHome": false,
+      "opponent": {
+        "id": "dynamo-sumbark",
+        "name": "DYNAMO Šumbark",
+        "crestRow": 3
       },
-      invictusScore: 2,
-      opponentScore: 1
+      "invictusScore": 1,
+      "opponentScore": 4,
+      "detailUrl": "zapasy/2026-11-28-dynamo-invictus.html"
     },
     {
-      start: "2026-03-01T09:40:00+01:00",
-      competition: "HFL · skupina o udržení",
-      isHome: true,
-      opponent: {
-        name: "FO3 Havířov",
-        logo: "assets/teams/fo3-havirov.png"
+      "start": "2026-11-21T21:20:00+01:00",
+      "competition": "HFL · základní část",
+      "isHome": true,
+      "opponent": {
+        "id": "fk-rapid-havirov",
+        "name": "FK Rapid Havířov",
+        "crestRow": 9
       },
-      invictusScore: 0,
-      opponentScore: 4
+      "invictusScore": 3,
+      "opponentScore": 11,
+      "detailUrl": "zapasy/2026-11-21-invictus-rapid.html"
+    },
+    {
+      "start": "2026-11-21T20:40:00+01:00",
+      "competition": "HFL · základní část",
+      "isHome": false,
+      "opponent": {
+        "id": "hajduk-sumbark",
+        "name": "Hajduk Šumbark",
+        "crestRow": 1
+      },
+      "invictusScore": 0,
+      "opponentScore": 3,
+      "detailUrl": "zapasy/2026-11-21-hajduk-invictus.html"
+    },
+    {
+      "start": "2026-10-09T22:20:00+02:00",
+      "competition": "HFL · základní část",
+      "isHome": true,
+      "opponent": {
+        "id": "real-wonderkids",
+        "name": "Real Wonderkids",
+        "crestRow": 8
+      },
+      "invictusScore": 2,
+      "opponentScore": 5,
+      "detailUrl": "zapasy/2026-10-09-invictus-real-wonderkids.html"
+    },
+    {
+      "start": "2026-10-09T21:00:00+02:00",
+      "competition": "HFL · základní část",
+      "isHome": false,
+      "opponent": {
+        "id": "fc-chlebicek",
+        "name": "FC Chlebíček",
+        "crestRow": 12
+      },
+      "invictusScore": 4,
+      "opponentScore": 0,
+      "detailUrl": "zapasy/2026-10-09-chlebicek-invictus.html"
     }
   ]
 };
