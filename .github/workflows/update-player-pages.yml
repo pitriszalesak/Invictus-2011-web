@@ -1,49 +1,78 @@
-name: Aktualizace hráčských profilů
+name: Aktualizace zápisů a hráčských statistik
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
-      - "players-data.js"
-      - "scripts/generate-player-pages.mjs"
+      - "*.html"
+      - "**/*.html"
+      - "*.js"
+      - "*.css"
+      - "data/**"
+      - "assets/**"
+      - "scripts/*.mjs"
+      - "scripts/generate-sitemap.py"
       - ".github/workflows/update-player-pages.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
 
+# One writer processes the latest main, including any report added while it waited.
 concurrency:
-  group: player-profiles-update
+  group: website-generated-data
   cancel-in-progress: false
 
 jobs:
-  update-player-profiles:
+  refresh-and-publish:
+    name: Přepočítat zápisy, hráče a klubové žebříčky
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
-      - name: Načíst repozitář
+      - name: Načíst aktuální hlavní větev a historii
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
-      - name: Vygenerovat hráčské profily
-        run: node scripts/generate-player-pages.mjs
+      - name: Ověřit přidání, opravu a opakované přepočítání
+        run: python3 tests/test-season-refresh.py
 
-      - name: Zkontrolovat změny
-        id: changes
-        shell: bash
-        run: |
-          if [ -z "$(git status --porcelain -- hraci)" ]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Uložit aktuální profily
-        if: steps.changes.outputs.changed == 'true'
+      - name: Přepočítat a uložit aktuální data
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A hraci
-          git commit -m "Automaticky aktualizovat hráčské profily"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            node scripts/refresh-season.mjs
+            node scripts/refresh-season.mjs --check
+            python3 tests/test-player-season-statistics.py --data-only
+            git add -A -- players-data.js historical-stats.js index.html historie.html soupiska.html match-center-data.js data/player-season-2026-27.json sezona-2026-27.html hraci zapasy
+            if ! git diff --cached --quiet; then
+              git commit -m "Automaticky přepočítat zápisy, hráče a klubové žebříčky"
+            fi
+            python3 scripts/generate-sitemap.py
+            if ! git diff --quiet -- sitemap.xml; then
+              git add sitemap.xml
+              git commit -m "Automaticky aktualizovat sitemap po přepočtu zápisů"
+            fi
+            if git push origin HEAD:main; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Hlavní větev se opakovaně změnila; přepočet nebyl publikován." >&2
+              exit 1
+            fi
+          done
+
+      # A push with GITHUB_TOKEN does not start another workflow or Pages build.
+      - name: Zveřejnit konečnou verzi na GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq '.status'
+
+      - name: Ověřit veřejné profily, žebříčky a zápisy
+        run: python3 tests/check-live-site.py

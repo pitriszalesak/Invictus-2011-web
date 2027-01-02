@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SCRIPT_DIR, "..");
+const CHECK = process.argv.includes("--check");
 const OUTPUT_DIR = path.join(ROOT, "hraci");
 const BASE_URL = "https://invictus2011.cz";
 const GENERATED_MARKER = "<!-- GENERATED: player-profile -->";
@@ -287,6 +288,7 @@ const main = async () => {
   const { players: allPlayers, updatedAt, historicalUpdatedAt, currentSeason } = await loadPlayers();
   const players = sortPlayers(allPlayers);
   await mkdir(OUTPUT_DIR, { recursive: true });
+  const changed = [];
   const expected = new Set(players.map((player) => `${player.slug}.html`));
 
   for (const player of players) {
@@ -298,17 +300,26 @@ const main = async () => {
     }
     const index = players.indexOf(player);
     const output = path.join(OUTPUT_DIR, `${player.slug}.html`);
-    await writeFile(output, profilePage(player, players, index, updatedAt, historicalUpdatedAt, currentSeason), "utf8");
+    const generated = profilePage(player, players, index, updatedAt, historicalUpdatedAt, currentSeason);
+    const previous = await readFile(output, "utf8").catch(() => "");
+    if (previous !== generated) {
+      changed.push(output);
+      if (!CHECK) await writeFile(output, generated, "utf8");
+    }
   }
 
   for (const filename of await readdir(OUTPUT_DIR)) {
     if (!filename.endsWith(".html") || expected.has(filename)) continue;
     const stalePath = path.join(OUTPUT_DIR, filename);
     const content = await readFile(stalePath, "utf8");
-    if (content.includes(GENERATED_MARKER)) await unlink(stalePath);
+    if (content.includes(GENERATED_MARKER)) {
+      changed.push(stalePath);
+      if (!CHECK) await unlink(stalePath);
+    }
   }
 
-  console.log(`Vygenerováno ${players.length} veřejných hráčských profilů.`);
+  if (CHECK && changed.length) throw new Error(`Hráčské profily potřebují aktualizaci: ${changed.join(", ")}`);
+  console.log(`${CHECK ? "Ověřeno" : "Vygenerováno"} ${players.length} veřejných hráčských profilů.`);
 };
 
 await main();
