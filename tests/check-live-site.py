@@ -13,6 +13,7 @@ FILES = [
     "script.js", "site-updates.css", "season-snapshot.css", "match-center-data.js", "match-center.js",
     "data/season-snapshot.json", "assets/season-2026-27/standings-source.png", "assets/season-2026-27/scorers-source.png",
 ]
+FILES += ["data/club-totals.json"]
 FILES += ["historie.html", "historical-stats.js", "data/player-season-2026-27.json", "data/club-rankings-baseline.json"]
 FILES += ["match-records.css", "sezona-2026-27.html", "data/match-records-2026-27.json"]
 records = json.loads((ROOT / "data/match-records-2026-27.json").read_text(encoding="utf-8"))

@@ -50,7 +50,8 @@ jobs:
             node scripts/refresh-season.mjs
             node scripts/refresh-season.mjs --check
             python3 tests/test-player-season-statistics.py --data-only
-            git add -A -- players-data.js historical-stats.js index.html historie.html soupiska.html match-center-data.js data/player-season-2026-27.json sezona-2026-27.html hraci zapasy
+            python3 tests/test-club-totals.py
+            git add -A -- players-data.js historical-stats.js index.html historie.html soupiska.html match-center-data.js data/player-season-2026-27.json data/club-totals.json sezona-2026-27.html hraci zapasy
             if ! git diff --cached --quiet; then
               git commit -m "Automaticky přepočítat zápisy, hráče a klubové žebříčky"
             fi

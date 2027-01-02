@@ -38,6 +38,7 @@ with tempfile.TemporaryDirectory(prefix="invictus-season-refresh-") as tmp:
     before_files = digest(root)
     before_players = load_players(root)
     before_ranks = history(root)
+    before_club = json.loads((root / "data/club-totals.json").read_text())
     records_path = root / "data/match-records-2026-27.json"
     original_text = records_path.read_text()
     data = json.loads(original_text)
@@ -85,6 +86,11 @@ with tempfile.TemporaryDirectory(prefix="invictus-season-refresh-") as tmp:
             assert after[name]["image"] == player["image"] and after[name]["position"] == player["position"]
     season = json.loads((root / "data/player-season-2026-27.json").read_text())
     assert season["matchCount"] == before_count + 1 and season["teamGoals"] == aggregate["teamGoals"] + 3
+    club = json.loads((root / "data/club-totals.json").read_text())
+    assert club["matches"] == before_club["matches"] + 1
+    assert club["goals"] == before_club["goals"] + 3
+    assert f'data-club-matches>{club["matches"]}</strong>' in (root / "index.html").read_text()
+    subprocess.run(["python3", "tests/test-club-totals.py"], cwd=root, check=True)
     assert (root / "zapasy/test-only-season-refresh.html").is_file()
     assert (root / "index.html").read_bytes() != (ROOT / "index.html").read_bytes()
     assert "Všech osm" not in (root / "sezona-2026-27.html").read_text()
@@ -102,6 +108,9 @@ with tempfile.TemporaryDirectory(prefix="invictus-season-refresh-") as tmp:
     refresh(root)
     corrected = load_players(root)[first_name]
     assert tuple(corrected[k] - before_players[first_name][k] for k in KEYS) == (1, 1, 0, 0)
+    club = json.loads((root / "data/club-totals.json").read_text())
+    assert club["matches"] == before_club["matches"] + 1
+    assert club["goals"] == before_club["goals"] + 2
 
     # Invalid or duplicate data must fail before changing any generated output.
     match["score"]["home"] = 9

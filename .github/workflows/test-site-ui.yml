@@ -18,6 +18,10 @@ on:
       - "data/club-rankings-baseline.json"
       - "data/player-season-2026-27.json"
       - "tests/test-player-season-statistics.py"
+      - "season-archive-data.js"
+      - "scripts/sync-club-totals.mjs"
+      - "data/club-totals.json"
+      - "tests/test-club-totals.py"
       - "scripts/refresh-season.mjs"
       - "tests/test-season-refresh.py"
       - ".github/workflows/update-player-pages.yml"
@@ -61,6 +65,7 @@ jobs:
           python3 tests/test-season-refresh.py
           node scripts/refresh-season.mjs
           node scripts/refresh-season.mjs --check
+          python3 tests/test-club-totals.py
           node scripts/render-season-snapshot.mjs --check
       - name: Připravit prohlížeč
         run: |
