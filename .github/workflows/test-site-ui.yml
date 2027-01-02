@@ -36,13 +36,6 @@ on:
       - "data/match-records-2026-27.json"
       - "scripts/render-match-records.mjs"
       - "tests/browser-match-records.py"
-      - "data/matchday-graphic-config.json"
-      - "data/matchday-graphics.json"
-      - "scripts/render-matchday-graphics.mjs"
-      - "scripts/matchday-graphic-template.mjs"
-      - "assets/social-template/**"
-      - "assets/matchday-graphics/**"
-      - "tests/test-matchday-graphics.py"
       - "site-updates.css"
       - "season-snapshot.css"
       - "havirovska-liga.html"
@@ -62,13 +55,9 @@ jobs:
   browser:
     name: Ověřit tabulky, úvod, Instagram a dotykovou galerii
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: Připravit vykreslování výsledkové grafiky
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends inkscape imagemagick
       - name: Zkontrolovat JavaScript
         run: node --check script.js && node --check gallery.js && node --check instagram.js && node --check match-center.js && node --check match-center-data.js
       - name: Ověřit přepis a shodu statických tabulek
@@ -76,7 +65,6 @@ jobs:
           python3 tests/test-season-refresh.py
           node scripts/refresh-season.mjs
           node scripts/refresh-season.mjs --check
-          python3 tests/test-matchday-graphics.py
           python3 tests/test-club-totals.py
           node scripts/render-season-snapshot.mjs --check
       - name: Připravit prohlížeč
@@ -101,7 +89,5 @@ jobs:
             ${{ runner.temp }}/invictus-match-record-previews/*.png
             ${{ runner.temp }}/invictus-portrait-previews/*.png
             ${{ runner.temp }}/invictus-player-statistics-previews/*.png
-            assets/matchday-graphics/2026-12-18-instagram.png
-            assets/matchday-graphics/2026-12-18-story.png
           if-no-files-found: ignore
           retention-days: 7
