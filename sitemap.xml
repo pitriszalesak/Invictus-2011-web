@@ -115,12 +115,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://invictus2011.cz/hraci/jakub-hornak.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://invictus2011.cz/hraci/jakub-maly.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -139,31 +133,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://invictus2011.cz/hraci/jiri-richter.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://invictus2011.cz/hraci/marek-slosar.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://invictus2011.cz/hraci/martin-mysak.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://invictus2011.cz/hraci/mathias-ruschka.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://invictus2011.cz/hraci/miroslav-tomasak.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -175,25 +145,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://invictus2011.cz/hraci/ondrej-smolka.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://invictus2011.cz/hraci/petr-zalesak.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://invictus2011.cz/hraci/tomas-maly.html</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://invictus2011.cz/hraci/tomas-poncza.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

@@ -197,7 +197,7 @@ window.playersData = [
             }
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/jakub-hornak/",
-        "hidden": false
+        "hidden": true
     },
     {
         "number": 10,
@@ -547,7 +547,7 @@ window.playersData = [
             }
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/tomas-maly/",
-        "hidden": false
+        "hidden": true
     },
     {
         "number": null,
@@ -581,7 +581,7 @@ window.playersData = [
             }
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/tomas-poncza/",
-        "hidden": false
+        "hidden": true
     },
     {
         "number": null,
@@ -631,7 +631,7 @@ window.playersData = [
             }
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/jiri-richter/",
-        "hidden": false
+        "hidden": true
     },
     {
         "number": null,
@@ -657,7 +657,7 @@ window.playersData = [
             }
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/marek-slosar/",
-        "hidden": false
+        "hidden": true
     },
     {
         "number": 14,
@@ -683,7 +683,7 @@ window.playersData = [
             }
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/mathias-ruschka/",
-        "hidden": false
+        "hidden": true
     },
     {
         "number": null,
@@ -709,7 +709,7 @@ window.playersData = [
             }
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/miroslav-tomasak/",
-        "hidden": false
+        "hidden": true
     },
     {
         "number": null,
@@ -735,7 +735,7 @@ window.playersData = [
             }
         ],
         "profile": "https://www.futsalhavirov.cz/hrac/ondrej-smolka/",
-        "hidden": false
+        "hidden": true
     },
     {
         "number": 88,

@@ -39,7 +39,7 @@ const result = (m) => { const [a,b] = ownScore(m); return a > b ? { css:"win", t
 const reportPath = (m) => "zapasy/" + m.id + ".html";
 const playerScope = { window: {} };
 vm.runInNewContext((await fs.readFile(path.join(ROOT, "players-data.js"), "utf8")).replace(/^\uFEFF/, ""), playerScope);
-const profiles = new Map((playerScope.window.playersData || []).map(p => [p.name, p.slug]));
+const profiles = new Map((playerScope.window.playersData || []).filter(p => !p.hidden).map(p => [p.name, p.slug]));
 const crest = (team, base = "") => {
   if (team.logo) return '<img class="record-crest" src="' + base + escape(team.logo) + '" width="64" height="64" alt="" loading="lazy">';
   const y = 333 + team.crestRow * 54;

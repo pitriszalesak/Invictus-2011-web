@@ -4,6 +4,7 @@ import json
 import sys
 import time
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,8 +16,14 @@ FILES = [
 FILES += ["match-records.css", "sezona-2026-27.html", "data/match-records-2026-27.json"]
 records = json.loads((ROOT / "data/match-records-2026-27.json").read_text(encoding="utf-8"))
 FILES += ["zapasy/" + match["id"] + ".html" for match in records["matches"]]
-FILES += ["players-data.js", "soupiska.html", "hraci/dominik-soukop.html", "hraci/dominik-stebel.html"]
-FILES += ["hraci/nicolas-adamcik.html", "assets/players/nicolas-adamcik-roster-2026-27.webp"]
+player_source = (ROOT / "players-data.js").read_text(encoding="utf-8")
+players, _ = json.JSONDecoder().raw_decode(player_source.split("=", 1)[1].lstrip())
+active_players = [player for player in players if not player.get("hidden", False)]
+FILES += ["players-data.js", "soupiska.html", "sitemap.xml"]
+FILES += ["hraci/" + player["slug"] + ".html" for player in active_players]
+FILES += ["assets/players/" + player["image"] for player in active_players if player.get("image")]
+FILES = list(dict.fromkeys(FILES))
+REMOVED_PROFILES = ["hraci/" + player["slug"] + ".html" for player in players if player.get("hidden", False)]
 revision = os.environ.get("GITHUB_SHA", "manual-check")
 last_error = ""
 for attempt in range(18):
@@ -28,7 +35,16 @@ for attempt in range(18):
                 content = response.read(1_000_001)
                 if response.status != 200 or content != (ROOT / filename).read_bytes():
                     raise ValueError(filename + " zatím neodpovídá nasazené verzi.")
-        print("Ověřeno na https://invictus2011.cz/: všech " + str(len(FILES)) + " souborů včetně tabulek, údajů a zdrojových obrázků odpovídá publikované verzi.")
+        for filename in REMOVED_PROFILES:
+            url = "https://invictus2011.cz/" + filename + "?deployment=" + revision
+            request = Request(url, headers={"User-Agent": "Invictus-website-check/1.0", "Cache-Control": "no-cache"})
+            try:
+                with urlopen(request, timeout=10):
+                    raise ValueError("Vyřazený profil " + filename + " je stále veřejně dostupný.")
+            except HTTPError as error:
+                if error.code not in (404, 410):
+                    raise
+        print("Ověřeno na https://invictus2011.cz/: všech " + str(len(FILES)) + " souborů včetně aktivní soupisky, portrétů a zápisů odpovídá publikované verzi. Vyřazené profily jsou odstraněné.")
         sys.exit(0)
     except (OSError, ValueError) as error:
         last_error = str(error)
