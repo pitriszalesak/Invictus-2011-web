@@ -443,7 +443,7 @@ window.playersData = [
     },
     {
         "number": 17,
-        "position": "Útočník",
+        "position": "Obránce",
         "name": "Petr Zálešák",
         "slug": "petr-zalesak",
         "image": "petr-zalesak-roster-2026-27.webp",
