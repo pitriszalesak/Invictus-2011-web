@@ -31,7 +31,7 @@ Sekce Instagram používá oficiální vložení veřejného profilu `@futsalinv
 
 `gallery.js` je společný pro úvodní i samostatnou galerii. Umožňuje ovládání tlačítky, šipkami, klávesou Escape a vodorovným tahem jednoho prstu. Vícedotykové gesto ponechává přiblížení prohlížeče. Mobilní ovládání respektuje bezpečné okraje displeje.
 
-Workflow **Web – tabulky, úvod, Instagram a galerie** ověřuje změny v prohlížeči bez přístupu k ligovému zdroji. Po změně hlavní větve navíc porovná veřejně dostupné HTML, skripty, styly, data a zdrojové obrázky s nasazeným commitem. Testovací Instagram je oddělený od skutečného profilu.
+Workflow **Web – tabulky, úvod, Instagram a galerie** ověřuje změny před sloučením v prohlížeči bez přístupu k ligovému zdroji. Workflow **Aktualizace zápisů a hráčských statistik** po změně hlavní větve provede přepočet, publikuje výsledek a porovná veřejně dostupné HTML, skripty, styly, data a zdrojové obrázky s konečnou verzí. Testovací Instagram je oddělený od skutečného profilu.
 
 Lokální kontrola prohlížeče (Playwright 1.62.0 s nainstalovaným Chromium):
 
@@ -61,11 +61,11 @@ Sezona má přehled všech osmi odehraných zápasů na úvodní stránce a na `
 
 Údaje pocházejí z fotografií zápisů dodaných klubem. Ve veřejném přepisu nejsou data narození, podpisy ani původní snímky. Nečitelná jména jsou označená. Herní čísla odpovídají konkrétním zápisům a mohou se lišit od aktuálních čísel na soupisce.
 
-Jediný podklad je `data/match-records-2026-27.json`. Po jeho úpravě spusťte:
+Jediný podklad je `data/match-records-2026-27.json`. Po uložení do hlavní větve naváže automatická aktualizace. Pro místní přegenerování celého propojeného obsahu:
 
 ```bash
-node scripts/render-match-records.mjs
-node scripts/render-match-records.mjs --check
+node scripts/refresh-season.mjs
+node scripts/refresh-season.mjs --check
 ```
 
 Generátor ověřuje součty branek a aktualizuje přehled, jednotlivé zápisy i poslední výsledky v zápasovém centru. Hráčské součty navazuje samostatný přepočet popsaný níže. Prohlížečové testy kontrolují všech osm detailů na počítači i telefonu, navigaci, karty a rozměry stránky.
@@ -76,13 +76,11 @@ python3 tests/browser-match-records.py
 
 ## Hráčské statistiky včetně sezony 2026/27
 
-Letošní starty, góly a karty se počítají z jednotlivých sestav v `data/match-records-2026-27.json`. Každý uvedený hráč má jeden start za utkání; druhá žlutá a následné vyloučení se nepřičítají znovu z textové poznámky. Nuly u hráčů bez letošního startu jsou výslovné. Po změně zápisů spusťte:
+Letošní starty, góly a karty se počítají z jednotlivých sestav v `data/match-records-2026-27.json`. Každý uvedený hráč má jeden start za utkání; druhá žlutá a následné vyloučení se nepřičítají znovu z textové poznámky. Nuly u hráčů bez letošního startu jsou výslovné. Po změně zápisů proběhne přepočet automaticky po uložení do větve `main`. Pro místní kontrolu lze spustit:
 
 ```bash
-node scripts/render-match-records.mjs
-node scripts/sync-player-season-stats.mjs
-node scripts/generate-player-pages.mjs
-node scripts/sync-player-season-stats.mjs --check
+node scripts/refresh-season.mjs
+node scripts/refresh-season.mjs --check
 python3 tests/test-player-season-statistics.py --data-only
 ```
 
@@ -90,10 +88,26 @@ Přepočet nahrazuje pouze řádek Invictusu pro aktuální sezonu a znovu sečt
 
 Klubové žebříčky na úvodu a v historii započítávají výhradně Invictus, včetně ověřených karvinských a ostravských údajů. Jejich neměnný podklad do sezony 2025/26 je v `data/club-rankings-baseline.json`; k němu přibývá letošní sezona právě jednou. Proto se klubové součty mohou lišit od individuálních profilů. Přehled přepočtené sezony je v `data/player-season-2026-27.json`. Smazaní hráči se do aktivní soupisky nevracejí, jejich doložené zápasy zůstávají v historii.
 
-Při přechodu na další sezonu je potřeba nejprve ověřit a aktualizovat historický podklad. Test obsahuje konkrétní kontrolní součty z prvních osmi zápisů; při doplnění dalších utkání aktualizujte také tyto očekávané hodnoty podle nových zápisů. Úplná kontrola profilů, součtů, modalů a žebříčků v prohlížeči:
+Při přechodu na další sezonu je potřeba nejprve ověřit a aktualizovat historický podklad. Testy vycházejí z počtu a obsahu aktuálních zápisů. Samostatná izolovaná zkouška přidává další utkání, ověřuje přesné přírůstky, opravu i odstranění a kontroluje, že opakování nic nezdvojí. Nový zápis nevyžaduje ruční změnu očekávaného počtu zápasů v testech. Úplná kontrola profilů, součtů, modalů a žebříčků v prohlížeči:
 
 ```bash
 python3 tests/test-player-season-statistics.py
+```
+
+## Automatické aktualizace po vložení zápisu
+
+Stačí přidat nebo opravit utkání v `data/match-records-2026-27.json`, upravit `updatedAt` na datum přepisu a uložit změnu do hlavní větve. Samotné přiložení fotografie do chatu ještě není digitální přepis; při zpracování nové fotografie doplňujeme tento jediný datový podklad. Jednotlivé zápasy musí mít jedinečné ID. Změny lze před sloučením zkontrolovat v PR.
+
+Workflow **Aktualizace zápisů a hráčských statistik** automaticky obnoví rozpis a výsledky, digitální zápisy, sezonní řádky hráčů, dostupné součty, samostatné profily, klubové žebříčky na úvodu i v historii a mapu webu. Před publikováním kontroluje součty branek a karet a duplicity. Oprava stejného zápisu nahrazuje původní hodnoty. Odstranění zápisu také odstraní jeho generovanou stránku; ručně vytvořené stránky bez značky generátoru nemaže.
+
+Celý přepočet zajišťuje `node scripts/refresh-season.mjs`; kontrolní režim `--check` ověřuje i profily a verze datových skriptů. Verze skriptů se odvozují od obsahu, takže prohlížeč dostane nová data také po opravě zápisu se stejným datem.
+
+Přepočet, uložení, mapa webu a publikace mají jeden společný workflow. Při souběžné editaci se načte nejnovější hlavní větev a přepočet se zopakuje; skript nepřepisuje cizí změny starou vygenerovanou verzí. Nepoužívá force push. Neplatný zápis ukončí aktualizaci před uložením generovaných souborů. Původní samostatná automatizace sitemap je nahrazena tímto společným postupem.
+
+Po automatickém commitu workflow výslovně vyžádá sestavení GitHub Pages a ověří zveřejněné soubory. Nespoléhá na spuštění dalšího workflow botím commitem. Ověření a ruční spuštění je dostupné v záložce Actions. Tato automatizace čerpá z klubových zápisů; denní načítání HFL v konceptu PR #14 zůstává samostatnou změnou.
+
+```bash
+python3 tests/test-season-refresh.py
 ```
 
 ## Obsah k doplnění

@@ -1,11 +1,13 @@
 """Browser checks for the homepage, Instagram fallback and touch gallery."""
 import functools
 import http.server
+import json
 import threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+MATCH_COUNT = len(json.loads((ROOT / "data/match-records-2026-27.json").read_text())["matches"])
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -66,7 +68,7 @@ try:
         assert "Před sezonou" not in get_text(page, "[data-match-center-status]")
         assert "Rozpis a" in get_text(page, "#recent-results-title")
         assert "Posledních 5 utkání" in get_text(page, "[data-recent-results]")
-        assert page.locator("[data-season-records] [data-match-link]").count() == 8
+        assert page.locator("[data-season-records] [data-match-link]").count() == MATCH_COUNT
         assert page.locator(".home-highlights-grid > a").count() == 3
         assert page.locator("script[data-instagram-embed]").count() == 0
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

@@ -1,4 +1,4 @@
-"""Verify the eight supplied reports and the usable public match pages."""
+"""Verify the supplied reports and the usable public match pages."""
 import functools
 import http.server
 import json
@@ -12,8 +12,8 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "data/match-records-2026-27.json").read_text(encoding="utf-8"))
 MATCHES = sorted(DATA["matches"], key=lambda item: item["start"])
-assert len(MATCHES) == 8
-assert len({m["id"] for m in MATCHES}) == 8
+assert MATCHES
+assert len({m["id"] for m in MATCHES}) == len(MATCHES)
 statistics = defaultdict(lambda: {"matches": 0, "goals": 0, "yellow": 0, "red": 0})
 score_for = score_against = wins = 0
 for match in MATCHES:
@@ -33,18 +33,9 @@ for match in MATCHES:
         stats["goals"] += player["goals"]
         stats["yellow"] += player["yellowCards"]
         stats["red"] += player["redCards"]
-assert (score_for, score_against, wins) == (14, 33, 2)
-assert statistics["Petr Zálešák"] == {"matches": 7, "goals": 3, "yellow": 3, "red": 1}
-assert statistics["Dominik Soukop"] == {"matches": 8, "goals": 2, "yellow": 1, "red": 0}
-assert statistics["David Vallo"]["matches"] == 6
-assert statistics["Ján Štromp"]["goals"] == 1
-assert statistics["Martin Myšák"]["matches"] == 4
 assert "birth" not in json.dumps(DATA).lower()
 assert "signature" not in json.dumps(DATA).lower()
-assert MATCHES[-2]["home"]["name"] == "Invictus 2011"
-assert MATCHES[-2]["away"]["name"] == "TDK Havířov"
-assert MATCHES[-1]["home"]["name"] == "Slovan Havířov"
-assert MATCHES[-1]["away"]["name"] == "Invictus 2011"
+
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -80,9 +71,9 @@ try:
             for entry in ("index.html#sezona", "sezona-2026-27.html"):
                 page.goto(BASE + "/" + entry, wait_until="networkidle")
                 links = page.locator("[data-season-records] [data-match-link]")
-                assert links.count() == 8, entry
-                assert len(set(links.evaluate_all("(nodes) => nodes.map(n => n.getAttribute('href'))"))) == 8
-                assert "14:33" in page.locator(".season-log-summary").inner_text()
+                assert links.count() == len(MATCHES), entry
+                assert len(set(links.evaluate_all("(nodes) => nodes.map(n => n.getAttribute('href'))"))) == len(MATCHES)
+                assert str(score_for) + ":" + str(score_against) in page.locator(".season-log-summary").inner_text()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, entry)
                 if width == 390 and entry == "sezona-2026-27.html":
                     page.screenshot(path=str(PREVIEWS / "sezona-390.png"), full_page=True)
@@ -101,9 +92,10 @@ try:
                 assert page.locator('.record-squad-table td').count() > 0
                 assert "Narozen" not in page.locator("main").inner_text()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, match["id"])
-                if match["disciplineEvents"]:
-                    assert "27′" in page.locator(".record-incident").inner_text()
-                    assert "Petr Zálešák #17" in page.locator(".record-incident").text_content()
+                for i, event in enumerate(match["disciplineEvents"]):
+                    incident = page.locator(".record-incident").nth(i).inner_text()
+                    assert str(event["minute"]) + "′" in incident
+                    assert event["player"] + " #" + str(event["number"]) in incident
                 if width == 390 and match["id"] in ("2026-10-09-invictus-real-wonderkids", "2026-11-28-invictus-tinder"):
                     page.screenshot(path=str(PREVIEWS / (match["id"] + "-390.png")), full_page=True)
                 if width == 1440 and match["id"] == "2026-11-21-invictus-rapid":
@@ -117,6 +109,6 @@ try:
         assert not errors, errors
         assert not failures, failures
         browser.close()
-        print("Match reports: all 8 results, scorers, discipline, 320/390/1440 layouts and navigation passed.")
+        print(f"Match reports: all {len(MATCHES)} results, scorers, discipline, 320/390/1440 layouts and navigation passed.")
 finally:
     server.shutdown()

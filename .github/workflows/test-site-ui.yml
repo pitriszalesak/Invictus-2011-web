@@ -18,6 +18,9 @@ on:
       - "data/club-rankings-baseline.json"
       - "data/player-season-2026-27.json"
       - "tests/test-player-season-statistics.py"
+      - "scripts/refresh-season.mjs"
+      - "tests/test-season-refresh.py"
+      - ".github/workflows/update-player-pages.yml"
       - "players-data.js"
       - "roster.js"
       - "hraci/**"
@@ -39,44 +42,6 @@ on:
       - "tests/test-site-ui.py"
       - "tests/check-live-site.py"
       - ".github/workflows/test-site-ui.yml"
-  push:
-    branches: [main]
-    paths:
-      - "sitemap.xml"
-      - "index.html"
-      - "galerie.html"
-      - "gallery.js"
-      - "instagram.js"
-      - "script.js"
-      - "match-center*.js"
-      - "match-records.css"
-      - "player-portraits.css"
-      - "historie.html"
-      - "historical-stats.js"
-      - "soupiska.html"
-      - "scripts/sync-player-season-stats.mjs"
-      - "data/club-rankings-baseline.json"
-      - "data/player-season-2026-27.json"
-      - "tests/test-player-season-statistics.py"
-      - "players-data.js"
-      - "roster.js"
-      - "hraci/**"
-      - "scripts/generate-player-pages.mjs"
-      - "data/player-portrait-crops.json"
-      - "tests/test-player-portraits.py"
-      - "sezona-2026-27.html"
-      - "zapasy/**"
-      - "data/match-records-2026-27.json"
-      - "scripts/render-match-records.mjs"
-      - "tests/browser-match-records.py"
-      - "site-updates.css"
-      - "season-snapshot.css"
-      - "havirovska-liga.html"
-      - "data/season-snapshot.json"
-      - "scripts/render-season-snapshot.mjs"
-      - "assets/season-2026-27/**"
-      - "tests/check-live-site.py"
-      - ".github/workflows/test-site-ui.yml"
   workflow_dispatch:
 
 permissions:
@@ -85,7 +50,6 @@ permissions:
 jobs:
   browser:
     name: Ověřit tabulky, úvod, Instagram a dotykovou galerii
-    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -93,7 +57,11 @@ jobs:
       - name: Zkontrolovat JavaScript
         run: node --check script.js && node --check gallery.js && node --check instagram.js && node --check match-center.js && node --check match-center-data.js
       - name: Ověřit přepis a shodu statických tabulek
-        run: node scripts/render-season-snapshot.mjs --check && node scripts/render-match-records.mjs --check && node scripts/sync-player-season-stats.mjs --check
+        run: |
+          python3 tests/test-season-refresh.py
+          node scripts/refresh-season.mjs
+          node scripts/refresh-season.mjs --check
+          node scripts/render-season-snapshot.mjs --check
       - name: Připravit prohlížeč
         run: |
           python3 -m venv "$RUNNER_TEMP/site-browser"
@@ -118,14 +86,3 @@ jobs:
             ${{ runner.temp }}/invictus-player-statistics-previews/*.png
           if-no-files-found: ignore
           retention-days: 7
-
-  published:
-    name: Potvrdit publikovanou verzi webu
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
-    steps:
-      - uses: actions/checkout@v4
-      - name: Počkat na GitHub Pages a porovnat veřejné soubory
-        run: python3 tests/check-live-site.py
-
