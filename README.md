@@ -110,6 +110,14 @@ Po automatickém commitu workflow výslovně vyžádá sestavení GitHub Pages a
 python3 tests/test-season-refresh.py
 ```
 
+## Klubová čísla na úvodní stránce
+
+Stejný automatický přepočet aktualizuje také dlaždice soutěžních zápasů a vstřelených gólů. Historický základ se čte z číselných týmových bilancí v `season-archive-data.js` a aktuální sezona výhradně z digitálních zápisů. Původních 198 zápasů a 397 gólů pochází z 12 soutěžních bilancí do ročníku 2025/26; tato čísla byla na webu již v srpnu 2026. Po započtení osmi utkání s 14 góly proto úvod uvádí 206 zápasů a 411 gólů.
+
+`scripts/sync-club-totals.mjs` obnovuje HTML i přehled `data/club-totals.json`. Přidání zápisu zvýší počet o jeden a góly podle výsledku Invictusu. Oprava výsledku nebo odstranění zápisu se přepočítá znovu z celého podkladu; góly se nesčítají z hráčských kariérních součtů. Starší nedohledaná utkání se neodhadují. Rok založení vychází z roku 2011 a počet společných let se vztahuje k počátku soutěžní sezony, tedy 15 pro jubilejní sezonu 2026/27.
+
+Kontrolu `python3 tests/test-club-totals.py` doplňuje dočasné testovací utkání ve společném regresním testu: ověřuje přírůstek +1 zápas/+3 góly, opravu na +2 góly, opakování a návrat k původním hodnotám po odstranění. Dlaždice mají správné údaje i bez JavaScriptu.
+
 ## Obsah k doplnění
 
 Kontaktní e-mail zatím není uvedený. Klubový Instagram je propojený.

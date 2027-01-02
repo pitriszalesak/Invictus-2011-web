@@ -7,6 +7,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+CLUB_TOTALS = json.loads((ROOT / "data/club-totals.json").read_text())
 MATCH_COUNT = len(json.loads((ROOT / "data/match-records-2026-27.json").read_text())["matches"])
 
 
@@ -70,6 +71,10 @@ try:
         assert "Posledních 5 utkání" in get_text(page, "[data-recent-results]")
         assert page.locator("[data-season-records] [data-match-link]").count() == MATCH_COUNT
         assert page.locator(".home-highlights-grid > a").count() == 3
+        assert page.locator("[data-club-founded]").inner_text() == "2011"
+        assert page.locator("[data-club-years]").inner_text() == str(CLUB_TOTALS["yearsTogether"])
+        assert page.locator("[data-club-matches]").inner_text() == str(CLUB_TOTALS["matches"])
+        assert page.locator("[data-club-goals]").inner_text() == str(CLUB_TOTALS["goals"])
         assert page.locator("script[data-instagram-embed]").count() == 0
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         print("Homepage: accurate league status, current match records, club links, lazy Instagram and mobile width passed.")
