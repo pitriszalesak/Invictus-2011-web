@@ -6,6 +6,7 @@ import shutil
 import struct
 import subprocess
 import tempfile
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,13 +41,17 @@ with tempfile.TemporaryDirectory(prefix="invictus-graphic-tests-") as temp:
     generate(root)
     generate(root, check=True)
     baseline = outputs(root)
+    original_pending = json.loads((root / "data/matchday-graphics.json").read_text())["incompleteDays"]
     source = root / "data/match-records-2026-27.json"
     original = source.read_bytes()
     data = json.loads(original)
+    test_year = max(datetime.fromisoformat(m["start"].replace("Z", "+00:00")).year for m in data["matches"]) + 1
+    test_date = str(test_year) + "-01-09"
     own = next(m[side] for m in data["matches"] for side in ("home", "away")
                if m[side]["id"] == "invictus-2011")
     rivals = {m[side]["id"]: m[side] for m in data["matches"] for side in ("home", "away")
               if m[side]["id"] != "invictus-2011"}
+    opponents = list(rivals)
 
     def fake(identifier, start, opponent, goals):
         match = copy.deepcopy(data["matches"][0])
@@ -66,23 +71,23 @@ with tempfile.TemporaryDirectory(prefix="invictus-graphic-tests-") as temp:
         return json.loads((root / "data/matchday-graphics.json").read_text())
 
     def new_day():
-        return next(day for day in manifest()["days"] if day["date"] == "2027-01-09")
+        return next(day for day in manifest()["days"] if day["date"] == test_date)
 
     # Different UTC dates belong to one Czech calendar day. One report stays pending.
-    first = fake("test-only-first", "2027-01-08T23:40:00Z", "fc-chlebicek", 3)
-    second = fake("test-only-second", "2027-01-09T00:20:00Z", "tdk-havirov", 1)
+    first = fake("test-only-first", str(test_year) + "-01-08T23:40:00Z", opponents[0], 3)
+    second = fake("test-only-second", test_date + "T00:20:00Z", opponents[-1], 1)
     data["matches"].append(first)
     save()
     generate(root)
-    assert manifest()["incompleteDays"] == [{"date": "2027-01-09", "label": "9. 1. 2027", "matchCount": 1}]
-    assert not list((root / "assets/matchday-graphics").glob("2027-01-09-*"))
-    assert 'data-matchday-date="2027-01-09"' not in (root / "sezona-2026-27.html").read_text()
+    assert manifest()["incompleteDays"] == original_pending + [{"date": test_date, "label": "9. 1. " + str(test_year), "matchCount": 1}]
+    assert not list((root / "assets/matchday-graphics").glob(test_date + "-*"))
+    assert 'data-matchday-date="' + test_date + '"' not in (root / "sezona-2026-27.html").read_text()
 
     data["matches"].append(second)
     save()
     generate(root)
     day = new_day()
-    assert not manifest()["incompleteDays"]
+    assert manifest()["incompleteDays"] == original_pending
     assert day["matchIds"] == [first["id"], second["id"]]
     assert (day["wins"], day["draws"], day["losses"], day["points"]) == (1, 1, 0, 4)
     for kind, size in (("instagram", (1080, 1350)), ("story", (1080, 1920))):
@@ -95,7 +100,7 @@ with tempfile.TemporaryDirectory(prefix="invictus-graphic-tests-") as temp:
         assert file["url"] == file["path"] + "?v=" + day["revision"]
         assert 'href="' + file["url"] + '"' in (root / "sezona-2026-27.html").read_text()
     home = (root / "index.html").read_text()
-    assert home.count("data-matchday-graphic ") == 1 and 'data-matchday-date="2027-01-09"' in home
+    assert home.count("data-matchday-graphic ") == 1 and 'data-matchday-date="' + test_date + '"' in home
     stable = outputs(root)
     generate(root)
     generate(root, check=True)
@@ -121,7 +126,7 @@ with tempfile.TemporaryDirectory(prefix="invictus-graphic-tests-") as temp:
     assert renamed["revision"] != corrected["revision"]
 
     # Invalid data never changes the already valid images, pages or manifest.
-    third = fake("test-only-third", "2027-01-09T01:20:00Z", "fc-chlebicek", 0)
+    third = fake("test-only-third", test_date + "T01:20:00Z", opponents[0], 0)
     data["matches"].append(third)
     save()
     stable = outputs(root)
@@ -154,8 +159,8 @@ with tempfile.TemporaryDirectory(prefix="invictus-graphic-tests-") as temp:
     data["matches"].pop()
     save()
     generate(root)
-    assert not list((root / "assets/matchday-graphics").glob("2027-01-09-*"))
-    assert 'data-matchday-date="2027-01-09"' not in (root / "index.html").read_text()
+    assert not list((root / "assets/matchday-graphics").glob(test_date + "-*"))
+    assert 'data-matchday-date="' + test_date + '"' not in (root / "index.html").read_text()
     assert not (root / "zapasy/test-only-second.html").exists()
     source.write_bytes(original)
     generate(root)

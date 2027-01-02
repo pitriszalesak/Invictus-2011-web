@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "data/match-records-2026-27.json").read_text(encoding="utf-8"))
 MATCHES = sorted(DATA["matches"], key=lambda item: item["start"])
 GRAPHICS = json.loads((ROOT / "data/matchday-graphics.json").read_text(encoding="utf-8"))["days"]
+GRAPHIC_MATCHES = {match_id for day in GRAPHICS for match_id in day["matchIds"]}
 assert MATCHES
 assert len({m["id"] for m in MATCHES}) == len(MATCHES)
 statistics = defaultdict(lambda: {"matches": 0, "goals": 0, "yellow": 0, "red": 0})
@@ -78,10 +79,10 @@ try:
                 assert len(set(links.evaluate_all("(nodes) => nodes.map(n => n.getAttribute('href'))"))) == len(MATCHES)
                 assert str(score_for) + ":" + str(score_against) in page.locator(".season-log-summary").inner_text()
                 cards = page.locator("[data-matchday-graphic]")
-                assert cards.count() == (1 if entry.startswith("index.html") else len(GRAPHICS))
-                if entry.startswith("index.html"):
+                assert cards.count() == (int(bool(GRAPHICS)) if entry.startswith("index.html") else len(GRAPHICS))
+                if entry.startswith("index.html") and GRAPHICS:
                     assert cards.first.get_attribute("data-matchday-date") == GRAPHICS[-1]["date"]
-                if width == 390 and entry == "sezona-2026-27.html":
+                if width == 390 and entry == "sezona-2026-27.html" and GRAPHICS:
                     for day in GRAPHICS:
                         card = page.locator('[data-matchday-date="' + day["date"] + '"]')
                         card.scroll_into_view_if_needed()
@@ -120,8 +121,9 @@ try:
                 assert page.locator(".record-back").get_attribute("href") == "../sezona-2026-27.html"
                 assert page.locator('.record-squad-table td').count() > 0
                 assert "Narozen" not in page.locator("main").inner_text()
-                assert page.locator("[data-matchday-graphic]").count() == 1
-                assert page.locator("[data-matchday-graphic] a[download]").count() == 2
+                ready = match["id"] in GRAPHIC_MATCHES
+                assert page.locator("[data-matchday-graphic]").count() == int(ready)
+                assert page.locator("[data-matchday-graphic] a[download]").count() == 2 * int(ready)
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, match["id"])
                 for i, event in enumerate(match["disciplineEvents"]):
                     incident = page.locator(".record-incident").nth(i).inner_text()
@@ -143,9 +145,10 @@ try:
         page = context.new_page()
         page.goto(BASE + "/sezona-2026-27.html", wait_until="networkidle")
         assert page.locator("[data-matchday-graphic] a[download]").count() == len(GRAPHICS) * 2
-        with page.expect_download() as downloaded:
-            page.locator('[data-graphic-format="instagram"]').last.click()
-        assert downloaded.value.failure() is None
+        if GRAPHICS:
+            with page.expect_download() as downloaded:
+                page.locator('[data-graphic-format="instagram"]').last.click()
+            assert downloaded.value.failure() is None
         context.close()
         assert not errors, errors
         assert not failures, failures
